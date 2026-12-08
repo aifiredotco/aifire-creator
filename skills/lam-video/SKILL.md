@@ -1,11 +1,11 @@
 ---
 name: lam-video
-description: Chạy dây chuyền làm video cho Creator của AI Fire, có cổng duyệt của người - research đề xuất chủ đề, chờ Creator chọn, viết script và edit plan, chờ Creator chốt, chuẩn bị tài nguyên và shot list, rồi kiểm tra footage sau khi quay để sẵn sàng edit. Dùng khi Creator nói "làm video mới", "làm video về ...", "bắt đầu video", "lên video tuần này".
+description: Chạy dây chuyền làm video cho Creator của AI Fire, có cổng duyệt của người - research đề xuất chủ đề, chờ Creator chọn, viết script và edit plan, chờ Creator chốt, chuẩn bị tài nguyên và shot list, kiểm tra footage sau khi quay, rồi agent edit video qua Prompt 1 (cắt headtalk) và Prompt 2 (edit video) do Creator hoàn thiện, tới bản review và bản final. Dùng khi Creator nói "làm video mới", "làm video về ...", "bắt đầu video", "lên video tuần này".
 ---
 
-# Làm video (giai đoạn 1: từ chủ đề tới sẵn sàng edit)
+# Làm video (từ chủ đề tới video đã edit)
 
-Dây chuyền: **Research → [Creator chọn chủ đề] → Tìm pain point → Học nhanh cho Creator → Script + edit plan → [Creator chốt script] → Chuẩn bị tài nguyên + shot list → (Creator quay) → Kiểm tra footage → sẵn sàng edit.**
+Dây chuyền: **Research → [Creator chọn chủ đề] → Tìm pain point → Học nhanh cho Creator → Script + edit plan → [Creator chốt script] → Chuẩn bị tài nguyên + shot list → (Creator quay) → Kiểm tra footage → [Creator hoàn thiện Prompt 1] → Cắt headtalk → [Creator duyệt headtalk, hoàn thiện Prompt 2] → Edit video → [Creator xem bản review, sửa lỗi] → Final.**
 
 Thư mục làm việc: `Documents/AIFire/Video Projects/`. Mỗi video một thư mục `<YYYY-MM-DD>-<slug>/`.
 
@@ -48,13 +48,15 @@ Khi Creator báo đã quay (hoặc mở phiên mới và nói "kiểm tra footag
 - **SẴN SÀNG**: báo Creator và chuyển sang Bước 7.
 - **CHƯA SẴN SÀNG**: liệt kê đúng những gì còn thiếu, ai cần làm.
 
-## Bước 7 — Bàn giao sang edit
+## Bước 7 — Edit video (agent là người edit)
 
-Bộ công cụ edit chuẩn của quy trình là **AI Fire Video Production Kit** (Python + faster-whisper + FFmpeg + Chrome headless), đã tải về `Documents/AIFire/Video Projects/_reference/production-kit/`. Đọc `README.md` của kit trước: kit chưa được cài và chạy thử trên máy này, và còn thiếu vài phần (xem `references/chuan-san-xuat.md`).
-- Stage 1 (headtalk sạch, tăng 1.2×): theo `_shared/headtalk/README.md`. Cài môi trường (venv Python 3.11, model ~1,6 GB) cần Creator đồng ý trước.
-- Cách nhanh khi chỉ cần bản cắt thô: `/auto-edit "<thư mục dự án>/Headtalk.mp4" --script "<thư mục dự án>/Script.txt"`. Skill này không tăng 1.2× và không làm các bước QC của kit.
-- Dừng chờ Creator nghe duyệt headtalk trước khi dựng visual. Dựng visual, QC và bàn giao thuộc giai đoạn 2 của plugin.
+Làm theo skill `edit-video`, theo "AI Fire Creator – Video Editing Prompt Guide" v3.0:
+1. Gửi **Prompt 1 (cắt headtalk)** đã điền sẵn từ file dự án, nhắc Creator hoàn thiện các chỗ còn trống rồi gửi lại. **CỔNG DUYỆT 3: chờ Creator gửi lại Prompt 1.**
+2. Chạy Prompt 1 bằng skill `video-use` + Production Kit, giao bản clean headtalk. **CỔNG DUYỆT 4: Creator xem/nghe bản clean, chọn trạng thái, hoàn thiện Prompt 2 và gửi lại.**
+3. Chạy Prompt 2, dựng tới bản review (dừng ở motion preview hoặc plan nếu Creator chọn). **CỔNG DUYỆT 5: Creator xem bản review, gửi lỗi qua Prompt 3 sửa lỗi; lặp tới khi duyệt final.**
+
+Mỗi lượt chỉ gửi một prompt. Cài môi trường, tải model, dùng API trả phí đều cần Creator đồng ý trước. Không tự đăng video.
 
 ## Kết thúc mỗi lượt
 
-Báo ngắn: đang ở bước nào, file nào vừa tạo, việc tiếp theo của Creator. Không tự đăng, không tải footage lên dịch vụ ngoài, không phát sinh chi phí khi chưa được cho phép.
+Báo ngắn: đang ở bước nào, file nào vừa tạo, việc tiếp theo của Creator (điền prompt nào, xem file nào). Không tự đăng, không tải footage lên dịch vụ ngoài, không phát sinh chi phí khi chưa được cho phép.

@@ -1,0 +1,14 @@
+Revise [REQUIRED: REVIEW VIDEO / VERSION] in
+[REQUIRED: PROJECT FOLDER]. Follow the existing agent rules.
+Reuse the existing `video-use` helpers, approved Production Kit, headtalk, timeline, assets, components, and cached render results where valid. Apply targeted fixes using the existing implementation. Do not rebuild the editing pipeline or regenerate unaffected scenes.
+
+Fix only the following issues:
+[Timestamp | Problem | Requested fix | Preserve unchanged]
+
+Re-render affected scenes/chunks, recheck adjacent
+transitions, audio sync, reading time and related cues.
+If speech timing changes, update downstream mappings.
+Keep the previous version. Save the next review version
+and report the exact changes, QC results and remaining
+issues in Vietnamese. Do not redesign unrelated scenes or
+mark the result final without human approval.

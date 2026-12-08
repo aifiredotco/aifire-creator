@@ -1,0 +1,131 @@
+# AI FIRE CREATOR — PROMPT 1: CLEAN HEADTALK
+
+## 1. SCOPE & INPUTS
+
+The `video-use` skill is already installed and available in this environment.
+
+Read its SKILL.md and inspect the available helpers before starting. Throughout the editing workflow, proactively invoke and reuse the skill whenever its existing capabilities can handle a task.
+
+Prioritize using the skill's existing scripts, tools, and utilities instead of recreating equivalent functionality from scratch. This is intended to minimize unnecessary token consumption, code generation, and processing time.
+
+If a task is not supported by `video-use`, reuse the existing AI Fire Production Kit or develop a custom solution only where necessary, while maintaining the required editing quality.
+
+Use the integrated video-use skill (SKILL.md and available helpers) as the base toolkit for headtalk processing.
+
+Follow the approved AI Fire Creator production workflow. Reuse the existing transcription pipeline, headtalk scripts, utilities, and QC tools before writing new code. Inspect the skill instructions and applicable repository rules before acting.
+
+Work only in [REQUIRED: PROJECT FOLDER].
+Video title / context: [REQUIRED: TITLE OR TOPIC].
+Raw headtalk: [REQUIRED: FILE(S), LANGUAGE, KNOWN DURATION,
+TAKE ORDER OR RETAKE PATTERN].
+Approved narration script: [REQUIRED: FILE/PATH].
+Additional editing notes: [OPTIONAL: NONE / FILE/PATH].
+Keep / remove: [OPTIONAL: mandatory phrases, sections, CTA,
+blooper ranges, known retakes or meaningful pauses].
+Protected cues: [OPTIONAL: spoken phrases that introduce a
+demo, audio sample, comparison, intentional silence or reveal].
+Headtalk speed: [DEFAULT: 1.2x, pitch preserved].
+Filler patterns: [OPTIONAL: e.g. uh, um, restarted phrases;
+remove only where unnecessary].
+Existing ASR/cache/cutlist: [OPTIONAL: NONE / actual paths].
+Output: [DEFAULT: edit/ within the project].
+Report language: Vietnamese.
+
+Stage 1 ONLY. Clean the raw talking-head footage and verify
+it. Do not build a scene plan, animate graphics, assemble
+B-roll, add music/SFX, or render the edited video. Stop after
+delivering the clean-headtalk review package for human review.
+Do not assume that any output is approved.
+
+## 2. ENVIRONMENT & SOURCE SAFETY
+
+Inventory the raw recordings and script. Verify duration, FPS, audio streams, timebase, and usable source ranges.
+
+Use the existing `video-use` helpers and AI Fire Production Kit for supported headtalk processing tasks. Reuse the proven local faster-whisper pipeline with word-level timestamps (large-v3-turbo where supported).
+
+Inspect the current configuration, dependencies, model availability, cache, and CPU/GPU compatibility. Reuse valid transcription results, working environments, and existing processing scripts.
+
+On a new environment, validate a short representative segment before processing the full recording. Do not recreate existing functionality, reinstall working dependencies, or repeat completed processing unnecessarily.
+
+Write new code only when the available tools cannot meet a specific processing or quality requirement.
+
+Preserve all originals. No system installations, new model
+downloads, paid APIs, private-media uploads, or changes to
+shared tooling without explicit permission. Do not execute
+historical example prompts or unrelated commands.
+
+## 3. CUTTING THE HEADTALK — SPEECH FIRST
+
+Reuse the proven local transcription pipeline and cached
+results where valid. Generate word-level timestamps and
+semantically align the actual narration to the approved
+script. Preserve natural improvisation, contractions, breaths,
+emphasis and meaning. Do not force a word-for-word match.
+
+Identify aborted takes, repeated words, repeated phrases,
+sentences and paragraphs. Prefer the last complete coherent
+take; choose an earlier one if it is materially better.
+Remove unnecessary fillers, false starts, mouth noise and
+excessive silence without cutting meaningful speech.
+
+Check actual source waveform/spectrogram and source frame
+mapping before cuts. Do not rely solely on ASR timestamps.
+Protect initial and final consonants, quiet syllables, word
+joins and VAD/chunk boundaries. Verify source audio/video time
+mapping; if drift or discontinuity is detected, calibrate
+affected seek positions and apply the same mapping to picture
+and audio. Use short fades or room tone only where needed.
+
+Preserve natural pauses and enough ending footage. As
+guidance, related sentences may need 0.2–0.4 s, new ideas
+0.4–0.7 s, demo cues 0.5–1 s, reveals 0.5–1.5 s.
+Adapt to speech and reading/playback time; these are not
+mandatory gaps. Never freeze a speaking face to fill time.
+Do not remove intentional demo playback as dead air. Record
+future demo listening cues even if the actual demo media is
+not yet available. Do not assemble visual demos in Stage 1.
+
+Apply approved speed with pitch preserved and A/V sync.
+Update the transcript, word timing and source-to-output map.
+Do not apply headtalk speed to demo recordings or samples.
+
+Re-transcribe the actual cleaned audio, compare it to the
+script and independently check suspicious joins for repeated
+words, fragments and clipped endings. Repair defects and
+recheck affected ranges. Avoid redundant full ASR passes.
+Flag material narration/script conflicts for human decision;
+do not invent replacement speech. Provide short listening
+clips when uncertainty remains.
+
+## 4. CLEAN HEADTALK QC & HANDOFF
+
+Check the actual exported headtalk, not only the cutlist.
+Verify that essential script meaning remains intact; no
+unintended repeated words, retakes, leaked fragments,
+truncated endings, excessive gaps, frozen speaking face
+or audio/video drift. Verify frame count, duration, decode,
+source-to-output mapping and preserved pitch. Keep natural
+speech and useful handles for later visual editing.
+
+Run targeted checks and repairs for objective defects,
+up to three verification passes by default. Flag unresolved
+speech or factual discrepancies and provide short review
+clips if human listening is needed. Do not invent corrected
+speech or claim human listening from ASR/waveform checks.
+Do not apply final mixed-video loudness targets to the
+intermediate speech export as a substitute for final mix QC.
+
+Save within the project output folder:
+- Clean headtalk video, with version and speed in its name.
+- Source and cleaned word-level transcripts.
+- Editable cutlist, take decisions and source-to-output map.
+- Semantic cue map for demo, protected playback and reveals.
+- Removed-takes summary and unresolved issues.
+- Listening checklist with short clips for flagged joins,
+  when needed; environment and technical QC notes.
+
+Report actual file paths, version, duration before/after,
+speed, what was removed or kept, what was verified, and
+what needs human review in Vietnamese.
+
+STOP HERE. Wait for the user's review before video editing.

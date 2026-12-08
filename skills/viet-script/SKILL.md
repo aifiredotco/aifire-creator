@@ -16,13 +16,13 @@ description: Viết script video cho Creator của AI Fire từ một chủ đ�
 
 1. Tạo thư mục dự án nếu chưa có (slug ngắn, không dấu, ví dụ `2026-12-08-ai-videos-amateur`). Copy phần chủ đề đã chọn và research notes sang `research.md` trong thư mục dự án. Đọc `pain-points.md` và `hoc-nhanh.md` (nếu có): lời thoại phải khớp các dữ kiện đã kiểm và tránh mọi điều trong mục "Không được nói / phải nói cẩn thận".
 2. Đọc `references/giong-va-cau-truc.md`, `references/script-mau/README.md` và ít nhất 2 script mẫu gần dạng video nhất (bài demo UI: L3; so sánh/thử nghiệm: L1; review và sửa bản dựng: L5; tinh chỉnh visual, motion, âm thanh: L6). Prompt dài mẫu: `prep-mau/L5-prompt-5A-5B.md`, `prep-mau/L6-prompt-6A-6B.md`. Đọc giáo án mẫu tương ứng trong `references/prep-mau/` để bám cách Creator viết hook, outline và hướng dẫn demo.
-   - **Video YouTube độc lập** (không phải bài khóa học): đọc thêm `references/kenh-mau-viral.md` và bám hook, cấu trúc, tiêu đề, thumbnail và cách dựng theo 3 kênh ref style (Ben AI, kaye.creatives, Jason Lee). Các kênh này chỉ là mẫu style, không phải nguồn chủ đề (chủ đề đến từ bước research). Script mẫu khóa học chỉ dùng để học cách nói về demo. Không lấy video hiện tại trên kênh AI Fire làm mẫu: kênh chưa viral.
+   - **Video YouTube độc lập** (không phải bài khóa học): nội dung, hook và cấu trúc theo `references/giong-va-cau-truc.md` và các pain point thật; 3 kênh ref style (Ben AI, kaye.creatives, Jason Lee) **chỉ** dùng cho phần edit, không dùng cho nội dung, script hay hook. Script mẫu khóa học chỉ dùng để học cách nói về demo. Không lấy video hiện tại trên kênh AI Fire làm mẫu: kênh chưa viral.
 3. Ghi **viewer outcome** (một câu: xem xong người xem biết gì, làm được gì) ở đầu `Editing_Notes.md`.
 4. Viết script theo mạch: **Hook → vấn đề/tình huống → giải thích & demo → kết quả/insight → takeaway/CTA**.
    - Video dài: mỗi section một ý rõ, đánh số section. Short: một thông điệp duy nhất, hook trong 2 giây đầu.
    - Nếu là một bài trong khóa học: mở "Welcome back! In the last lesson…", kết "What's Next?… I'll see you there!" (xem script mẫu).
    - Viết 2–3 phương án hook theo kiểu giáo án mẫu (Phương án A/B/C, mỗi phương án có Ý tưởng / Hình ảnh / Hướng lời dẫn). Chọn 1 đặt vào script, các phương án còn lại ghi trong `Editing_Notes.md`. Có thể dùng skill `hook-forge` để sinh thêm.
-   - Video YouTube độc lập: hook theo khung 30 giây đầu trong `kenh-mau-viral.md` (kết quả hoặc tuyên bố mạnh ở câu đầu → lời hứa cụ thể → cái sai phổ biến → một câu uy tín → vòng mở). Đề xuất kèm 3 tiêu đề theo công thức của kênh ref style và 1 ý thumbnail (1–3 chữ, một hình chính).
+   - Video YouTube độc lập: câu đầu cho thấy kết quả hoặc nêu vấn đề lớn nhất (pain point số 1), không chào hỏi dài; hook giữ đúng lời hứa của tiêu đề. Đề xuất kèm 3 tiêu đề dựa trên tiêu đề các video vượt trội cùng chủ đề trong `research.md` (không chép nguyên văn) và 1 ý thumbnail (1–3 chữ, một hình chính).
    - **Lồng pain point vào script** (từ `pain-points.md`, ưu tiên 3–5 pain point xếp hạng cao nhất):
      - Hook hoặc phần vấn đề mở bằng pain point số 1, nói bằng chữ người dùng hay dùng ("Your render keeps failing with 'Chrome not found'?"), không bằng thuật ngữ của mình.
      - Phần "cái sai phổ biến" trong khung hook lấy từ pain point thật, không tự nghĩ ra.
@@ -34,7 +34,7 @@ description: Viết script video cho Creator của AI Fire từ một chủ đ�
 5. Đánh dấu mọi câu nói về kết quả **chưa test thật** bằng `[CHƯA TEST]` ngay trong script, và liệt kê chúng ở mục "Lời thoại chờ xác nhận sau demo" trong `Editing_Notes.md` (như `prep-mau/L0-footage-va-cho-can-xac-nhan.md`).
 6. **Ước lượng thời lượng:** 169 từ/phút cho lời thoại (đã tính headtalk tăng 1.2×); cộng riêng thời gian demo, playback video/audio. Lập bảng **time budget theo section** (như `prep-mau/L5-demo-click-by-click-va-thoi-luong.md`) và ghi tổng ở đầu `Script.txt`. Video YouTube nhắm **khoảng 10 phút** (CEO chốt). Nếu vượt xa, cắt bớt tính năng hoặc tách thành 2 video, chuyển phần phụ (số liệu, checklist, search phrase) sang text overlay hoặc tài nguyên đi kèm thay vì đọc hết.
 7. Lên edit plan cho từng đoạn (format bên dưới). Ưu tiên asset thật: giao diện thật, logo thật, kết quả thật.
-   - Video YouTube độc lập: dựng theo mục "Hình ảnh khi dựng" trong `kenh-mau-viral.md` (mặt người nói gần như suốt video, thu nhỏ khi có UI; nền sáng, UI thật zoom đúng chỗ đang nói; sơ đồ đơn giản; thẻ chương có thanh tiến độ; chèn trích tài liệu chính thức). Cột "Mô tả visual" ghi rõ đoạn nào theo kỹ thuật nào. Học cách dựng, không chép đồ họa hay concept của các kênh đó.
+   - Video YouTube độc lập: dựng theo mục "Kỹ thuật dựng" trong `../edit-video/references/kenh-ref-style.md` (mặt người nói gần như suốt video, thu nhỏ khi có UI; nền sáng, UI thật zoom đúng chỗ đang nói; sơ đồ đơn giản; thẻ chương có thanh tiến độ; chèn trích tài liệu chính thức). Cột "Mô tả visual" ghi rõ đoạn nào theo kỹ thuật nào. Học cách dựng, không chép đồ họa hay concept của các kênh đó.
 8. Viết **hướng dẫn demo click-by-click bằng tiếng Việt** cho mỗi demo, theo mẫu `prep-mau/L2-demo-click-by-click-va-edit-direction.md`: mỗi bước có *Lời thoại* (câu tiếng Anh sẽ nói), *Bạn thực hiện* (thao tác đánh số), và ghi chú quay (dừng bao lâu, zoom chỗ nào, cần che gì). Prompt dùng trong demo phải copy-ready, có input/output/constraints/checks; nếu dài, lưu vào `Demo/prompts/`.
 9. Lập `Demo-Asset-Checklist.md`.
 10. Tự kiểm theo checklist cuối file, rồi **dừng lại chờ Creator sửa lời thoại và chốt** (cổng duyệt 2). Khi Creator chốt, đổi dòng trạng thái trong `Script.txt` thành `ĐÃ DUYỆT <ngày>`.
@@ -136,7 +136,7 @@ Ghi chú quay: dừng ~2 giây ở …; che email/token/đường dẫn riêng t
 - [ ] Không đọc tên người comment; con số "bao nhiêu người gặp" khớp số đã đếm.
 - [ ] Không lặp cùng một cấu trúc câu nhiều lần liên tiếp; không câu cụt.
 - [ ] Đoạn nào trong script cũng có dòng tương ứng trong edit plan, và ngược lại.
-- [ ] Video YouTube độc lập: edit plan bám style dựng của 3 kênh ref style trong `kenh-mau-viral.md`.
+- [ ] Video YouTube độc lập: edit plan bám kỹ thuật dựng của 3 kênh ref style trong `../edit-video/references/kenh-ref-style.md`; hook và nội dung không lấy từ các kênh này.
 - [ ] Asset nào cũng ghi nguồn và quyền. Video công khai của người khác chỉ là reference, không phải footage được dùng.
 - [ ] Thời lượng ước tính khớp định dạng (video YouTube khoảng 10 phút, intro 2–3 phút, Short ≤ 60 giây) và có bảng time budget.
 - [ ] Mỗi demo có hướng dẫn click-by-click tiếng Việt và prompt copy-ready.

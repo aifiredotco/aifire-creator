@@ -68,4 +68,4 @@ Không quan trọng (Creator, 08/12): chính tả chỉ nằm trong script, lúc
 
 ## Còn thiếu
 
-- Script video YouTube độc lập của AI Fire theo style mới. Trong lúc chờ, dùng `kenh-mau-viral.md` cho hook, cấu trúc, tiêu đề.
+- Script video YouTube độc lập của AI Fire theo style mới. Trong lúc chờ, dùng mạch và quy tắc hook ở trên cùng các pain point thật. (3 kênh ref style chỉ dùng cho phần edit, xem `../../edit-video/references/kenh-ref-style.md`.)

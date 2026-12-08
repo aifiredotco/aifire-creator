@@ -92,7 +92,7 @@ Chụp ở độ phân giải cao nhất, giữ file gốc, chụp cả tổng q
 2. **Xem nhanh file thật**: lấy vài frame của headtalk và demo (`ffmpeg -ss <giây> -i <file> -frames:v 1 <ảnh>.png`) để kiểm tra khung hình, ánh sáng, thông tin riêng tư bị lộ.
 3. Chỉ hỏi Creator khi **thiếu input thiết yếu** (headtalk, demo không có nguồn thay thế) hoặc **thiếu quyền sử dụng** asset. Còn lại tự xử lý.
 4. Nếu thiếu asset: ghi rõ scene, lý do, hướng dẫn capture và phương án thay thế vào `edit/Asset_Requests.md`, rồi tiếp tục phần việc không bị ảnh hưởng.
-5. Kết luận "SẴN SÀNG để edit" thì báo Creator và chuyển sang bước edit (xem bước 7 của skill `lam-video`).
+5. Kết luận "SẴN SÀNG để edit" thì báo Creator và chuyển sang bước edit: skill `edit-video` (bước 7 của skill `lam-video`).
 
 ## Quy tắc
 

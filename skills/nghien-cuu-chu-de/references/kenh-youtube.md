@@ -17,7 +17,7 @@ Dùng để đo nhu cầu: video nào vượt trội so với chính kênh đó,
 
 ## Kênh ref style: KHÔNG dùng để chọn chủ đề
 
-Ben AI, kaye.creatives, Jason Lee là mẫu **style** (cách dựng, nhịp, hook, tiêu đề, thumbnail), không phải nguồn chủ đề. Chi tiết: `../../viet-script/references/kenh-mau-viral.md`. Cố ý không ghi dạng `- @handle` ở đây để script không trộn vào số liệu research.
+Ben AI, kaye.creatives, Jason Lee chỉ là mẫu cho **phần edit video** (cách dựng, bố cục, motion), không phải nguồn chủ đề hay nội dung. Chi tiết: `../../edit-video/references/kenh-ref-style.md`. Cố ý không ghi dạng `- @handle` ở đây để script không trộn vào số liệu research.
 
 ## Kênh AI Fire: không bắt chước style
 

@@ -8,6 +8,6 @@
 | Góc khác biệt | 15 | Có góc chưa ai làm hoặc làm tốt hơn rõ rệt: 15 · góc quen nhưng có ví dụ riêng: 9 · lặp lại video đã có: 2 |
 | Độ khó sản xuất (chấm ngược) | 10 | Làm trong 1 ngày bằng tool có sẵn: 10 · cần tool trả phí hoặc setup dài: 5 · cần quay ngoài, nhiều người, chi phí lớn: 1 |
 
-Điều chỉnh theo `ket-qua-video.csv`: loại video từng vượt trung bình kênh AI Fire +5, loại từng dưới trung bình −5. Chỉ áp dụng khi file có video làm theo style 3 kênh ref style; video cũ của kênh AI Fire (trước 12/2026, chưa viral) không dùng để trừ điểm.
+Điều chỉnh theo `ket-qua-video.csv`: loại video từng vượt trung bình kênh AI Fire +5, loại từng dưới trung bình −5. Chỉ áp dụng khi file có video làm theo quy trình mới (từ 12/2026); video cũ của kênh AI Fire (trước 12/2026, chưa viral) không dùng để trừ điểm.
 
 Không đề xuất chủ đề dưới 50 điểm, trừ khi cả danh sách đều thấp (khi đó ghi rõ lý do).

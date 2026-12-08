@@ -1,0 +1,354 @@
+# AI FIRE CREATOR — PROMPT 2: VIDEO EDITING
+
+## 1. SCOPE, INPUTS & EXECUTION
+The `video-use` skill is already installed and available in this environment.
+
+Read its SKILL.md and inspect the available helpers before starting. Throughout the editing workflow, proactively invoke and reuse the skill whenever its existing capabilities can handle a task.
+
+Prioritize using the skill's existing scripts, tools, and utilities instead of recreating equivalent functionality from scratch. This is intended to minimize unnecessary token consumption, code generation, and processing time.
+
+If a task is not supported by `video-use`, reuse the existing AI Fire Production Kit or develop a custom solution only where necessary, while maintaining the required editing quality.
+
+Use the integrated `video-use` skill (SKILL.md and available helpers) as the base toolkit for video editing.
+
+Combine its capabilities with the approved AI Fire Creator production workflow, Production Kit, brand guidelines, editing rules, reusable components, and QC standards.
+
+Prioritize existing scripts, helpers, renderers, and validated components before developing new implementations. Extend the system only when necessary to achieve the required visual quality, motion design, or editing functionality.
+Work only in [REQUIRED: PROJECT FOLDER].
+
+Video title: [REQUIRED: TITLE OR WORKING TITLE].
+Type: [tutorial / tool review / explainer / AI news /
+narrated marketing / other].
+Audience and outcome: [REQUIRED: VIEWER AND TAKEAWAY].
+Platform / format: [DEFAULT: YouTube 16:9, 1920x1080,
+30 fps, BT.709 limited range].
+Target runtime: [OPTIONAL: AUTO / target or maximum].
+Approved script: [REQUIRED: FILE/PATH].
+Raw headtalk: [REQUIRED: original source file(s)].
+Stage 1 clean headtalk: [REQUIRED: exact file/version].
+Stage 1 transcript, cutlist, source-to-output mapping and
+cue map: [REQUIRED: paths or actual Stage 1 output folder].
+Headtalk status: [REQUIRED: APPROVED / APPROVED WITH FIXES].
+Editing notes: [OPTIONAL: NONE / FILE/PATH].
+
+Demo recordings: [OPTIONAL: list files and what each shows,
+sound/silent, raw/pre-edited zoom, in narration order or not].
+Supporting assets: [OPTIONAL: verified screenshots, prompts,
+responses, logos, documents, product media, V1/V2, audio,
+licensed B-roll and their paths].
+Reference: [DEFAULT: approved Creator reference library;
+OPTIONAL: additional files, timestamps, visual techniques].
+Creative direction: [DEFAULT: approved editorial baseline;
+OPTIONAL: desired mood, pacing, visual approach, hook/CTA].
+Keep / remove / protect: [OPTIONAL: sections, wording,
+private data, teaser details, prohibited assets].
+
+Section-specific directions (repeat where needed):
+- Section / exact spoken cue: [...]
+- Viewer takeaway: [...]
+- Source / evidence: [...]
+- Visual request: [...]
+- Playback: [normal narration / original audio-video /
+  silent output / A-B comparison; hold if known].
+- Preserve / avoid: [...]
+
+Execution: [DEFAULT: AUTO TO REVIEW / APPROVE MOTION PREVIEW /
+APPROVE PLAN].
+Output: [DEFAULT: edit/ within the project].
+Report language: Vietnamese.
+
+Inventory actual files, versions, source ranges, audio,
+rights and dependencies. Do not execute historical prompts.
+Verify unknown facts rather than guessing. Ask only for
+essential missing assets, with exact scene, reason and
+capture instructions; continue unaffected work.
+
+If AUTO TO REVIEW is selected, execute the authorized edit
+and routine QC without stopping for every editorial choice.
+If a checkpoint is selected, stop there and wait for approval.
+Always stop the affected work for material content conflicts,
+essential missing evidence or actions outside authorization.
+Final delivery requires human review; never publish.
+
+## 2. HEADTALK REVIEW & OPTIONAL REFINEMENT
+
+Use the exact Stage 1 output named above. Confirm that it
+matches the associated transcript, cutlist and timing map.
+
+Feedback: [NONE if the headtalk is approved unchanged.
+Otherwise, enter each correction below using the timestamp
+on the Stage 1 clean video, the spoken phrase, the problem,
+and the specific requested fix.]
+
+- [Timestamp | exact spoken phrase | issue | requested fix]
+- [Timestamp | exact spoken phrase | issue | requested fix]
+
+Preserve unchanged: [DEFAULT: all other approved takes,
+wording, speed, pitch, crop and natural delivery].
+Refinement approval: [DEFAULT: APPLY LISTED FIXES AND CONTINUE /
+STOP FOR REAPPROVAL].
+
+If status is APPROVED WITH FIXES but no fixes are listed,
+ask for the missing feedback before visual production.
+If Feedback is NONE and the clean headtalk is approved,
+reuse it as-is. Do not re-transcribe the full source, recut
+approved speech, increase speed again or denoise it again.
+
+If feedback is provided, inspect the indicated clean-video
+range and map it back to raw source. Repair only the
+specified issues using the proven headtalk pipeline.
+Recover missing consonants/words from the genuine raw take;
+verify waveform, source frames, surrounding joins and A/V
+sync. Preserve all unaffected content and save a new clean
+version. Keep the previous version and raw files.
+
+Re-transcribe/recheck affected speech and adjacent joins;
+update the final transcript, cutlist, source/output mapping
+and all shifted semantic cues. Do not retain stale timestamps.
+Record the new exact version as the editing master. Build
+scene plans from its verified timing, not from the old cut.
+
+If STOP FOR REAPPROVAL is selected, deliver the corrected
+headtalk and stop before visual production. Otherwise,
+continue only if requested fixes pass QC and no material
+uncertainty remains. If a problem requires unapproved
+rewording, a different take that changes meaning, or a
+substantial recut, flag it for human decision first.
+
+## 3. HARD RULES
+
+Follow the latest approved video brief and applicable repo
+rules. Explicit authorized video-specific overrides may change
+defaults; report conflicts rather than silently choosing.
+Accuracy, privacy, permissions and source preservation remain
+mandatory.
+
+- Preserve originals, existing approved assets and versions.
+  Do not modify unrelated projects or shared implementation
+  without authorization. Keep generated files in the assigned
+  output folder.
+- Do not install system software, download new model weights,
+  use paid APIs, upload private media, or publish without
+  explicit permission. Do not expose credentials or private UI.
+- No automatic subtitles, channel watermark or extra logo
+  intro/outro by default. Genuine product logos, approved
+  brand artwork, editorial text and spoken CTAs are allowed.
+- Preserve real UI wording, actions, outputs and relevant
+  context. Never invent evidence, statistics, prompts,
+  responses, historical screens or product behavior.
+- Default editorial background: #141413. This is an editing
+  baseline, not an official AI Fire brand color. Use approved
+  brand colors for brand identity. Preserve original tool logos
+  and UI colors; adapt scene colors where readability requires.
+- AI Fire brand palette: #F8AE52, #EA2580, #FF3131, #030712,
+  #FFFFFF, #FFF6F2. Use selectively. Poppins for headings and
+  emphasis; Open Sans for supporting text; native UI fonts
+  where appropriate. Use American English for authored text,
+  preserving source quotes, product names and UI labels.
+- Default final output: 1920x1080, 30 fps, BT.709 limited,
+  explicitly tagged. Master the overall audio mix to about
+  -14 LUFS integrated; true peak must not exceed -1.5 dBTP
+  on the encoded video. Adjust defaults only when explicitly
+  authorized by the brief.
+
+## 4. VISUAL LANGUAGE — DESIGN BEFORE ANIMATION
+
+Use the approved video references as a quality benchmark.
+Study representative frames AND consecutive sequences around
+important transitions when accessible. Record the relevant
+source timestamps, visual hierarchy, movement, pacing and
+narration relationship. Borrow principles, not protected
+artwork, branding or exact scene sequences.
+
+Build a scene plan from the clean transcript. For each
+scene record ID, time range, spoken cue, viewer takeaway,
+asset/evidence, composition, motion, transition, reading
+or playback hold, and SFX if needed.
+
+Choose headtalk layout by purpose:
+- Full-screen headtalk for important explanations, opinions
+  and natural openings/closings.
+- Integrated headtalk with graphics directly beside the host
+  on a shared background; no visible outline around the host.
+- Side-by-side layout with a borderless right portrait when
+  more structured content needs its own space.
+- Demo-focused view with a small borderless bottom-right PiP
+  when useful. Reposition, reduce or hide it if it obscures
+  text, cursor, controls or important motion.
+
+No fixed full-face percentage or maximum hold. Use natural
+cropping, adequate headroom, coherent scale and deliberate
+transitions. Direct cuts are allowed. Use animated layout
+changes only when they improve continuity or explanation.
+
+For demonstrations, find the actual source range that
+matches the spoken cue. Do not assume recordings follow
+narration order. Preserve chronological meaning and real
+outcomes. Use original recordings, purposeful crop/zoom,
+masking, selective dimming and highlights when helpful.
+Do not stack zoom on pre-edited footage. Keep important UI
+readable and unobstructed in every relevant frame.
+
+When recording text is too small or a long prompt/response
+needs clarity, use verified screenshots and exact content
+for faithful hybrid UI reconstruction. Animate typing,
+scrolling, cursor or highlights in sync with the narration
+or actual interaction. Label conceptual illustrations when
+historical evidence is incomplete. Do not fake tool actions,
+progress, playback or outputs.
+
+For explanation, design meaningful graphic objects,
+diagrams, UI fragments, product visuals and kinetic type.
+Use a clear focal point, visual hierarchy, negative space
+and readable holds. Motion should explain relationships or
+direct attention: use masking, connected transformations,
+shared elements, layering, controlled camera moves and
+depth where appropriate. Sync key reveals to speech beats;
+not every word needs a new animation.
+
+Avoid text-heavy slides, repetitive generic cards/icons,
+random decoration, excessive bounce/zoom, unmotivated motion,
+internal production captions, fake UI and unnecessary
+automatic subtitles. Do not reveal teaser content through
+an incomplete blur. Compare outputs with the same framing,
+scale and conditions; preserve actual flaws in the before.
+
+Topic-specific visual ideas: [OPTIONAL: 3–6 actual objects,
+interfaces, results or comparisons; AUTO if none supplied].
+Hook / ending / CTA: [OPTIONAL: instructions; otherwise
+start promptly and end naturally according to the script].
+
+Select representative difficult scenes for motion tests
+before full production, including integrated headtalk,
+dense UI, key transitions or complex graphics as applicable.
+A text-only plan or static styleframe is not proof of motion
+quality. Respect the selected approval checkpoint.
+
+## 5. SOUND DESIGN & PLAYBACK
+
+Music: [DEFAULT: none for headtalk/explainer;
+OPTIONAL: approved file, mood, and permitted usage].
+SFX: [DEFAULT: subtle and purposeful; OPTIONAL: off /
+specific sonic direction].
+Protected playback windows: [OPTIONAL: cue, source file,
+time range if known, original sound/silent, comparison role].
+
+Keep narration clear and primary. Use gentle noise reduction,
+EQ or compression only if needed. Do not repeatedly process
+an approved clean master. Maintain timing and pitch.
+
+Use licensed or approved original SFX for significant
+B-roll actions, interface interactions and reveals. No SFX
+for ordinary headtalk cuts, changes of size or position.
+Do not enforce a fixed number per minute. Music is optional;
+if approved, duck smoothly under speech and avoid masking
+word endings. Commercial sound design may follow a separate
+approved creative brief.
+
+When the viewer needs to hear or evaluate a demo, sample or
+commercial, reserve an independent playback window. Preserve
+source speed, pitch, intentional silence and audio content.
+No overlapping host narration, added music or editor SFX.
+Never double the same source audio from a recording and a
+separate file. Use verified source/time mapping and real
+waveforms or playback indicators. Resume narration naturally.
+
+For A/B comparisons use the same relevant section and
+conditions, with comparable perceived loudness where
+appropriate. Do not process a sample in a way that hides
+the difference being evaluated. Record any excerpting or
+gain matching. Keep all original media unchanged.
+
+Measure the final encoded mix against the production targets
+in HARD RULES. Check clipping, harshness, dropouts, sync,
+double audio and masked speech. Numerical measurements do
+not replace human listening.
+
+## 6. ENGINE & RENDER — REUSE THE WORKING SYSTEM
+
+Use `video-use` as the base video editing toolkit and inspect its available helpers before implementing any processing or rendering functionality.
+
+Reuse the approved AI Fire Production Kit, including the existing local transcription pipeline, HTML/CSS/JavaScript compositor, Chrome-headless renderer, FFmpeg utilities, reusable motion components, and QC scripts where applicable.
+
+Use Remotion when the project requires reusable scene or component-based animation and the existing setup supports it.
+
+Follow this implementation priority:
+
+1. Reuse existing validated `video-use` helpers and Production Kit implementations.
+2. Configure or adapt existing components to meet the video's requirements.
+3. Write project-specific extensions only for functionality or visual treatments that the existing system cannot support.
+
+Do not recreate working functionality, regenerate unchanged assets, or repeat completed analysis and processing. Read only the relevant instructions and source files needed for the current task.
+
+Inspect the actual environment, dependencies, fonts, media specifications, configuration, and resource limits. Do not assume that machine-specific settings or copied virtual environments remain compatible.
+
+On a new environment, validate a short representative render.
+Do not repeat Stage 1 ASR or setup if already validated. Use existing approved
+components; create project-local extensions only when needed.
+Keep the source editable and separate from raw assets.
+
+Render tests for difficult scenes. Use chunked rendering
+and safe concurrency where supported; cache stable assets
+and ASR results. Re-render affected scenes/chunks after a
+targeted fix instead of restarting everything. Maintain
+frame counts, timestamps and continuity at chunk boundaries.
+Record actual progress and failures; do not claim completion
+from an unverified process.
+
+Resume from an approved plan or motion preview without
+repeating already validated work. Keep the editing master
+unchanged unless an authorized correction is required.
+
+A 960x540 review is acceptable for faster iterations if
+accompanied by full-resolution checks of text and layout.
+Final delivery must match the approved output specification.
+Keep the previous version until the new version is approved.
+
+## 7. ACCEPTANCE CHECKS — FIX, VERIFY, REPORT
+
+Run the checks relevant to the authorized scope on the actual
+outputs. Repair objective defects with targeted changes, up
+to three verification passes by default. Report unresolved
+issues rather than looping indefinitely.
+
+1. Speech: no unintended retakes/repetition, truncated words,
+   leaked speech fragments, awkward joins or missing essential
+   content. Verify the clean output and suspicious boundaries.
+2. Content/evidence: claims, prompts, UI, demos, playback and
+   comparison outcomes match the actual sources and narration.
+3. Visual: readable hierarchy, correct logos/fonts, no text
+   clipping/overflow, unintended blank frames, PiP occlusion,
+   incomplete blur, fake UI, leaked internal notes or private
+   information. Check moving sequences and transitions, not
+   just their first/last frames.
+4. Motion/timing: meaningful movements, correct cue timing,
+   enough reading/playback time, no flicker, broken transitions,
+   frozen speaking face or chunk discontinuities.
+5. Audio: clear speech, correct playback windows, no unwanted
+   audio overlap, clipping or sync drift. Measure integrated
+   loudness and true peak on the encoded output.
+6. Technical: verify duration, exact frame count, resolution,
+   frame rate, BT.709 limited tags, audio/video decode and
+   subtitle streams against the approved brief.
+7. Rights and language: asset sources and permissions recorded;
+   consistent American English in authored on-screen copy,
+   preserving genuine source labels and quotes.
+
+Deliver the full review package (or the selected stage's
+relevant files):
+- Review video (or final video after human approval).
+- Editable scene source, components and render scripts.
+- The exact approved/refined headtalk version and updated
+  transcript, cutlist, timeline/cue mapping; reuse existing
+  files rather than duplicating them unnecessarily.
+- Asset provenance/licenses and QC notes.
+- Short report in Vietnamese: exact output paths, version,
+  runtime, measured specs, important decisions and changes,
+  checks actually performed, residual risks and items needing
+  human review.
+
+For revision requests, preserve approved parts, fix only the
+specified scope and recheck adjacent scenes and related cues.
+Do not claim to have watched or listened when you only
+inspected frames or measured/transcribed audio. Human review
+at normal playback speed is required before final approval.
