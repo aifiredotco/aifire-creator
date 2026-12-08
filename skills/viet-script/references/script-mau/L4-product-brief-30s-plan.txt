@@ -1,0 +1,155 @@
+Section 1. Introduction
+Welcome back! In the last lesson, we got our Remotion project running, tested our brand setup, and connected ElevenLabs.
+Now we can finally start working on our first commercial for AI Fire Academy.
+Before jumping into animation, though, we need to figure out what our video should communicate, how it should look and sound, and how everything fits together on a timeline.
+This is what we call pre-production.
+We'll be giving Claude quite a bit of creative feedback along the way, so think of yourself as the client working with a video production team.
+Alright, back into Claude Code we go!
+Section 2. Demo 1 - Campaign & Asset Review
+2.1. Setting up and introducing Prompt 1
+I'll continue in our existing session, make sure Claude can access the materials we prepared in Lesson 2, and select Sonnet with Medium effort.
+For our first prompt, I want Claude to go through our brand rules, product assets, campaign brief, and creative references.
+The idea here is to identify what we've got to work with, what our main message should be, and whether anything could limit our creative direction.
+Notice that I'm also asking Claude to clarify which references it's actually inspected. Depending on how it processes a video, it might only see sampled frames, which can leave out quite a bit of information about the motion and pacing.
+2.2. Reviewing the initial assessment
+Looking through Claude's assessment, it's picked up on some useful details.
+We've got outdated promotions, some sensitive information in our screen recording, and screenshots that might become blurry when enlarged.
+The asset review is helpful, but I'm less convinced by the creative direction. It feels a little too much like a conventional course showcase, and I'd like to tell a more engaging story.
+2.3. Prompt 1B — Refining the creative foundation
+So, in my follow-up prompt, I'm keeping our main message, "Build practical AI skills," while asking Claude to think more carefully about what our audience needs and how we can communicate that through our existing visuals.
+2.4. Deciding whether we need additional assets
+Claude's suggested capturing some extra footage of someone completing an actual AI task through one of our tutorials.
+That could certainly help, but I think our existing materials are enough if we focus on the structured learning experience rather than demonstrating real-world results.
+I'll select Go without it and move forward.
+2.5. Creative takeaway — Working with limited assets
+Here's a useful tip when working with limited materials. If you can't visually support a particular message, consider adjusting your creative direction to fit the evidence you already have.
+It can save you quite a bit of unnecessary production work.
+Section 3. Demo 2 — Creative Concept & Styleframe Development
+3.1. Prompt 2 — Developing creative concepts
+Now that we've got a clearer idea of our campaign, I'd like to explore a few different ways of telling the story.
+I'll switch to Opus with High effort for this part.
+In this prompt, I'm asking Claude to develop three distinct concepts, including their narrative structure, visual style, motion direction, and key visual moments.
+I also want Claude to explain the strengths and limitations of each option based on our available assets.
+3.2. Reviewing the three concepts
+Alright, we've got three directions here.
+The Through-Line uses a recurring line to connect different parts of the story. Foundation Up takes a more architectural approach, while Question Marks plays around with bold typography and punctuation.
+I really like the dimensional quality of Foundation Up and some of the graphic ideas from Question Marks. Overall, though, I think The Through-Line has the strongest storytelling potential.
+3.3. Prompt 2B — Refining The Through-Line
+There are a few things I'd change before moving forward.
+The opening with all these floating AI terms feels a little familiar, and using the line to drive every animation could get repetitive pretty quickly.
+I'd also like the Academy itself to have a much stronger product reveal.
+I'll give Claude that feedback and bring in some of the qualities I liked from the other two concepts.
+3.4. Reviewing the revised concept
+Now this is a more interesting direction.
+We start with a wall representing the overwhelming amount of AI information out there, cut through it to reveal the Academy, and eventually bring that wall back as a doorway.
+There's a storytelling technique here called setup and payoff. By bringing back an element we've introduced earlier and giving it a new meaning, we can make the ending feel much more connected to the opening.
+Our ribbon also has more variety in how it's used, which gives us greater flexibility when we start animating.
+I'm happy with the concept, but I'd like to see what it actually looks like.
+3.5. Prompt 2C — Creating styleframes
+I'll switch to Accept Edits and ask Claude to create three styleframes using our existing brand and product materials, then save them in a separate test folder.
+If you're unfamiliar with styleframes, they're essentially still images showing what key moments in your video might look like.
+They're particularly useful for checking composition, colours, and typography before investing time in animation.
+3.6. Reviewing the initial styleframes
+Let's open these up.
+I quite like the sense of depth in our product shot. The opening typography, though, feels too fragmented, and there's a bit too much going on in our closing composition.
+I'm finding it difficult to decide where I should be looking first.
+3.7. Prompt 2D — Refining the styleframes
+For this revision, I'll ask Claude to simplify the opening, introduce more course imagery, and split the ending into two connected visual moments.
+3.8. Reviewing the revised styleframes
+These updated designs feel more balanced.
+Our opening typography is more cohesive, the product shot has a clearer focal point, and the closing message has enough space to stand out.
+3.9. Creative takeaway — Visual hierarchy
+When reviewing your own designs, pay attention to where your eyes naturally go first.
+You can guide the viewer's attention through size, contrast, positioning, and the amount of empty space around an element.
+If everything is competing for attention, your main message can easily get lost.
+I'm happy with this art direction, so we'll approve it and test the finer details once we start animating.
+Section 4. Demo 3 — Commercial Script Development
+4.1. Prompt 3 — Writing the commercial script
+We've got our visual direction sorted, so let's figure out what our commercial is going to say.
+I'll switch back to Sonnet with Medium effort and select Plan Mode.
+Based on our approved concept, I'm asking Claude to write a concise voiceover, suggest alternative opening hooks, and work out what additional text should appear on screen.
+4.2. Reviewing the first draft
+Reading through this, I quite like how Claude brings back the phrase "a way in" towards the end.
+However, the opening narration repeats what we're already showing visually, and the middle starts to sound like a list of courses.
+4.3. Creative takeaway — Giving visuals and narration different roles
+Something I like to do when writing commercials is give the visuals and narration different jobs.
+Our course imagery can show viewers the variety of learning materials available, while the voiceover talks about their learning experience.
+That way, we can communicate more without squeezing too much information into the narration.
+4.4. Prompt 3B — Refining the script
+I'll choose to revise the script, select Other, and give Claude some more specific feedback on the opening, product introduction, and overall flow.
+4.5. Prompt 3C — Finalising the script
+This version feels much more focused on the viewer.
+There are still a couple of phrases that sound slightly unnatural to me, so I'll make those edits myself and give Claude the exact wording I want to use.
+Sometimes it's quicker to make those small adjustments yourself than go through another round of prompting.
+Now let's hear how our script sounds as a voiceover.
+Section 5. Demo 4 — Voiceover Production & Refinement
+5.1. Prompt 4A — Exploring voice options
+Remember the ElevenLabs connector we set up in Lesson 3? We're going to put that to work now.
+I'll ask Claude to check our account, recommend suitable voices with existing audio samples, and suggest generation settings and an estimated credit cost.
+I'm also telling it to hold off on generating anything until we've chosen a voice.
+5.2. Reviewing the voice samples
+Claude's recommended Sarah for her warm, reassuring delivery.
+Having listened to the samples, though, I actually prefer Matilda. She's got a slightly brighter, more energetic delivery, which I think will work better with our motion graphics.
+5.3. Prompt 4B — Generating our first voiceover
+In the next prompt, I'll specify the voice ID, speech model, generation settings, and our exact approved script.
+I'm asking for just one take using Eleven v4. We can listen to that first before using more credits on revisions.
+5.4. Commercial licensing and subscription confirmation
+Oh, there's something important Claude's flagged here.
+My free ElevenLabs plan doesn't include commercial usage rights. Since we're making an advertisement, I'll upgrade to Starter and confirm the subscription before proceeding.
+When doing this yourself, make sure your chosen plan, voice, and model allow the kind of commercial use you've got in mind.
+5.5. Reviewing the first voiceover
+Alright, we've got our first take. Let's give it a listen.
+It comes out at just under 28 seconds. The delivery feels a little rushed to me, particularly during some of those longer sentences.
+I'd like to give those moments a bit more breathing room.
+5.6. Prompt 4D — Exploring replacement voices
+Claude's also mentioned that Matilda is being retired.
+Since we're building a workflow we'd like to use again, I'll ask Claude to recommend some of the newer Infinity Voices instead.
+After listening to the alternatives, I've decided to go with Maisie.
+5.7. Reviewing the proposed audio tags
+Over here, Claude's suggested using audio tags.
+These are instructions we can place within our script to guide things like emotion, emphasis, and pauses, depending on the speech model we're using.
+I think we've got a few too many tags here, though. Constantly changing the delivery halfway through sentences could make the narration feel unnatural.
+5.8. Prompt 4E — Generating the revised voiceover
+I'll simplify those instructions, focus on a few important moments, and generate another take.
+Let's keep the original audio file as well, so we can compare the two versions.
+5.9. Comparing V1 and V2
+Interestingly, our new version is actually shorter, at 26 seconds, although Claude's measurements show slightly longer pauses between paragraphs.
+Listening to both, I prefer the delivery of this second version. It feels more suitable for the commercial we're planning.
+5.10. Creative takeaway — Prioritising delivery over duration
+When choosing a voiceover, pay more attention to how naturally it communicates the message than how long it runs.
+We can always introduce additional breathing room through product reveals, visual storytelling, and transitions.
+I'll go with this second take and use it as the timing reference for our animation.
+Section 6. Demo 5 — Timed Storyboard Development
+6.1. Prompt 5 — Creating the production storyboard
+We've now got our creative direction, styleframes, script, and voiceover. It's time to bring those pieces together.
+I'll switch to Opus with High effort and Accept Edits.
+For this prompt, I'm asking Claude to inspect our audio, work out the timing of each narration passage, and develop a scene-by-scene production storyboard.
+Each scene should describe its composition, product assets, movement, transitions, and any accompanying music or sound effects.
+I'll have Claude review the plan for potential issues and save it inside our Campaign Brief folder.
+6.2. Reviewing the audio-to-video timing map
+Let's open the storyboard and take a look.
+Our commercial is planned to run for just over 45 seconds, even though our narration is only 26 seconds long.
+Claude's distributed the narration across a longer timeline, leaving additional space for product reveals, transitions, and reading time without changing the voiceover's playback speed.
+Notice that some of the speech boundaries are estimated, so we'll still need to check the actual synchronisation by ear during production.
+6.3. Reviewing the motion choreography
+Scrolling down to our scene descriptions, there's quite a bit of detail about how the elements should move.
+Take our product reveal, for example. The supporting course images arrive at different depths, while the main image rotates towards the viewer and settles into a readable position.
+I particularly like having that settled moment. When everything is constantly moving, viewers can struggle to take in important product information.
+6.4. Prompt 5B — Final storyboard adjustments
+There are still a couple of things I'd like to change.
+Our opening wall stays completely still for over five seconds, which could feel quite slow. I'll ask Claude to introduce a little more visual progression.
+It's also planning to scatter our actual Academy lesson titles before organising them into a curriculum. That could unintentionally give viewers the impression that our product is disorganised.
+I'd rather use generic AI-related phrases to represent that overwhelming amount of information, then introduce our structured curriculum as the solution.
+Finally, I'll ask Claude to separate the production techniques we can reuse from the creative decisions we've made specifically for this campaign.
+6.5. Reviewing the final storyboard
+Looking at the revised document, we've now got more visual development in the opening, a clearer way to introduce our curriculum, and a better distinction between our brand requirements and campaign-specific ideas.
+I'm happy to move forward with this direction.
+We'll still need to confirm asset permissions and check readability, audio synchronisation, and those more ambitious movements during production.
+Think of this storyboard as our production guide. Once we see everything in motion, we may find better ways to execute some of these ideas while preserving our original creative direction.
+Section 7. Outro
+And that wraps up our pre-production!
+We've gone through quite a few rounds of feedback, but we've now worked out what our commercial needs to communicate and how we're planning to bring it to life.
+When you're working on your own campaign, try to understand the reason behind each creative decision. It'll make reviewing Claude's work and giving useful feedback much easier.
+Make sure you've got your creative direction, approved script, voiceover, and production storyboard ready.
+In the next lesson, we'll bring everything into Remotion, build our first commercial, and see how well these ideas actually translate into motion graphics.
+I'll see you there!

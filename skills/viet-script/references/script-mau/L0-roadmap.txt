@@ -1,0 +1,25 @@
+1. Hook & The Opportunity
+Wait, you're still spending thousands of dollars learning how to edit videos like a pro or hiring someone to edit them for you in the big 2026? Really?
+Well, don't get me wrong. Knowing how to edit videos is a pretty cool skill, but getting good enough to create something like this... or even something like this... can take a lifetime. And let's be real, not everyone has the time or the budget for that.
+Meanwhile, out there, everyone and their mother are already creating some pretty impressive videos using Claude Code, even with very little editing experience.
+Just look at some of these examples. People are using Claude to edit footage, create custom animations, add motion graphics, and even put together entire product launch videos.
+The reason everyone's jumping on this trend is that you can simply describe what you want in plain English, let Claude handle much of the technical work, and make adjustments along the way.
+And if you're running a business or creating content for a brand, this opens up some really interesting possibilities.
+2. The Problem We're Solving
+Let's say you've just launched a new product. You give Claude your logo, brand colors, product images, and a couple of creative references. After a few rounds of back-and-forth, you've got a pretty decent marketing video.
+Then, a week later, you've got another campaign coming up, and suddenly, you're back to explaining your brand and editing style all over again.
+That can get old pretty fast, especially if you're running a business on your own.
+Ideally, you'd want to have your own video production workflow that you can keep coming back to and adapt whenever you need something new.
+3. What We'll Build in This Course
+And that's exactly what we're going to build in this course with Claude Code and Remotion.
+If you've never heard of Remotion before, it's basically a framework that lets you create videos with code. With Claude Code doing much of the coding for us, we can build and edit videos by giving instructions in plain English.
+We'll start with a real set of brand assets and work our way up to a complete marketing video from scratch.
+Of course, AI doesn't always get things right on the first try, so I'll walk you through how to evaluate early drafts, fix awkward animations, and refine the visuals into a commercial you'd actually feel comfortable using for your business.
+Once we've got our first video ready, we'll put our workflow to the test with a whole new campaign for the same brand.
+4. Who This Course Is For
+If you're a marketer, a business owner, a solo founder, or a content creator, feel free to follow along with the resources I'll be using or give it a go with your own brand.
+You don't have to be a developer or an After Effects wizard, although some basic experience with AI will definitely help.
+5. What You'll Walk Away With
+By the end of this course, you'll have two finished marketing videos and your own reusable video project that you can build on as your business grows.
+And the next time a new campaign lands on your desk, you won't have to start from square one.
+So, let's get into it!

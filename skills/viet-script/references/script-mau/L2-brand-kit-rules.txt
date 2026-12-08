@@ -1,0 +1,96 @@
+Introduction
+Welcome back! In the last lesson, we gave Claude a website link and saw how three different approaches turned it into a motion video.
+This time, we're going to work with our own brand and give Claude a little more direction.
+I'll show you exactly what I've prepared for AI Fire, how I've organised everything, and how we can turn those materials into a set of video rules that we'll use throughout the course.
+I've also prepared a template for you, so feel free to follow along with your own brand.
+1. What Makes a Brand Kit Video-Ready?
+Before we start collecting files, here's something worth understanding.
+Imagine handing a video editor your logo, some product photos, and a couple of videos you like. They'd probably still have questions about which logo to use, how much freedom they have with your colours, and what exactly you like about those references.
+Claude needs pretty much the same information.
+Take our logo, for example. Instead of just saying "Use the AI Fire logo," I'll point Claude to the original file, explain how it should be used, and specify what we'll check in the finished video.
+That's the kind of direction we want to establish for our brand.
+2. The Four Inputs We'll Prepare
+Alright, let's open up my working folder. I've organised our materials into four main categories, so let's go through them one by one.
+A. Brand Kit
+First up, we've got our Brand Kit.
+If I open the Logos folder here, you can see three versions of the AI Fire logo: our primary logo, a white version for dark backgrounds, and a smaller brand icon.
+I'd recommend preparing a high-quality logo with a transparent background. It'll give you much more flexibility when you're placing it over different colours, images, or footage.
+Moving on to our colours and fonts, I've got the exact hex codes for our brand palette, along with Poppins for headlines and Open Sans for supporting text. I've also included the actual font files.
+If you've already got brand guidelines for your business, pop those into this folder as well. Otherwise, you can document your colours, fonts, and visual preferences using the template we'll fill in later.
+B. Product Assets
+Now that we've covered our brand identity, let's look at what we're actually promoting.
+Inside Product Assets, I've got separate folders for AI Fire Academy and AI Fire Newsletter.
+Since both are digital products, I'm mainly working with website screenshots, content thumbnails, and screen recordings.
+If we open the Newsletter folder, for example, you can see I've selected six article thumbnails covering different topics, along with a recording of our website.
+Here's a little tip when collecting your product visuals. Try to capture both the overall experience and some of the smaller details.
+A full website screenshot helps establish what the product looks like, while a close-up gives us something specific to highlight during an animation.
+If you've already got a business website, you can also use it as an additional source of imagery. Just make sure you've got the necessary marketing usage rights, especially for artwork containing third-party logos or images of other people.
+For physical products, I'd collect photos from different angles and short clips showing the product in use. If you're promoting a service, portfolio images and examples of your work can be just as useful.
+One more thing: keep your screenshots high-resolution and your screen recordings slow and controlled. We'll have much more room to crop, zoom in, and animate them later without sacrificing too much image quality.
+C. Campaign Brief
+Next, let's give Claude some context about what we're trying to achieve with each video.
+Over here, I've prepared two separate campaign briefs, one for the Academy and another for the Newsletter.
+Both products share the same brand identity, but they're going to need different marketing messages.
+When preparing your own brief, describe what you're promoting, who you're trying to reach, and what you'd like viewers to understand or do after watching the video.
+You'll also want to include the main product benefits, your call to action, and any requirements for the video's length, format, or publishing platform.
+If you're including statistics, testimonials, or specific product claims, make sure you've got something to back them up.
+You can keep this document fairly simple. We'll work out the commercial script and creative concept together in Lesson 4.
+D. Creative References
+And now for one of my favourite parts of video production: finding creative references.
+I've picked out three motion design videos for AI Fire. Let me show you what I'm looking for in each one.
+In this first example, I particularly like the storytelling, expressive typography, and overall composition.
+Moving on to the second video, pay attention to how the product and supporting elements move at different depths. I'd love to bring some of that dimensional quality into our commercial.
+This third example is particularly useful for us because it shows how website content can be presented in a more engaging way.
+When choosing your own references, try to identify the specific techniques you'd like to use.
+Perhaps you like how a headline appears, how the camera moves towards a product, or how an element transforms into the next scene.
+I'd recommend taking screenshots of those moments and adding short notes with timestamps explaining what caught your attention.
+You can see I've done exactly that here, organising my references into motion and visual folders.
+Depending on how Claude processes your reference videos, it might only be able to inspect sampled frames. Your notes can help communicate some of the movement and pacing that those frames don't capture.
+We'll borrow the creative techniques we like and adapt them to our own brand without including the original reference footage in our commercial.
+E. Organising Our Working Directory
+Now, if we zoom out and look at the entire working directory, you can see those four folders we've just covered.
+I've also created separate folders for audio, tool tests, our Remotion project, and the finished videos.
+I'd suggest setting up something similar on your computer. It'll make things easier for both you and Claude when we're working with multiple campaigns and different versions of our videos.
+3. Turning Our Assets Into Video Rules
+So, we've got all these materials ready. How do we make sure Claude actually uses them the way we want?
+That's where our Brand Video Rules file comes in.
+Let me show you what I've prepared for AI Fire.
+Over here, I've specified our original logo file and explained that Claude should preserve its artwork and proportions. If it can't find the file, I want Claude to tell me rather than create a replacement.
+Further down, we've got our approved colours, fonts, and some preferences for typography, product imagery, and motion.
+For AI Fire, I'm going for an editorial look with expressive typography and layered visuals. I've also noted a few things I'd like to avoid, such as repetitive card layouts, unnecessary fades, and made-up product interfaces.
+When you're writing these rules, give some thought to how much creative freedom you want Claude to have.
+Our logo, fonts, and core colours should generally stay consistent, but things like composition, headlines, product imagery, and animation style can evolve between campaigns.
+That flexibility will come in handy when we create our second commercial.
+4. Understanding What Needs Testing
+Before we fill in the template, let me quickly explain these three statuses you'll see throughout the document.
+Approved means you've confirmed the information or authorised the creative decision.
+Needs Testing means we still need to see how something works inside an actual video composition.
+And Missing or Pending means there's information we haven't confirmed yet.
+Take our logo here. I know we're using the correct artwork, so I can mark that as Approved. However, I haven't tested how large the logo should appear inside a video or how much space it needs around it.
+I'll leave those details as Needs Testing for now.
+The same goes for longer headlines. We can establish rules for text wrapping, but we'll need an actual preview to see whether those rules work.
+We'll put some of these to the test in the next lesson.
+5. Let's Fill In the Template Together
+Alright, now it's your turn.
+Download the resource pack attached to this lesson and extract it into a folder on your computer.
+Inside, you'll find a Start Here guide, the Brand Video Rules Template, a completed AI Fire example, and an Asset Readiness Checklist.
+These documents use Markdown, which is basically a plain text format with some simple formatting symbols. You can open and edit them using Notepad.
+I'll open the template now. Everything inside these square brackets is where you'll enter your own information.
+First, I'll make a copy of the template, rename it Brand Video Rules, and save it inside my Brand Kit folder. Make sure you keep the original .md file extension.
+Let's start with Brand Identity. I'll enter AI Fire and our website here. If you don't have a website or slogan, you can simply enter None.
+Moving down to the logo section, we've got four important fields.
+Under Source, I'll enter the file path leading to our original logo.
+The Action field tells Claude how to use it, Status indicates whether we've approved or tested that rule, and Check describes how we'll verify the result.
+Notice how the logo scale and margins are still marked Needs Testing. I'll leave those unchanged until we've seen our Remotion preview.
+Next, I'll enter our brand colour values and font families, then point Claude to the folder containing our actual font files.
+Scrolling down, we've got sections for product assets, campaign information, and creative references.
+Since we've already prepared separate documents and folders for those materials, I'll enter their locations, a short campaign summary, and a few notes about the visual techniques I'd like to explore.
+There's no need to copy our entire campaign brief into this file. Claude can refer to the original document whenever it needs more detail.
+Before saving, I'll double-check that these file paths actually lead to the right materials.
+I'll also have another look through our product imagery for blurry text, outdated promotions, private information, or artwork we haven't cleared for marketing use.
+Finally, I'll save our Brand Video Rules file and open the Asset Readiness Checklist. Work through these items and mark anything that still needs your attention.
+6. What's Next?
+By now, you should have your brand materials organised and a Brand Video Rules file that Claude can work with.
+Take a little time to prepare your own materials, or use the AI Fire example if you'd prefer to follow along with me.
+In the next lesson, we'll connect Claude Code with Remotion, bring these exact rules into our project, and create a short branded animation to test how everything works together.
+I'll see you there!

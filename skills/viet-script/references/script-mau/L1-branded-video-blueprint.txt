@@ -1,0 +1,53 @@
+Introduction
+Welcome to Claude Code + Remotion: Create On-Brand Marketing Videos & Workflow! I'm Evie from AI Fire, and over the next eight lessons, I'll show you how to build your own video production workflow from scratch, even if you've never written a single line of code.
+We'll work with actual brand materials and create marketing videos that you can adapt for future campaigns.
+But before we start building anything, I'd like to clear something up.
+1. Do We Really Need Remotion?
+These days, you can literally open Claude, ask it to create an animation, and get a pretty impressive result. There are also plenty of free video editing skills on GitHub that can do some seriously cool stuff.
+So why go through the trouble of setting up Claude Code and Remotion?
+Well, I've prepared a little experiment to help you figure out when this workflow is actually worth using.
+We're going to give Claude the same task using three different approaches and see how the results compare.
+2. Why Not Just Use Claude Chat?
+Ever since Anthropic released Claude Opus 5.5, people have been coming up with some pretty incredible motion graphics. And with Fable 5.2 coming out in November, we've seen everything from cinematic 3D animations to full-blown product launch videos.
+Just take a look at some of these examples.
+Behind the scenes, Claude writes the code that brings these visuals to life. You can even create and edit short animations directly inside Claude Chat using Artifacts.
+Let me show you what that looks like.
+For this experiment, I'm using a campaign website from Appcharge called Rockstars of DTC.
+I'll give Claude the website link and a prompt asking it to create a short promotional video using the artwork, copy, and visual identity from the page.
+I'm keeping all three tests silent so we can focus on the visuals and movement.
+Alright, here's what we've got.
+We've got concert-style typography, album artwork, oversized numbers, and some pretty bold colour changes. For a single prompt and a website link, I'd say that's a decent result.
+Some scenes feel a little like animated posters, but Claude's picked up the overall creative direction quite well.
+If you're making a quick animation for a presentation or a one-off announcement, this might already be enough.
+Things get a little more complicated when you're working with multiple scenes, audio files, product assets, and several rounds of revisions. That's where Claude Code comes in handy.
+Instead of uploading individual files into a chat, we can give Claude access to an entire project folder on our computer.
+From there, it can read our brand materials, create and edit files, and run the code locally. So if we want to replace an image or adjust an animation later, Claude can work directly with the existing project.
+Now, there's another way we can take advantage of that.
+3. Why Not Use a Ready-Made GitHub Skill?
+You might've come across some of the video editing skills people have been sharing on GitHub lately.
+If you're new to GitHub, it's basically a platform where developers share their code, including ready-made tools and skills that we can use with Claude Code.
+You'll usually find a README file explaining what each project does and how to get started.
+For this next test, I'm going to use huashu-motion. It can help Claude create product launch videos, compose music, and even provide a visual editor where you can point out things you'd like to change.
+Let's give it the same task.
+I've already installed huashu-motion for this experiment. Claude may recognise the Skill automatically, but I'll call it directly to make sure we're using it, then paste in the same Appcharge prompt.
+And here's the result.
+I quite like what it's done with the vinyl records, neon-yellow numbers, and rapid colour changes. Those details work really well with the concert theme.
+One thing I'd change is the timing of some of these statistics. They disappear a little too quickly, so I'd give viewers more time to read them before publishing.
+Now, let's try the same thing with Remotion.
+I'll open another local project folder, just like before. 
+Let's see what Claude comes up with this time.
+We've got some nice layered artwork, oversized numbers, and tracklist details. A few compositions feel a little crowded, but the visual identity stays consistent throughout the video.
+And over here in Remotion Studio, I can play the animation, move through the timeline, and inspect individual frames whenever I need to.
+Looking at all three results, it's interesting how differently Claude has interpreted the same website and prompt.
+Neither of the Claude Code approaches was as quick as Claude Chat in my tests, so that's something to consider if you're just making a one-off video.
+Ready-made Skills are also a great option for saving production time, and some of them actually use Remotion under the hood.
+For this course, though, I want us to have more control over how our project is organised, how our brand rules are applied, and which animation components we can reuse.
+We could customise an existing Skill to do this, but building our own Remotion project gives us the flexibility to develop a workflow around our specific business needs.
+4. When Is This Workflow Worth Building?
+Before we move on, here's how I'd decide whether to use this approach.
+If you're only making a quick video every now and then, I'd keep things simple. Claude Chat or an existing video editing Skill might do everything you need without the extra setup.
+But if you're regularly creating marketing videos for different products or campaigns, having your own reusable project starts to make a lot more sense.
+You'll still need to make creative decisions, review the output, and occasionally give Claude a few rounds of feedback. The advantage is that you're building on an existing production system instead of explaining your entire brand from scratch every time.
+So, in the next lesson, we'll get our materials organised and turn our brand guidelines into a set of practical rules Claude can follow.
+Feel free to bring your own brand assets or follow along with the sample resources I've prepared.
+I'll see you there!

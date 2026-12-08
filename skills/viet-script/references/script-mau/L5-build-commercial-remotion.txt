@@ -1,0 +1,86 @@
+Section 1. Introduction
+Welcome back! In the last lesson, we put together our creative concept, styleframes, voiceover, and production storyboard.
+Today, we're bringing all of that to life in Remotion. I'll also show you how to navigate your project, review your first cut, and give Claude feedback when things don't quite turn out as expected.
+Hopefully, with all that preparation behind us, we can get through this one with fewer prompts!
+Section 2. Demo 1 - Building Our First Commercial
+2.1. Introducing Prompt 5A
+Back in our existing Claude Code session, I'll use Opus with High effort and Accept Edits.
+In this prompt, I'm asking Claude to read our production documents and create a new composition called AcademyCommercial.
+Our storyboard specifies 45.2 seconds at 30 frames per second, which gives Claude 1,356 frames to work with.
+I want Claude to set up the audio timeline first, build each scene as a separate component, and reuse our existing brand configuration. This makes it easier to adjust individual scenes without rebuilding the whole video.
+I'm also asking it to test our more challenging animations early, particularly the dimensional product reveal, and check both the code and rendered visuals before delivering the first cut.
+Alright, let's send it off.
+2.2. Reviewing Claude's implementation
+Looking at Claude's response, all six scenes are in place.
+Interestingly, even though the code checks passed, Claude still found some visual issues. Our curriculum text was too small, the ribbon covered part of a headline, and the doors disappeared too abruptly during a transition.
+That's why I always recommend checking the rendered visuals as well as the code. A technically functional animation can still have plenty of design problems.
+Claude's addressed these issues within the same task, so we haven't needed separate prompts for each fix.
+2.3. Checking our production files
+Let's head into our Tool Tests folder and open Lesson 05 First Cut.
+Here we've got our draft video, production report, and several full-resolution stills.
+Notice that the preview is only 960 by 540 pixels. During production, I prefer using lower-resolution previews to review movement and pacing, then checking full-resolution stills for details like typography and image quality.
+This can save you a fair bit of rendering time when you're working through revisions.
+Section 3. Demo 2 - Navigating Remotion Studio
+3.1. Reopening our project
+Before watching the commercial, let's open the project itself.
+Claude stopped our local preview server after testing, but all our project files are still here.
+Open your Remotion project folder, which in my case is aifirevideo. On Windows, click the address bar, type CMD, and hit Enter.
+Now type npm run dev in the command prompt screen and press Enter. Wait a few sec, then open the local address shown in the terminal, and keep that terminal running in the background.
+3.2. Exploring the composition and timeline
+Over on the left, we've still got BrandPreview alongside our new AcademyCommercial composition.
+I'll select the commercial. On the right, we can see its resolution, duration, and frame rate.
+Having multiple compositions in one project means we can create different videos using the same brand configuration and shared components.
+Down here is our timeline. I'll hit Play, pause the video, and move the playhead to around six seconds to inspect our opening transition.
+We can also step through individual frames to catch things like overlapping elements or unexpected jumps.
+When something looks wrong, note down the scene and frame number. This helps Claude locate the problem much more precisely.
+If playback looks choppy in Studio, check your rendered video before changing the animation. It could simply be a preview performance issue.
+3.3. Editing generated sequences
+Now, here's something to watch out for.
+If I select this sequence and try to delete it, Remotion warns me that it's been duplicated eight times through our code.
+Deleting it would remove all eight instances, so I'll hit Cancel.
+If you only want to change one instance, ask Claude to target that particular scene or element while leaving the others intact.
+Section 4. Demo 3 - Reviewing Our First Cut
+4.1. Watching the commercial
+Alright, enough looking at the project. Let's open our rendered preview and see what we've actually made.
+4.2. Creative review
+Well, frankly speaking, I'm quite disappointed.
+Putting myself in the shoes of a potential Academy customer, I don't think this video would hold my attention for 45 seconds. I'm also barely seeing the actual product, particularly in what should be our main product reveal.
+Claude's used text-based alternatives because we hadn't fully clarified the usage rights for our course artwork.
+From a motion design perspective, several compositions stay almost unchanged for too long, and some transitions remind me of PowerPoint slides.
+Compared with the references we prepared earlier, I'd love to see more interesting changes in scale, perspective, colour, and the way elements move together.
+We're missing music and sound effects too, although adding those won't magically fix our visual problems.
+4.3. Creative takeaway - Giving actionable feedback
+When reviewing your own video, try to pinpoint what's causing your reaction.
+For instance, if a transition feels awkward, look at whether the movement from one scene carries naturally into the next.
+Rather than asking Claude to make everything more dynamic, describe the specific problems you've noticed and how you'd like the viewer's experience to improve.
+Let's put that into practice.
+Section 5. Demo 4 - Improving Our Commercial
+5.1. Introducing Prompt 5B
+For this revision, I'm keeping our concept, narration, and overall structure while giving Claude more freedom with composition, transitions, and movement.
+I've included specific feedback for each scene, particularly the opening and product reveal.
+I'm also clarifying which product assets Claude can use and allowing it to source additional imagery from our official website.
+If you've got your own business website, this is a handy way to expand your asset library, provided you've got the necessary marketing usage rights.
+Finally, I'm asking Claude to back up our existing implementation and keep the first preview for comparison.
+5.2. Reviewing Claude's changes
+Claude's found the Google AI Ecosystem Playbook artwork on our courses page. It couldn't find the Personal Brand Playbook cover there, so it's cropped that one from our local course library screenshot.
+It's also saved local copies and documented their sources. This means future renders won't depend on those website image links remaining available.
+We still need to confirm any outstanding usage rights before publishing.
+5.3. Reviewing V2
+Let's see how much of a difference our feedback has made.
+We've now got genuine course artwork in the introduction, and our product reveal leads into the actual Academy course library.
+That gives viewers a clearer impression of the product.
+As for the motion, though, I was expecting a much bigger improvement. Despite some additional movements and colour treatments, the overall execution still feels quite basic.
+At this point, sending another general refinement prompt would probably be an inefficient way to work.
+5.4. Understanding Claude's video review limitations
+Claude's mentioned something interesting in its final response.
+In our current workflow, it's inspecting extracted frames and animation code rather than experiencing the video through continuous playback.
+That helps explain why it can spot layout problems but struggle to evaluate how fluid or engaging the movement actually feels.
+However, remember those impressive animations we saw back in Lesson 1? Claude can produce much stronger motion, so we need to rethink how we're directing and testing it.
+Instead of repeatedly rendering our entire commercial, I'd like to test shorter animation sequences first and build on the ones that actually work.
+Section 6. Outro
+We've now got a complete, editable commercial with our original narration and genuine product imagery, although its creative quality still needs quite a bit of work.
+Keep both versions of your video and make a note of what you'd like to improve.
+
+
+In the next lesson, we'll experiment with more sophisticated motion techniques, refine our visual direction, and bring everything together with music and sound design.
+I'll see you there!

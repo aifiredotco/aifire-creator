@@ -1,0 +1,84 @@
+Introduction
+Welcome back! In the last lesson, we organised our brand materials and turned them into a Brand Video Rules file. Now let's actually put those rules to work.
+Today, we'll set up Remotion with Claude Code, create a short branded animation, and run a few tests to see how well Claude follows our instructions. We'll also connect ElevenLabs so we're ready to generate our commercial's voiceover in the next lesson.
+Alright, let's open Claude Desktop and get everything set up.
+1. Open a Clean Project
+I'll head over to the Code tab, click New Session, and select Local.
+Now we need to choose a folder for our project. Remember the working directory we organised in the last lesson? I'll open that and select the folder called 07-Remotion Project.
+You can choose a different location on your computer, but make sure you know where your original brand materials are stored.
+By choosing Local, we're allowing Claude to work directly with our project files and run commands on our computer. For this initial setup, I'll use Manual permissions so I can review those actions before approving them.
+2. Set Up Remotion
+Before we install Remotion, there's one thing we'll need on our computer: Node.js. It allows us to run the development tools our Remotion project depends on.
+If you haven't installed it yet, I've included a step-by-step setup guide with this lesson. If you're unsure whether you already have it, Claude can check that for you.
+Back in Claude Code, I'll select Sonnet with Low effort and paste in our first prompt.
+Let me quickly walk you through what we're asking Claude to do here. I want it to check our system requirements, create a blank Remotion project if needed, install the official Remotion Agent Skills, and get Remotion Studio running.
+These Skills give Claude additional guidance on how to build animations and work with Remotion, so we can handle the setup without writing any code ourselves.
+Let's send the prompt.
+Whenever Claude asks for permission to run a command, take a moment to check what it's doing before clicking Approve.
+Alright, Claude's given us a local preview link. I'll click Open, and here we are in Remotion Studio.
+This is where we'll preview our videos, play animations, and navigate through the timeline.
+I'll hit Play and move the playhead around a little. Obviously, there's not much happening on screen yet, but that's fine. We've confirmed that our project opens and the preview works.
+Now we can start bringing our brand into it.
+3. Connect the Brand Rules
+Let's go back to our Brand Kit folder for a second.
+Here's Brand Video Rules.md, the exact file we created together in Lesson 2. We've already documented our approved logo, colours, fonts, visual preferences, and the things we still need to test.
+We'll use this as our main reference for brand rules throughout the course.
+Back in Claude Code, I'll start a new session and select the Remotion app folder we've just created, called aifirevideo.
+Since everything's already installed, we can work directly inside this project. I'll switch to Sonnet with Medium effort and paste in our second prompt.
+Notice how I'm pointing Claude to the original rules file, along with our logo and font files.
+I'm also telling Claude to leave those original materials untouched. It can copy the necessary assets into our Remotion project, but if something's missing, I want it to flag the problem rather than create a replacement logo or guess which font we're using.
+This way, we can keep our original brand materials intact while giving Claude everything it needs for video production.
+4. Create and Check BrandPreview
+So, what are we actually building with this prompt?
+I'm asking Claude to create a five-second test composition called BrandPreview, featuring our logo, a headline, and a short supporting line.
+Claude will also create something called a brand configuration. Think of it as a central place in our project's code where we store things like our approved colours, fonts, and logo location.
+Having those details in one place makes them much easier to reuse across different scenes and future videos.
+Alright, let's send it and see what we've got.
+I'll quickly open the brand configuration Claude's created. Here we can see our exact colour values, Poppins for headlines, and Open Sans for supporting text.
+I'll also check that the logo points to our actual image file.
+Now, heading back into Remotion Studio, I'll select BrandPreview on the left and hit Play.
+There we go. We've got our logo, headline, supporting text, and a little animation.
+At this stage, I'm mainly interested in whether our logo retains its original proportions, our fonts load correctly, and the colours match our brand rules.
+We've kept the animation deliberately simple so it's easier to spot any problems with our brand setup before we get into more complex motion graphics.
+Everything looks good with this headline, but what happens when we give it something a little more challenging?
+5. Test a Headline That Might Break
+Remember those Needs Testing items in our Brand Video Rules file? Let's put one of them to the test.
+With BrandPreview selected, look over here on the right, under Default Props.
+We've got a field containing our headline. Since Claude has made this text configurable, we can change it directly in Studio without touching the code.
+I'll click into the field and replace our short headline with a much longer sentence.
+Let's see how the layout responds.
+As you can see, the headline now wraps onto multiple lines, but it still fits within the frame and remains readable.
+That's exactly the kind of flexibility I want from a reusable video project. Our future campaigns will have different headlines, and I'd rather catch potential layout problems now than deal with them every time we create a new video.
+If your text gets cut off or becomes too small, ask Claude to adjust the line breaks, font size, or spacing, then test it again with the same headline.
+I'm happy with how ours handles this, so I'll restore the original text.
+There's one more thing I'd like to check before we move on.
+6. Check the Finished Test Video
+Claude's also rendered a video of our original five-second composition.
+If you're new to video production, rendering simply means turning our composition into a video file that we can play outside Remotion Studio.
+I'll open that file and watch it from start to finish.
+I'm checking whether the logo, fonts, colours, and overall layout match what we've just seen in Studio.
+Everything seems to be displaying as expected.
+Now, if your result looks a little different or something isn't working, here are a few things worth checking.
+If the Studio link won't open, check whether the local preview server is still running. You can simply ask Claude to restart Remotion Studio and give you a new link.
+If your logo or fonts are missing, go back to your Brand Video Rules and check that the file paths match the actual locations of those assets. Then ask Claude to fix any incorrect paths or loading issues.
+And if your text overflows, give Claude the exact headline that's causing the problem so it can adjust the layout and test that specific case again.
+A little troubleshooting tip here: try to change one thing at a time. It'll be much easier to understand what caused the problem and whether your fix actually worked.
+Once both Studio and the rendered video check out, we've got a working foundation for our commercial.
+7. Connect ElevenLabs for Our Voiceover
+Our visual setup is ready, so let's take care of the audio side of things.
+We'll be using ElevenLabs to generate our commercial's voiceover in the next lesson, and we can connect it directly to Claude Code through MCP.
+MCP is essentially a way for Claude to access external services and use their capabilities from within our conversation.
+Let me show you how to set that up.
+Back in Claude Code, I'll click the plus button next to the prompt box and open Connectors.
+From here, I'll add a custom connector, name it ElevenLabs, and paste in the official MCP server URL.
+Next, I'll sign in to my ElevenLabs account, select my workspace, and review the requested permissions before authorising the connection.
+Since we're connecting through this authorisation process, there's no need to paste an API key into our project.
+Alright, let's make sure the connection actually works.
+I'll send Claude a quick prompt asking it to show me the available ElevenLabs voices without generating any audio.
+And there we go. Claude can access the voice options, so we're ready for the next stage.
+We'll hold off on generating anything until we've decided what our commercial needs to say.
+8. What's Next?
+We've now got a working Remotion project connected to our original brand rules, a tested BrandPreview composition, and ElevenLabs ready for voiceover production.
+Make sure you keep this project and your Brand Video Rules file, because we'll continue building on both throughout the course.
+In the next lesson, we'll finally start working on our AI Fire Academy commercial, from developing the creative concept and writing the script to planning how everything will come together on screen.
+I'll see you there!

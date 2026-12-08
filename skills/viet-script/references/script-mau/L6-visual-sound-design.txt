@@ -1,0 +1,101 @@
+Section 1. Introduction
+Welcome back! In the last lesson, we got our commercial up and running. We've got the right product imagery, our narration is in place, and everything works, but creatively, there's still quite a bit of room for improvement.
+Thinking back to the three references we collected earlier, I'd love to get our commercial closer to that level of visual quality.
+So today, we're going to take a more hands-on approach to directing Claude, improve the design and animation, and bring everything together with music and sound effects.
+Section 2. Demo 1 — Graphic Design & Motion Direction
+2.1. Starting a fresh Claude Code session
+Before we get started, I'm going to open a fresh session in Claude Code.
+We've gone through quite a few prompts over the last couple of lessons. As a conversation gets longer, Claude may summarise earlier parts of the conversation to free up context space, and some important details can get lost along the way.
+I'll click New Session, select Local, and open our existing Remotion project folder.
+For this task, I'm going with Opus, High effort, and Accept Edits, since we're asking Claude to make some fairly substantial creative and technical changes.
+2.2. Rethinking our creative direction
+Now, there's something interesting I've noticed while working on these videos.
+Up until this point, we've been paying a lot of attention to how our elements move. But the design of those elements plays an equally important role in the quality of our commercial.
+Even with incredibly smooth animation, a video made up mostly of text and screenshots can still feel like a presentation.
+Think about a commercial for a banking app. You might see coins, payment cards, transactions, or different parts of the app interface coming together to tell a story.
+I'd like to take a similar approach with AI Fire Academy by introducing visual elements that represent AI tools, prompts, workflows, and practical learning.
+2.3. Prompt 6A — Developing our graphic and motion language
+I've prepared a more detailed creative brief for Claude, which you can find in the resources attached to this lesson.
+Let's paste it in and go through a few important sections.
+First, I'm asking Claude to read our existing brand rules, campaign brief, storyboard, and production files so it understands what we've already built.
+Further down, I've described a visual style I'm calling Porcelain and Ember. I want to combine dimensional white surfaces with the warm orange and magenta gradients from our brand, using consistent lighting and soft shadows.
+I'm also asking Claude to create a small collection of reusable graphics, including command blocks, AI tool symbols, learning modules, and connecting pathways.
+The next section gives Claude a creative direction for each scene, explaining what the visuals should communicate and how the elements could interact.
+For example, our opening could use scattered AI-related elements to represent information overload, which then come together into something more organised as we introduce the Academy.
+I've also given Claude more flexibility with scene timing, provided our approved narration, campaign message, and overall video length are preserved.
+Finally, I'm asking it to keep our previous commercial intact and create a separate composition for this version.
+Alright, let's send that off.
+2.4. Understanding Claude's implementation
+Looking at what Claude's doing here, it's building a collection of shared graphic components and placing them within a common dimensional environment.
+It's also creating a camera system that allows us to change our viewing angle and move through that space.
+This should give our objects a stronger sense of depth and make their interactions feel more connected.
+Claude is now building out the individual scenes, rendering inspection frames, and correcting some issues with overlapping elements, shadows, and typography before producing our review video.
+Section 3. Creative Review & Practical Takeaways
+3.1. Reviewing the refined commercial
+Alright, let's open up the preview and see how everything comes together.
+I've also made a quick follow-up adjustment off-camera to introduce more course imagery and educational details, while keeping the new design direction intact.
+Now we're getting much closer to what I had in mind!
+Our opening gradually builds visual tension as more AI-related elements enter the composition. Those elements then gather together, giving us a much more interesting way to introduce the Academy.
+I'm particularly happy with how the learning modules guide us through the curriculum. We've got actual product information alongside graphics that help illustrate the experience of learning step by step.
+The course showcase also feels more dimensional, with different product images taking focus as the composition develops.
+Towards the end, we've replaced our original door animation with a pathway that leads into our main message and eventually becomes part of the call to action.
+There are still a few little things I'd probably tweak, but overall, I'm happy with how the visual direction has developed.
+3.2. Creative takeaway — Design before you animate
+Here's one of the most useful lessons I've learned from experimenting with AI motion graphics.
+Before asking Claude to improve an animation, take a closer look at what you're actually animating.
+If your composition feels too empty or repetitive, adding more movement might simply make those problems more noticeable.
+Try identifying a few visual elements that are naturally associated with your product. Then think about how those elements could interact, transform, or help explain a particular benefit.
+For our Academy, the learning modules and AI-related graphics help communicate ideas that would be much harder to express through screenshots alone.
+3.3. Creative takeaway — Give every element a purpose
+There's another distinction worth making here.
+Consistency across scenes is great for brand recognition, but using the same graphic arrangement over and over can become predictable.
+When I reviewed our first version of this new design, I wanted to see a wider variety of actual courses and more visual cues related to learning and using AI.
+That gives me a much more useful direction for feedback than simply asking Claude to make the video more interesting.
+Whenever you're reviewing your own commercial, think about what your audience is learning from each scene. That should help you decide which visuals are worth keeping, adding, or removing.
+Once you've developed a graphic style you're happy with, those components can also become part of your reusable brand system.
+Section 4. Demo 2 — Music & Sound Design
+4.1. Understanding the three audio layers
+Now that I'm happy with the visuals, it's time to make the commercial sound as good as it looks.
+We're going to work with three audio layers.
+Our voiceover communicates the message, background music establishes the mood and rhythm, and sound effects give our movements a little more character, weight, and impact.
+I prefer to work on sound design once the visual timing is settled because moving a transition later could throw off any sound effects we've already placed.
+4.2. Prompt 6C — Developing the sound design
+I'll stay in our current Claude Code session and keep using Opus, but this time I'll lower the effort to Medium.
+Our creative direction is already established, and we're working on a much more focused task.
+Let's paste in our sound design prompt.
+For the background music, I'm asking for a modern electronic instrumental with warm synth sounds, light percussion, and a fairly optimistic feel.
+I want something energetic enough to support the animation without distracting people from the message.
+For the sound effects, I'm asking Claude to inspect the actual animation timeline and identify the movements that would benefit from a little extra emphasis.
+We're also going to generate our music and sound effects locally through code. If you already have suitable music or sound effects that you're licensed to use commercially, you can adapt the prompt to work with those instead.
+The final part covers audio mixing, where I'm asking Claude to prioritise the narration, balance the different sound layers, and keep our approved visuals unchanged.
+I'll also have Claude save the audio assets separately and create another composition so we can compare the results.
+Let's send it off.
+4.3. Reviewing the sound design output
+Claude has generated an original instrumental track and nineteen sound effects for our commercial.
+Let's open the sound design notes it created.
+Scrolling down to the sound cue sheet, you can see exactly where each sound effect has been placed and what it's intended to emphasise.
+For instance, we've got a subtle impact when the graphic modules lock into position, rising tones as we move through the lessons, and an air movement following the camera along our pathway.
+This gives us a useful starting point if we ever need to change the timing or replace an individual sound.
+Claude has also applied something called music ducking.
+Essentially, the background music becomes quieter when the narrator is speaking and gradually returns to a higher volume during the gaps.
+That helps us maintain a clear voiceover while still making use of those quieter moments in the commercial.
+4.4. Comparing the commercial before and after sound design
+Let's take a look at this section without the sound design first.
+And now, here's the same section with our music and sound effects.
+I'm really happy with the difference here. The music gives the movements a much stronger sense of rhythm, and the sound effects are nicely coordinated with the animation.
+More importantly, I can still hear every line of the narration comfortably.
+I also like how the narration has been distributed throughout the video. Those gaps between sentences give the visuals and music enough space to develop before the next part of the message comes in.
+4.5. Creative takeaway — Be selective with sound effects
+A little tip when you're working on sound design: you don't need to attach a sound effect to everything that moves.
+For a commercial like this, I'd focus on the moments where something lands, changes direction, transforms, or reveals an important piece of information.
+Some movements can be carried entirely by the music, especially when there's narration happening at the same time.
+Claude can measure audio levels and check timing, but you'll still need to listen to the finished mix yourself. Pay particular attention to whether the sounds feel natural and whether you can follow the message without getting distracted.
+Section 5. Final Commercial Showcase
+Alright, we've made quite a few improvements, so let's watch the complete commercial with everything brought together.
+Section 6. Outro — Moving into Final Production
+And there we have it!
+We've taken our working commercial and developed it into something with its own graphic language, more expressive animation, and a complete sound design.
+We've also built a collection of graphic components, motion techniques, and audio assets that we can carry into future campaigns.
+Before we publish anything, though, we still need to make sure the final export maintains the visual and audio quality we've achieved.
+In the next lesson, I'll walk you through those final quality checks, show you how to deal with common production issues, and get our commercial ready for publishing.
+I'll see you there!
