@@ -16,7 +16,7 @@ Khi các nguồn khác nhau: quy trình bản mới nhất thắng. Chỗ đã c
 ## Thông số
 
 - 1920 × 1080, 30 fps, BT.709 limited (tag rõ). Không luồng phụ đề, không watermark kênh.
-- Video YouTube (tutorial/review/explainer): **khoảng 10 phút** (CEO chốt 08/12/2026; quy trình ghi 5–10 phút, kênh mẫu viral dài 14–18 phút). Intro/trailer 2–3 phút.
+- Video YouTube (tutorial/review/explainer): **khoảng 10 phút** (CEO chốt 08/12/2026; quy trình ghi 5–10 phút, 3 kênh ref style dài 14–18 phút). Intro/trailer 2–3 phút.
 - Headtalk tăng 1.2× sau khi cắt sạch (giữ pitch, đồng bộ hình tiếng). Không tăng tốc demo hay đoạn playback.
 - Âm thanh cuối: −14 LUFS integrated, true peak ≤ −1.5 dBTP. Đo bằng EBU R128; không dùng `loudnorm` một lượt.
 

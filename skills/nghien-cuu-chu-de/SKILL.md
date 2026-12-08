@@ -15,7 +15,8 @@ description: Research và đề xuất 3–5 chủ đề video cho Creator của
    node "<thư mục skill này>/scripts/youtube-outliers.mjs" --channels "<thư mục skill này>/references/kenh-youtube.md" --out "<thư mục research>/youtube.json" --cache "Documents/AIFire/Video Projects/_research/kenh-cache.json" --days 14
    ```
    - **Vượt trội** = lượt xem / trung vị lượt xem của chính kênh đó (Shorts và video dài tính riêng). Từ 3x trở lên là tín hiệu mạnh.
-   - **Xem 3 kênh mẫu trước** (Ben AI, kaye.creatives, Jason Lee, xem `references/kenh-youtube.md`): chủ đề và góc nào đang vượt trội ở đó là tín hiệu mạnh nhất. Video vượt trội ở các kênh theo dõi khác chỉ là tín hiệu phụ.
+   - Script quét **các kênh research do CEO chọn** trong `references/kenh-youtube.md` (Fireship, Nate Herk, Tina Huang, Matt Wolfe, Paul J Lipsky, Nick Saraev, Bijan Bowen, Malva AI). Các kênh có trọng số ngang nhau.
+   - 3 kênh ref style (Ben AI, kaye.creatives, Jason Lee) **không** dùng để chọn chủ đề: chỉ dùng cho style hook, tiêu đề, thumbnail và cách dựng ở bước viết script.
    - **Chủ đề nhiều kênh cùng làm** = khán giả đang muốn xem chủ đề đó.
    - Không dùng lượt xem kênh AI Fire hiện tại để chọn góc hay style (kênh chưa viral); chỉ dùng để tránh trùng chủ đề.
    - Bỏ qua video gắn cờ "có thể là quảng cáo": lượt xem đến từ tiền quảng cáo, không phải nhu cầu.
@@ -38,8 +39,8 @@ description: Research và đề xuất 3–5 chủ đề video cho Creator của
 # Đề xuất chủ đề video — <DD/MM/YYYY>
 Đã quét: <N> kênh YouTube (<M> video trong 14 ngày), <các nguồn khác>
 
-## 1. <Tên chủ đề / working title theo công thức tiêu đề của kênh mẫu> — <điểm>/100
-- Video mẫu tương tự: <kênh mẫu, tiêu đề, lượt xem, x lần trung vị, link> | không có
+## 1. <Tên chủ đề / working title theo công thức tiêu đề của kênh ref style> — <điểm>/100
+- Video vượt trội cùng chủ đề: <kênh research, tiêu đề, lượt xem, x lần trung vị, link> | không có
 - Định dạng đề xuất: video dài 16:9 (~<x> phút) | Short 9:16
 - Người xem: <ai, trình độ>
 - Vấn đề: <pain point cụ thể> (sơ bộ; sau khi Creator chọn, skill `tim-pain-point` đọc comment YouTube để xác nhận và tìm thêm)

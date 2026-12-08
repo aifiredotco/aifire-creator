@@ -1,9 +1,11 @@
-# Kênh mẫu viral: style video YouTube AI Fire bám theo
+# Kênh ref style: style video YouTube AI Fire bám theo
 
 CEO chọn 3 kênh (08/12/2026): **Ben AI** (@BenAI92), **kaye.creatives** (@Kaye.creates), **Jason Lee** (@jasonleefinance). Kênh AI Fire hiện chưa viral nên **không** lấy video AI Fire làm mẫu.
+
+**Vai trò: ref style cho phần edit và cách trình bày** (cách dựng, nhịp, hình ảnh, hook, tiêu đề, thumbnail). **Không dùng để chọn chủ đề**: chủ đề lấy từ các kênh research trong `../../nghien-cuu-chu-de/references/kenh-youtube.md`.
 Áp dụng cho video YouTube độc lập. Bài giảng khóa học vẫn theo `script-mau/` và khung bài giảng.
 
-Số liệu đo ngày 08/12/2026 trên 26–30 video dài gần nhất mỗi kênh. Đo lại khi research bằng `youtube-outliers.mjs`; đừng coi các con số dưới là cố định.
+Số liệu đo ngày 08/12/2026 trên 26–30 video dài gần nhất mỗi kênh; đừng coi các con số dưới là cố định. Muốn đo lại: tạo file .md chỉ có 3 dòng `- @BenAI92`, `- @Kaye.creates`, `- @jasonleefinance` rồi chạy `youtube-outliers.mjs --channels <file đó>`.
 
 | Kênh | Trung vị lượt xem | Độ dài trung vị (khoảng) | Video vượt trội nhất |
 |---|---|---|---|
