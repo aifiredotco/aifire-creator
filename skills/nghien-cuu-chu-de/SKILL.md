@@ -42,7 +42,7 @@ description: Research và đề xuất 3–5 chủ đề video cho Creator của
 - Video mẫu tương tự: <kênh mẫu, tiêu đề, lượt xem, x lần trung vị, link> | không có
 - Định dạng đề xuất: video dài 16:9 (~<x> phút) | Short 9:16
 - Người xem: <ai, trình độ>
-- Vấn đề: <pain point cụ thể>
+- Vấn đề: <pain point cụ thể> (sơ bộ; sau khi Creator chọn, skill `tim-pain-point` đọc comment YouTube để xác nhận và tìm thêm)
 - Hook: "<câu mở đầu, tiếng Anh>"
 - Giá trị nhận được: <xem xong làm được gì>
 - Demo dự kiến: <sẽ quay/minh họa gì> — <ĐÃ TEST: link evidence | CHƯA TEST>
