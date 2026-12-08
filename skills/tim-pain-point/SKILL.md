@@ -96,6 +96,8 @@ Seeding là comment do kênh, đối tác hoặc bot đăng để làm đẹp vi
 - Câu hỏi giả để quảng cáo tool khác: "Has anyone tried <tool X>? It fixed this for me in 2 minutes."
 - Kể chuyện thành công không có chi tiết kiểm chứng được, kết bằng tên người/dịch vụ.
 - Chê đối thủ một cách chung chung để đẩy sản phẩm của mình.
+- Bám vào comment người khác để chèn tên một tool lạ: "that tip from the guy in Germany is a lifesaver… so I moved to <tool X>", "like that other guy said… hook Claude with <tool Y>". Dấu hiệu: tool ít ai biết, nhiều comment nhắc cùng tool trong cùng 1–2 ngày.
+- Câu như slogan quảng cáo kèm tên khóa học/thương hiệu ("That's what <KHÓA HỌC> by <tên> teaches 🔥").
 
 **Không loại** comment chỉ vì nó chê, cáu hoặc tiêu cực. Comment kêu lỗi, chê video thiếu bước, phàn nàn giá là nguồn pain point tốt nhất.
 

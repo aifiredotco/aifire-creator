@@ -1,6 +1,6 @@
 # AI Fire — Đội Agent cho Creator
 
-Phiên bản hiện tại: **0.4.0** (08/12/2026)
+Phiên bản hiện tại: **0.4.1** (08/12/2026)
 
 Plugin cho Claude (desktop tab Code, hoặc Claude Code). Giai đoạn 1: từ chủ đề tới footage sẵn sàng edit.
 
@@ -39,6 +39,11 @@ Làm theo: [`skills/tim-pain-point/references/tao-youtube-api-key.md`](skills/ti
 - Chưa có key thì agent vẫn tìm pain point từ nguồn khác (Hacker News, diễn đàn, GitHub issues) và ghi rõ là chưa đọc comment YouTube.
 
 ## Có gì mới
+
+### v0.4.1 (08/12/2026): sửa sau lượt chạy thật đầu tiên (800 comment, 8 video)
+- Chỉ đọc video tiếng Anh khi tìm theo từ khóa (lượt thử có lẫn video tiếng Indonesia, tiếng Việt, tiếng Ả Rập). Muốn đọc mọi ngôn ngữ thì thêm `--lang any`.
+- Bớt bắt nhầm seeding: comment nhắc "my channel" không còn bị coi là kêu gọi liên hệ; câu ngắn phổ biến nhiều người cùng viết ("heroes don't wear capes") không còn bị coi là trùng lặp.
+- Bổ sung vào hướng dẫn 2 kiểu seeding tinh vi agent phải tự đọc ra: bám vào comment người khác để chèn tên tool lạ, và câu slogan quảng cáo khóa học.
 
 ### v0.4.0 (08/12/2026): tìm pain point từ comment YouTube
 - **Skill mới `tim-pain-point`**, chạy ngay sau khi bạn chọn chủ đề:

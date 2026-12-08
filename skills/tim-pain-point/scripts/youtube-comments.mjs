@@ -6,7 +6,7 @@
 // Hướng dẫn tạo key: ../references/tao-youtube-api-key.md
 //
 // node youtube-comments.mjs --query "claude code remotion" [--query "..."] [--video <link hoặc id>] [--max-videos 8]
-//                           [--per-video 100] [--months 12] --out "<thư mục dự án>/research/comments.json"
+//                           [--per-video 100] [--months 12] [--lang en|any] --out "<thư mục dự án>/research/comments.json"
 // node youtube-comments.mjs --replay "<...>/comments.raw.json" --out "<...>/comments.json"   (phân tích lại, không tốn hạn mức)
 //
 // Hạn mức miễn phí: 10.000 đơn vị/ngày. Mỗi --query tốn 100, mỗi 100 comment tốn 1, thông tin video tốn 1 / 50 video.
@@ -29,6 +29,7 @@ const VIDEO_ARGS = optAll('video');
 const MAX_VIDEOS = Number(opt('max-videos', 8));
 const PER_VIDEO = Math.min(Number(opt('per-video', 100)), 500);
 const MONTHS = Number(opt('months', 12));
+const LANG = String(opt('lang', 'en')).toLowerCase();
 
 // ---------- Lấy dữ liệu ----------
 
@@ -89,9 +90,13 @@ async function fetchAll(key) {
     info.push(...(j.items || []));
   }
   const forced = new Set(VIDEO_ARGS.map(videoId).filter(Boolean));
+  // Video tìm theo từ khóa: chỉ giữ video có ngôn ngữ (metadata, rồi tới audio) khớp --lang. Video truyền bằng --video luôn giữ.
+  const langOk = v => { const l = v.snippet.defaultLanguage || v.snippet.defaultAudioLanguage; return LANG === 'any' || !l || l.toLowerCase().startsWith(LANG); };
+  const skipped = info.filter(v => !forced.has(v.id) && !langOk(v));
+  if (skipped.length) console.log(`  Bỏ ${skipped.length} video khác ngôn ngữ "${LANG}": ${skipped.map(v => v.snippet.title.slice(0, 50)).join(' | ')}`);
   const picked = [
     ...info.filter(v => forced.has(v.id)),
-    ...info.filter(v => !forced.has(v.id)).sort((a, b) => Number(b.statistics?.commentCount || 0) - Number(a.statistics?.commentCount || 0)),
+    ...info.filter(v => !forced.has(v.id) && langOk(v)).sort((a, b) => Number(b.statistics?.commentCount || 0) - Number(a.statistics?.commentCount || 0)),
   ].slice(0, Math.max(MAX_VIDEOS, forced.size));
   raw.videos = picked;
 
@@ -121,8 +126,8 @@ async function fetchAll(key) {
 // ---------- Phân tích ----------
 
 const GENERIC = /\b(great|amazing|awesome|nice|excellent|fantastic|brilliant|wonderful|informative|helpful|useful|best|good|cool|perfect|incredible|insane|thanks?|thank you|love (this|it|your|you)|well (done|explained)|keep it up|first)\b/i;
-const CONTACT = /(https?:\/\/|www\.|\.com\b|\.io\b|t\.me|telegram|whats ?app|wa\.me|signal app|dm me|contact (me|him|her)|reach (me|out to)|\+\d{6,}|check out my|subscribe to my|my channel)/i;
-const PROBLEM = /(\?|error|doesn'?t work|does not work|not working|won'?t|can'?t|cannot|couldn'?t|stuck|fail|issue|problem|bug|crash|confus|struggl|help|how (do|can|to)|what if|limit|expensive|cost|price|paid|subscription|token|slow|wrong|broke|missing|skipped|didn'?t (show|explain|work)|tried|but when|keeps?|hallucinat)/i;
+const CONTACT = /(https?:\/\/|www\.|\.com\b|\.io\b|t\.me|telegram|whats ?app|wa\.me|signal app|dm me|contact (me|him|her)|reach (me|out to)|\+\d{6,}|check out my|subscribe to my)/i;
+const PROBLEM = /(\?|error|doesn'?t work|does not work|not working|won'?t|can'?t|cannot|couldn'?t|stuck|fail|issue|problem|bug|crash|confus|struggl|help|how (do|can|to)|what if|limit|expensive|cost|price|paid|subscription|token|slow|wrong|broke|missing|skipped|didn'?t (show|explain|work)|tried|but when|keeps? (failing|crashing|getting|giving|saying|showing|asking)|hallucinat)/i;
 const EMOJI_ONLY = s => !/\p{L}{2,}/u.test(s);
 const norm = s => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 80);
 const words = s => s.trim().split(/\s+/).filter(Boolean).length;
@@ -155,7 +160,8 @@ function analyze(raw) {
 
   // Trùng lặp: cùng nội dung (đã chuẩn hóa) xuất hiện từ 2 lần trở lên trong toàn bộ tập comment.
   const seen = {};
-  for (const c of comments) { const k = norm(c.text); if (k.length >= 15) seen[k] = (seen[k] || 0) + 1; }
+  // Câu ngắn phổ biến ("heroes don't wear capes") nhiều người viết giống nhau là bình thường: chỉ xét câu từ 40 ký tự.
+  for (const c of comments) { const k = norm(c.text); if (k.length >= 40) seen[k] = (seen[k] || 0) + 1; }
   // Cùng một người comment trên nhiều video trong tập.
   const authorVideos = {};
   for (const c of comments) if (c.author_channel) (authorVideos[c.author_channel] ||= new Set()).add(c.video);
