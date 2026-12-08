@@ -14,7 +14,7 @@ description: Viết script video cho Creator của AI Fire từ một chủ đ�
 
 ## Các bước
 
-1. Tạo thư mục dự án nếu chưa có (slug ngắn, không dấu, ví dụ `2026-12-08-ai-videos-amateur`). Copy phần chủ đề đã chọn và research notes sang `research.md` trong thư mục dự án. Đọc `pain-points.md`.
+1. Tạo thư mục dự án nếu chưa có (slug ngắn, không dấu, ví dụ `2026-12-08-ai-videos-amateur`). Copy phần chủ đề đã chọn và research notes sang `research.md` trong thư mục dự án. Đọc `pain-points.md` và `hoc-nhanh.md` (nếu có): lời thoại phải khớp các dữ kiện đã kiểm và tránh mọi điều trong mục "Không được nói / phải nói cẩn thận".
 2. Đọc `references/giong-va-cau-truc.md`, `references/script-mau/README.md` và ít nhất 2 script mẫu gần dạng video nhất (bài demo UI: L3; so sánh/thử nghiệm: L1; review và sửa bản dựng: L5; tinh chỉnh visual, motion, âm thanh: L6). Prompt dài mẫu: `prep-mau/L5-prompt-5A-5B.md`, `prep-mau/L6-prompt-6A-6B.md`. Đọc giáo án mẫu tương ứng trong `references/prep-mau/` để bám cách Creator viết hook, outline và hướng dẫn demo.
    - **Video YouTube độc lập** (không phải bài khóa học): đọc thêm `references/kenh-mau-viral.md` và bám hook, cấu trúc, tiêu đề, thumbnail theo 3 kênh mẫu (Ben AI, kaye.creatives, Jason Lee). Script mẫu khóa học chỉ dùng để học cách nói về demo. Không lấy video hiện tại trên kênh AI Fire làm mẫu: kênh chưa viral.
 3. Ghi **viewer outcome** (một câu: xem xong người xem biết gì, làm được gì) ở đầu `Editing_Notes.md`.

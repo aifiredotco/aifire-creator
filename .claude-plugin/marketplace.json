@@ -7,7 +7,7 @@
     {
       "name": "aifire-creator",
       "source": "./",
-      "description": "Đội Agent cho vị trí Creator của AI Fire (giai đoạn 1): research chủ đề bằng số liệu YouTube thật, tìm pain point của người xem từ comment YouTube (lọc seeding), viết script giải quyết các pain point đó, giáo án và edit plan theo giọng và chuẩn sản xuất AI Fire, chuẩn bị tài nguyên, shot list và kiểm tra footage trước khi edit."
+      "description": "Đội Agent cho vị trí Creator của AI Fire (giai đoạn 1): research chủ đề bằng số liệu YouTube thật, tìm pain point của người xem từ comment YouTube (lọc seeding), soạn bài học nhanh cho Creator về tool mới, viết script giải quyết các pain point đó, giáo án và edit plan theo giọng và chuẩn sản xuất AI Fire, chuẩn bị tài nguyên, shot list và kiểm tra footage trước khi edit."
     }
   ]
 }

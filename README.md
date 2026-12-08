@@ -1,10 +1,20 @@
 # AI Fire — Đội Agent cho Creator
 
-**Phiên bản 0.4.1** (08/12/2026) · Repo nội bộ, giữ private.
+**Phiên bản 0.5.0** (08/12/2026) · Repo nội bộ, giữ private.
 
 Plugin giúp Creator đi từ **chọn chủ đề → script → quay → footage sẵn sàng edit**. Agent làm phần nghiên cứu và chuẩn bị, bạn quyết định ở các bước in đậm.
 
-## Có gì mới ở bản 0.4
+## Có gì mới ở bản 0.5
+
+**Agent soạn bài học nhanh cho chính bạn khi làm video về một tool mới.** Bạn là người đứng trước camera, nên cần hiểu tool để nói tự nhiên, demo không vấp và trả lời được comment.
+
+- File `hoc-nhanh.md` trong thư mục dự án: **đọc ~15 phút, thực hành ~30 phút**.
+- Gồm: tool là gì, khái niệm cốt lõi, gói/giá/giới hạn (có link nguồn chính thức), **bài thực hành đúng demo sẽ quay**, lỗi hay gặp, câu hỏi người xem sẽ hỏi, **những điều không được nói**, và 5 câu tự kiểm tra.
+- Bước nào agent chưa tự thử được (ví dụ cần tài khoản trả phí) thì ghi rõ **"CHƯA TEST — bạn thử"**.
+- Đã rành tool thì nói "mình rành tool này rồi": agent chỉ soạn phần câu hỏi người xem và điều không được nói.
+- Mỗi bài học được lưu vào thư viện chung `Video Projects\kien-thuc\`. Lần sau làm video về cùng tool, agent chỉ cập nhật phần đã đổi; người mới vào cũng đọc được.
+
+## Bản 0.4: đọc comment YouTube tìm pain point
 
 **Agent đọc comment YouTube để biết người xem đang gặp khó khăn gì, rồi đưa cách giải quyết vào script.**
 
@@ -18,13 +28,14 @@ Plugin giúp Creator đi từ **chọn chủ đề → script → quay → foota
 
 1. Mở Claude ở thư mục `Documents\AIFire`, gõ **"làm video mới"** (hoặc "làm video về <chủ đề>").
 2. Agent đề xuất 3–5 chủ đề. **Bạn chọn 1.**
-3. Agent đọc comment YouTube và viết `pain-points.md`. *(mới)*
-4. Agent viết script và edit plan. **Bạn xem pain point, sửa lời thoại và chốt.**
-5. Agent viết shot list. **Bạn quay** headtalk và demo.
-6. Gõ **"kiểm tra footage"**: agent báo đã sẵn sàng edit hay còn thiếu gì.
-7. 7 ngày sau khi đăng: **bạn điền** views, CTR, retention vào `Video Projects\ket-qua-video.csv`.
+3. Agent đọc comment YouTube và viết `pain-points.md`.
+4. Agent soạn `hoc-nhanh.md` cho bạn. *(mới)* **Bạn đọc trước khi duyệt script.**
+5. Agent viết script và edit plan. **Bạn xem pain point, sửa lời thoại và chốt.**
+6. Agent viết shot list. **Bạn làm bài thực hành + 5 câu tự kiểm tra trong `hoc-nhanh.md`, rồi quay** headtalk và demo.
+7. Gõ **"kiểm tra footage"**: agent báo đã sẵn sàng edit hay còn thiếu gì.
+8. 7 ngày sau khi đăng: **bạn điền** views, CTR, retention vào `Video Projects\ket-qua-video.csv`.
 
-Hướng dẫn kèm hình (chưa có bước 3): https://claude.ai/artifact/C4MSuSEY61ouMZUSPX1fu9
+Hướng dẫn kèm hình (chưa có bước 3 và 4): https://claude.ai/artifact/C4MSuSEY61ouMZUSPX1fu9
 
 ## Trước khi dùng: lưu YouTube API key (làm một lần)
 
@@ -64,10 +75,12 @@ Node.js 18+, FFmpeg, Internet.
 | `lam-video` | Chạy cả dây chuyền, có 2 cổng duyệt |
 | `nghien-cuu-chu-de` | Đề xuất chủ đề bằng số liệu video vượt trội trên YouTube |
 | `tim-pain-point` | Đọc comment YouTube (YouTube Data API), lọc seeding, ra `pain-points.md` |
+| `hoc-nhanh` | Bài học nhanh cho Creator về tool/chủ đề mới (`hoc-nhanh.md`), lưu vào thư viện `Video Projects\kien-thuc\` |
 | `viet-script` | Script, thời lượng, edit plan, checklist demo/asset |
 | `chuan-bi-quay` | Asset, shot list, kiểm tra footage |
 
 **Lịch sử thay đổi**
+- **0.5.0:** thêm skill `hoc-nhanh`. Dây chuyền `lam-video` chạy nó sau bước pain point; `viet-script` đọc nó để lời thoại khớp dữ kiện đã kiểm và tránh mục "không được nói"; `Shot-List.md` có checklist "Trước khi bấm quay". Chạy thử với chủ đề Claude Motion: bắt được câu trong script cũ nói Motion xử lý âm thanh, trong khi docs chính thức không xác nhận.
 - **0.4.1:** chỉ đọc video tiếng Anh khi tìm theo từ khóa (thêm `--lang any` để đọc mọi ngôn ngữ). Bớt bắt nhầm seeding: không còn bắt câu nhắc "my channel" và câu ngắn phổ biến nhiều người cùng viết. Hướng dẫn thêm 2 kiểu seeding tinh vi: bám comment người khác để chèn tên tool lạ, và slogan quảng cáo khóa học.
 - **0.4.0:** thêm skill `tim-pain-point`; script lồng giải pháp cho pain point, có bảng "Pain point → đoạn giải quyết" trong `Editing_Notes.md`.
 - **0.3.1:** sửa script kiểm tra dự án; thêm link hướng dẫn kèm hình.

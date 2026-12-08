@@ -5,7 +5,7 @@ description: Chạy dây chuyền làm video cho Creator của AI Fire, có cổ
 
 # Làm video (giai đoạn 1: từ chủ đề tới sẵn sàng edit)
 
-Dây chuyền: **Research → [Creator chọn chủ đề] → Tìm pain point → Script + edit plan → [Creator chốt script] → Chuẩn bị tài nguyên + shot list → (Creator quay) → Kiểm tra footage → sẵn sàng edit.**
+Dây chuyền: **Research → [Creator chọn chủ đề] → Tìm pain point → Học nhanh cho Creator → Script + edit plan → [Creator chốt script] → Chuẩn bị tài nguyên + shot list → (Creator quay) → Kiểm tra footage → sẵn sàng edit.**
 
 Thư mục làm việc: `Documents/AIFire/Video Projects/`. Mỗi video một thư mục `<YYYY-MM-DD>-<slug>/`.
 
@@ -23,23 +23,24 @@ Chuẩn sản xuất (thông số video, brand kit, layout headtalk, âm thanh, 
 
 Hiển thị danh sách và **dừng lại chờ**. Không tự chọn. Creator có thể chọn kèm định dạng ("2, làm Short") hoặc đổi góc.
 
-## Bước 3 — Pain point, rồi script và edit plan
+## Bước 3 — Pain point, học nhanh, rồi script và edit plan
 
 1. Làm theo skill `tim-pain-point`: tạo thư mục dự án, đọc comment YouTube của các video cùng chủ đề (YouTube Data API), lọc seeding, bổ sung nguồn khác, ra `pain-points.md`.
    - Chưa có API key: chỉ Creator làm theo `../tim-pain-point/references/tao-youtube-api-key.md`. Creator muốn làm tiếp ngay thì tìm pain point từ nguồn khác và ghi rõ là chưa đọc comment YouTube.
    - Bài trong khóa học: làm bước này nếu chủ đề bài có video hướng dẫn trên YouTube; không có thì bỏ qua.
-2. Làm theo skill `viet-script`: `Script.txt`, `Editing_Notes.md`, `Demo-Asset-Checklist.md`, lồng giải pháp cho các pain point hàng đầu vào script.
+2. Làm theo skill `hoc-nhanh`: soạn `hoc-nhanh.md` cho Creator (đọc ~15 phút, thực hành ~30 phút đúng demo sẽ quay) và cập nhật thư viện `Video Projects/kien-thuc/`. Creator đã rành tool thì chỉ làm phần "người xem sẽ hỏi gì" và "không được nói".
+3. Làm theo skill `viet-script`: `Script.txt`, `Editing_Notes.md`, `Demo-Asset-Checklist.md`, lồng giải pháp cho các pain point hàng đầu vào script.
 
 ## Bước 4 — CỔNG DUYỆT 2: Creator chốt script
 
-Cho Creator xem: các pain point hàng đầu (số comment, trích dẫn tiêu biểu) và bảng "Pain point → đoạn giải quyết", viewer outcome, bảng time budget, toàn bộ lời thoại, các phương án hook, edit plan, hướng dẫn demo click-by-click, các chỗ `[CHƯA TEST]`.
+Nhắc Creator đọc `hoc-nhanh.md` trước khi sửa lời thoại (hiểu tool thì sửa lời thoại đúng hơn). Cho Creator xem: các pain point hàng đầu (số comment, trích dẫn tiêu biểu) và bảng "Pain point → đoạn giải quyết", viewer outcome, bảng time budget, toàn bộ lời thoại, các phương án hook, edit plan, hướng dẫn demo click-by-click, các chỗ `[CHƯA TEST]`.
 - Creator sửa lời thoại → cập nhật `Script.txt` và edit plan cho khớp.
 - Còn `[CHƯA TEST]` → đề xuất cách test (agent tự chạy thử nếu không tốn phí, hoặc nhờ Creator) hoặc bỏ câu đó.
 - Chỉ khi Creator nói rõ là chốt mới đổi trạng thái thành `ĐÃ DUYỆT <ngày>`.
 
 ## Bước 5 — Chuẩn bị tài nguyên và hướng dẫn quay
 
-Làm theo phần A của skill `chuan-bi-quay`: tìm asset có sẵn, viết `Shot-List.md`. Báo Creator ngắn gọn: cần quay những gì, ở đâu có hướng dẫn.
+Làm theo phần A của skill `chuan-bi-quay`: tìm asset có sẵn, viết `Shot-List.md`. Báo Creator ngắn gọn: cần quay những gì, ở đâu có hướng dẫn, và nhắc làm bài thực hành + 5 câu tự kiểm tra trong `hoc-nhanh.md` trước khi bấm quay.
 
 ## Bước 6 — Sau khi Creator quay xong
 

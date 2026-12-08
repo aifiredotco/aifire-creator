@@ -45,6 +45,11 @@ node "<thư mục skill này>/scripts/kiem-tra-du-an.mjs" --init "<thư mục d�
 ```
 # Shot list — <working title>
 
+## Trước khi bấm quay
+- [ ] Đã đọc `hoc-nhanh.md` và tự làm bài thực hành 30 phút (đúng demo sẽ quay).
+- [ ] Trả lời được 5 câu tự kiểm tra cuối `hoc-nhanh.md`.
+- [ ] Đã thử các bước ghi `CHƯA TEST — Creator thử`; kết quả khác dự kiến thì báo để sửa lời thoại trước khi quay.
+
 ## Headtalk
 - Quay theo Script.txt đã duyệt, đoạn [01] → [nn].
 - Khung hình: 16:9 ngang, 1920×1080, **30 fps cố định** (tắt chế độ fps tự động trên điện thoại). Ngồi lệch để có chỗ đặt đồ họa bên trái: khi edit, giảng viên luôn ở bên phải hoặc góc dưới phải. Giữ cùng một góc máy suốt buổi quay.
