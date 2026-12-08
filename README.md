@@ -17,6 +17,8 @@ Tham chiếu đi kèm: 6 script mẫu và 7 giáo án/hướng dẫn demo của 
 
 ## Một video
 
+Hướng dẫn chi tiết kèm hình từng bước: https://claude.ai/artifact/C4MSuSEY61ouMZUSPX1fu9
+
 1. Mở Claude ở thư mục `Documents\AIFire`, gõ: **"làm video mới"** (hoặc "làm video về <chủ đề>").
 2. Agent đề xuất 3–5 chủ đề kèm điểm và bằng chứng nhu cầu. **Bạn chọn 1.**
 3. Agent viết `Script.txt`, `Editing_Notes.md`, `Demo-Asset-Checklist.md`. **Bạn sửa lời thoại và chốt.**

@@ -42,7 +42,7 @@ if (fs.existsSync(P('Script.txt'))) {
   else if (/16:9/.test(s)) format = '16:9';
   const m = s.match(/Thời lượng ước tính:\s*(\d+):(\d{2})/);
   if (m) estSec = +m[1] * 60 + +m[2];
-  const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Định dạng|Thời lượng)/.test(l) && !/^\[\d+\]/.test(l));
+  const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Định dạng|Thời lượng|Ghi chú)/.test(l) && !/^\[\d+\]/.test(l));
   words = spoken.join(' ').split(/\s+/).filter(Boolean).length;
   const untested = (s.match(/\[CHƯA TEST\]/g) || []).length;
   if (untested) warn.push(`Script còn ${untested} chỗ [CHƯA TEST]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);
@@ -51,7 +51,8 @@ if (fs.existsSync(P('Script.txt'))) {
 // 2. Edit plan
 const pending = [];
 if (fs.existsSync(P('Editing_Notes.md'))) {
-  const rows = fs.readFileSync(P('Editing_Notes.md'), 'utf8').split(/\r?\n/).filter(l => /^\|\s*\[\d+\]/.test(l));
+  // Chỉ lấy bảng edit plan (8 cột); bỏ qua bảng time budget cũng bắt đầu bằng [01].
+  const rows = fs.readFileSync(P('Editing_Notes.md'), 'utf8').split(/\r?\n/).filter(l => /^\|\s*\[\d+\]/.test(l) && l.split('|').length >= 10);
   for (const r of rows) {
     const c = r.split('|').map(x => x.trim());
     const status = c[8] || '';

@@ -1,5 +1,5 @@
 {
   "name": "aifire-creator",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Đội Agent cho vị trí Creator của AI Fire (giai đoạn 1): research chủ đề bằng số liệu YouTube thật, viết script, giáo án và edit plan theo giọng và chuẩn sản xuất AI Fire, chuẩn bị tài nguyên, shot list và kiểm tra footage trước khi edit."
 }
