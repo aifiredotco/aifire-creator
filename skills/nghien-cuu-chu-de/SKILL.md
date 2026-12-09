@@ -25,7 +25,7 @@ Hai chế độ:
    - Không dùng lượt xem kênh AI Fire hiện tại để chọn góc hay style (kênh chưa viral); chỉ dùng để tránh trùng chủ đề.
    - Bỏ qua video gắn cờ "có thể là quảng cáo": lượt xem đến từ tiền quảng cáo, không phải nhu cầu.
 3. **Tìm thêm tín hiệu** bằng web search: Hacker News (`https://hn.algolia.com/api/v1/search?tags=story&query=<từ khóa>&numericFilters=created_at_i><unix 7 ngày trước>`), changelog và blog chính thức của các tool AI lớn, Google Trends nếu mở được. Nếu có `Documents/AIFire/AIFire-Posts/<hôm nay>/tin-hom-nay.md` (của agent Social), đọc để lấy tin nóng. Reddit và X thường chặn truy cập tự động: không cố vượt.
-   - Tin mới: kiểm tra ngày xảy ra sự kiện, ngày đăng, và có nguồn chính thức.
+   - Tin mới: kiểm tra ngày xảy ra sự kiện, ngày đăng, và có nguồn chính thức. Chủ đề gắn với một ngày (ngừng hoạt động, hạn chuyển đổi, sự kiện…): ghi hạn theo mục "Chủ đề có hạn".
    - Viral không đồng nghĩa với tool tốt hay có nhu cầu mua. Đánh giá thêm: audience, pain point, tính mới, ứng dụng thực tế, content gap, khả năng minh họa.
 4. **Research tool/flow cho mỗi chủ đề tiềm năng:**
    - Đọc docs chính thức: tính năng, quyền truy cập, giá, giới hạn. Ghi link.
@@ -47,7 +47,7 @@ Người giao: Creator | Leader (<tên>)
 Góc / hook / tiêu đề bắt buộc: <nếu đã chốt>
 Người xem: ...
 Định dạng: video dài | Short
-Deadline: ...
+Cần đăng trước ngày: <DD/MM/YYYY, nếu có>
 Ghi chú: ...
 ```
 
@@ -57,7 +57,7 @@ Ghi chú: ...
    - Link (video YouTube, bài báo, tweet, docs): mở và tóm tắt sự kiện/tính năng, ngày, nguồn chính thức. Không mở được (X, Reddit thường chặn) thì tìm nguồn khác cùng nội dung hoặc hỏi Creator dán nội dung. Link YouTube: dùng làm video tham chiếu ở bước 2.
    - Không có "Người giao" thì coi là Creator tự tìm.
    - Chủ đề quá rộng hoặc mơ hồ (ví dụ "làm video về AI agent"): đề xuất 2–3 góc cụ thể để Creator chọn, không tự chọn.
-   - **Bắt buộc giữ** = chủ đề Creator/Leader đưa + mọi trường họ đã điền (góc, hook, tiêu đề, người xem, định dạng, deadline). Không đổi ý, không "cải thiện". Video YouTube của AI Fire nói tiếng Anh: được dịch góc/hook sang tiếng Anh nhưng phải giữ đúng ý, và ghi nguyên văn gốc ở dòng `Bắt buộc giữ`.
+   - **Bắt buộc giữ** = chủ đề Creator/Leader đưa + mọi trường họ đã điền (góc, hook, tiêu đề, người xem, định dạng, ngày cần đăng). Không đổi ý, không "cải thiện". Video YouTube của AI Fire nói tiếng Anh: được dịch góc/hook sang tiếng Anh nhưng phải giữ đúng ý, và ghi nguyên văn gốc ở dòng `Bắt buộc giữ`.
 2. **Kiểm nhanh nhu cầu** (để có bằng chứng và video tham chiếu, không phải để loại chủ đề). Chọn 1–2 cụm từ khóa cụ thể (ví dụ "claude code skills", không dùng "skill" đơn lẻ); dùng cùng các cụm này cho cả hai lệnh.
    - Kênh research đã làm chưa (miễn phí):
      ```
@@ -71,6 +71,7 @@ Ghi chú: ...
      Chỉ thêm `--video` khi brief có link YouTube. Kết quả giữ thứ tự liên quan của YouTube, gồm cả video dài trên 20 phút. Ra `video-cung-chu-de.md`: lượt xem, lượt xem/ngày, lượt xem/người đăng ký (≥ 1x là chủ đề kéo được người ngoài kênh), số comment. Đánh dấu video lạc đề; bước tìm pain point dùng các video đúng chủ đề. Mặc định chỉ lấy video tiếng Anh; muốn xem cả đối thủ tiếng Việt thì chạy thêm với `--lang any` và ghi riêng. Chưa có key thì bỏ qua và ghi rõ.
    - Hacker News 30 ngày (`numericFilters=created_at_i><unix 30 ngày trước>`, URL như bước 3 của chế độ tìm chủ đề), changelog/blog chính thức, tin của agent Social.
    - **Trùng chủ đề AI Fire:** đọc `Video Projects/ket-qua-video.csv` nếu có; rồi tạo file tạm chỉ có dòng `- @aifire_academy.official` và chạy `youtube-outliers.mjs` với file đó, `--days 30 --match` cùng cụm từ khóa (miễn phí). Không kiểm được thì ghi "chưa kiểm được trùng chủ đề".
+   - **Hạn thời gian:** xem mục "Chủ đề có hạn" bên dưới.
 3. **Research tool/flow** như bước 4 của chế độ tìm chủ đề (docs chính thức, chạy thử, `<thư mục chủ đề>/demo-evidence/`, ghi CHƯA TEST). Dùng tài khoản/gói công ty đang có thì được; phải mua thêm hoặc nâng gói thì hỏi Creator trước. Ghi rõ gói người xem cần có để làm theo.
 4. **Chấm điểm để tham khảo** theo `references/tieu-chi-chon-chu-de.md` (có cách tính nhu cầu từ `video-cung-chu-de.md`):
    - **Leader giao:** không loại, không đề xuất bỏ, kể cả dưới 50 điểm. Ghi rủi ro và gợi ý làm video tốt hơn mà vẫn giữ phần bắt buộc.
@@ -78,6 +79,16 @@ Ghi chú: ...
    - Trùng chủ đề AI Fire đã đăng trong 30 ngày: cảnh báo, không tự đổi.
 5. **Ghi `<thư mục chủ đề>/de-xuat-chu-de.md` với đúng một chủ đề** theo mẫu dưới (cùng định dạng với chế độ tìm chủ đề, để các bước sau chạy y hệt). Tiêu đề: dùng tiêu đề trong brief nếu có; không có thì viết working title theo góc bắt buộc, tham khảo tiêu đề các video cùng chủ đề nhiều lượt xem. Đường dẫn trong file ghi tương đối so với `<thư mục chủ đề>`.
 6. **Dừng chờ Creator xác nhận** (cổng duyệt 1): chủ đề, góc, định dạng. Creator xác nhận thì sang `tim-pain-point` như bình thường.
+
+## Chủ đề có hạn (cả hai chế độ)
+
+"Cần đăng trước ngày" là ngày video phải lên kênh (hoặc phải xong), **không** phải khoảng thời gian lấy video tham khảo (khoảng quét do agent tự đặt).
+
+- **Agent tự phát hiện**, kể cả khi Creator/Leader để trống: chủ đề gắn với một ngày cụ thể thì video hết giá trị (hoặc phải đổi nội dung) sau ngày đó. Ví dụ: tính năng/sản phẩm ngừng hoạt động, hạn chuyển đổi, đổi giá, ưu đãi hết hạn, sự kiện, bản beta đóng, tin nóng mà các kênh khác sẽ làm trong vài ngày. Lấy ngày từ **nguồn chính thức** (ghi link); không có nguồn chính thức thì ghi "chưa xác nhận".
+- Ghi dòng `Cần đăng trước` trong đề xuất: ngày, lý do, nguồn (Creator/Leader đưa, hoặc agent phát hiện + link), và **số ngày còn lại** tính từ hôm nay.
+- Còn ít ngày (dưới khoảng 5 ngày làm việc: research, học nhanh, script, quay, edit): cảnh báo ngay đầu đề xuất và gợi ý một trong hai: làm bản gọn kịp ngày (Short hoặc video ngắn, bỏ bớt bước), hoặc đổi trọng tâm để video vẫn đúng sau ngày đó. Creator quyết.
+- Ngày Creator/Leader đưa sớm hơn ngày agent phát hiện: dùng ngày sớm hơn. Ngày đưa **muộn hơn** hạn thật (ví dụ đăng sau khi tính năng đã ngừng): cảnh báo, không tự đổi.
+- Không có hạn: ghi `Cần đăng trước: không có`.
 
 ## Mẫu `de-xuat-chu-de.md`
 
@@ -88,6 +99,7 @@ Ghi chú: ...
 ## 1. <Tên chủ đề / working title học từ tiêu đề các video vượt trội của kênh research> — <điểm>/100
 - Nguồn chủ đề: Agent tìm | Creator tự tìm | Leader giao (<tên nếu có>) — brief gốc: `brief.md` (chỉ khi chủ đề có sẵn)
 - Bắt buộc giữ: <góc / hook / tiêu đề / định dạng Creator hoặc Leader đã chốt> | không có
+- Cần đăng trước: <DD/MM/YYYY> — còn <n> ngày — <lý do> — nguồn: <Creator/Leader đưa | agent phát hiện: link chính thức> | không có
 - Video cùng chủ đề (để đọc comment): <video-cung-chu-de.md, hoặc các video vượt trội ở dòng dưới>
 - Video vượt trội cùng chủ đề: <kênh research, tiêu đề, lượt xem, x lần trung vị, link> | không có
 - Định dạng đề xuất: video dài 16:9 (~<x> phút) | Short 9:16

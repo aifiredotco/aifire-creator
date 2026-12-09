@@ -32,6 +32,8 @@ Chủ đề có sẵn: cho Creator xem bản đã chuẩn hóa (góc, người x
 2. Làm theo skill `hoc-nhanh`: soạn `hoc-nhanh.md` cho Creator (đọc ~15 phút, thực hành ~30 phút đúng demo sẽ quay) và cập nhật thư viện `Video Projects/kien-thuc/`. Creator đã rành tool thì chỉ làm phần "người xem sẽ hỏi gì" và "không được nói".
 3. Làm theo skill `viet-script`: `Script.txt`, `Editing_Notes.md`, `Demo-Asset-Checklist.md`, lồng giải pháp cho các pain point hàng đầu vào script.
 
+**Hạn đăng:** nếu chủ đề đã chọn có dòng `Cần đăng trước`, chép dòng đó lên đầu `Editing_Notes.md`. Ở mỗi cổng duyệt và khi báo cuối lượt, nhắc số ngày còn lại. Còn ít ngày thì gợi ý rút gọn (bỏ bước học nhanh nếu Creator đã rành tool, chọn `AUTO TO REVIEW` ở Prompt 2, làm bản ngắn hơn), Creator quyết.
+
 ## Bước 4 — CỔNG DUYỆT 2: Creator chốt script
 
 Nhắc Creator đọc `hoc-nhanh.md` trước khi sửa lời thoại (hiểu tool thì sửa lời thoại đúng hơn). Cho Creator xem: các pain point hàng đầu (số comment, trích dẫn tiêu biểu) và bảng "Pain point → đoạn giải quyết", viewer outcome, bảng time budget, toàn bộ lời thoại, các phương án hook, edit plan, hướng dẫn demo click-by-click, các chỗ `[CHƯA TEST]`.

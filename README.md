@@ -1,6 +1,6 @@
 # AI Fire — Đội Agent cho Creator
 
-**Phiên bản 0.8.0** (09/12/2026) · Repo nội bộ, giữ private.
+**Phiên bản 0.8.1** (09/12/2026) · Repo nội bộ, giữ private.
 
 Plugin giúp Creator đi từ **chọn chủ đề → script → quay → video đã edit**. Agent làm phần nghiên cứu, chuẩn bị và **edit video**; bạn quyết định ở các bước in đậm.
 
@@ -16,7 +16,7 @@ Người giao: Creator | Leader
 Góc / hook / tiêu đề bắt buộc: <nếu đã chốt>
 Người xem: ...
 Định dạng: video dài | Short
-Deadline: ...
+Cần đăng trước ngày: <nếu có>
 Ghi chú: ...
 ```
 
@@ -27,6 +27,7 @@ Agent sẽ:
 - **Chủ đề Leader giao không bị loại.** Phần đã ghi "bắt buộc" được giữ nguyên tới script. Điểm thấp thì agent chỉ ghi rủi ro và gợi ý cách làm tốt hơn.
 - Chủ đề bạn tự tìm mà điểm dưới 50 thì agent cảnh báo và gợi ý góc khác; **bạn quyết** làm tiếp hay đổi.
 - Chủ đề quá rộng (ví dụ "AI agent") thì agent đưa 2–3 góc cụ thể để bạn chọn.
+- **Chủ đề có hạn** *(0.8.1)*: "Cần đăng trước ngày" là ngày video phải lên kênh, không phải khoảng thời gian lấy video tham khảo; không có thì để trống. Agent **tự phát hiện** chủ đề gắn với một ngày (tính năng ngừng hoạt động, hạn chuyển đổi, sự kiện…) từ nguồn chính thức, ghi số ngày còn lại, cảnh báo nếu không kịp và nhắc hạn ở mỗi bước duyệt. Ví dụ: chủ đề Custom GPTs → agent báo GPTs ngừng ngày 11/12/2026.
 
 ## Các tính năng có từ bản trước
 
@@ -104,6 +105,7 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 | `edit-video` | Agent edit video qua Prompt 1 (cắt headtalk), Prompt 2 (edit), Prompt 3 (sửa lỗi); style dựng theo 3 kênh ref style |
 
 **Lịch sử thay đổi**
+- **0.8.1:** trường "Deadline" đổi thành "Cần đăng trước ngày" và được dùng thật: mục "Chủ đề có hạn" trong `nghien-cuu-chu-de` (agent tự phát hiện hạn từ nguồn chính thức, dòng `Cần đăng trước` trong đề xuất, cảnh báo khi còn ít ngày); `lam-video` chép hạn vào `Editing_Notes.md` và nhắc ở mỗi cổng duyệt; `viet-script` dùng ngày cụ thể thay vì "in two days".
 - **0.8.0:** chế độ "Chủ đề có sẵn" trong `nghien-cuu-chu-de` cho chủ đề/link/brief do Creator hoặc Leader đưa: lưu brief gốc, kiểm nhu cầu, ra `de-xuat-chu-de.md` 1 chủ đề cùng định dạng, thêm dòng `Nguồn chủ đề` và `Bắt buộc giữ`; Leader giao thì không loại. Bỏ mâu thuẫn cũ (lam-video bảo đo nhu cầu, nghien-cuu-chu-de bảo bỏ qua). `youtube-outliers.mjs` thêm `--match` (video kênh research khớp từ khóa); `youtube-comments.mjs` thêm `--chi-tim` (chỉ tìm video cùng chủ đề theo thứ tự liên quan, mọi độ dài, kèm lượt xem, lượt xem/người đăng ký; không lấy comment) và `--duration`. Tiêu chí chấm điểm thêm cách tính nhu cầu từ video cùng chủ đề. Chạy thử với brief Leader giao "Claude Code skills": ra đúng 1 đề xuất 53/100, giữ nguyên góc bắt buộc, không bị loại; đã sửa 16 chỗ hướng dẫn chưa rõ mà lần chạy thử phát hiện. `tim-pain-point` lấy video từ `video-cung-chu-de.json`; `viet-script` giữ đúng phần "Bắt buộc giữ".
 - **0.7.0:** thêm skill `edit-video` theo "AI Fire Creator – Video Editing Prompt Guide" v3.0 (bản lưu và 3 prompt template trong `skills/edit-video/references/`, nguồn: https://claude.ai/artifact/RoeGX9idvz8UqwUGjJQQrq). `lam-video` thêm bước 7 edit với 3 cổng duyệt mới. 3 kênh ref style chỉ còn dùng cho phần edit: `kenh-mau-viral.md` chuyển thành `edit-video/references/kenh-ref-style.md`, bỏ phần hook, cấu trúc nội dung, tiêu đề, thumbnail; `viet-script` không lấy hook/tiêu đề từ các kênh này nữa.
 - **0.6.0:** research chủ đề quét 8 kênh CEO chọn (Fireship, nateherk, TinaHuang1, mreflow, PaulJLipsky, nicksaraev, Bijanbowen, malvaAI), thay danh sách 18 kênh cũ. Ben AI, kaye.creatives, Jason Lee chuyển hẳn sang vai trò ref style: bỏ khỏi điểm "Nhu cầu" khi chấm chủ đề, thêm vào bước lên edit plan của `viet-script`. Chạy thử: quét đủ 8/8 kênh, 56 video trong 14 ngày.
