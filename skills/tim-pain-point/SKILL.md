@@ -19,6 +19,7 @@ Mục đích: script mở bằng đúng nỗi đau người xem đang gặp, và
 
 2. **Chọn video để đọc comment.** Muốn 6–10 video dạy hoặc review đúng chủ đề, trong 12 tháng gần đây, tiếng Anh, có nhiều comment:
    - Video mẫu và video vượt trội đã ghi trong `de-xuat-chu-de.md` / `youtube.json` (truyền bằng `--video`).
+   - Chủ đề có sẵn (Creator/Leader đưa): lấy video trong `_research/<ngày>/<slug>/video-cung-chu-de.json` (chọn video đúng chủ đề, nhiều comment) và link YouTube trong brief, truyền bằng `--video`. Lúc này thường không cần thêm `--query`.
    - Thêm 1–2 từ khóa tìm kiếm mô tả đúng việc người xem muốn làm (`--query "claude code remotion video"`), không dùng từ khóa quá rộng như "AI".
    - Video của kênh đối thủ là nguồn tốt nhất: comment ở đó cho biết họ dạy thiếu gì.
 

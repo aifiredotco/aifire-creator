@@ -7,7 +7,7 @@ description: Soạn bản học nhanh cho chính Creator của AI Fire khi làm 
 
 Creator là người đứng trước camera: phải hiểu tool đủ để nói tự nhiên, demo không vấp và trả lời được comment. Skill này biến tài liệu agent đã thu thập (docs chính thức, demo evidence, `pain-points.md`) thành một bài học ngắn cho Creator.
 
-Đầu vào: chủ đề đã chọn, research notes, `pain-points.md` (nếu đã có), demo evidence trong `_research/<ngày>/demo-evidence/`.
+Đầu vào: chủ đề đã chọn, research notes, `pain-points.md` (nếu đã có), demo evidence trong `_research/<ngày>/demo-evidence/` (chủ đề có sẵn: `_research/<ngày>/<slug>/demo-evidence/`).
 Đầu ra:
 - `<thư mục dự án>/hoc-nhanh.md`: bài học cho video này.
 - `Documents/AIFire/Video Projects/kien-thuc/<slug-tool>.md`: bản lưu vào thư viện kiến thức chung (ví dụ `claude-motion.md`, `remotion.md`), để video sau và người mới dùng lại.

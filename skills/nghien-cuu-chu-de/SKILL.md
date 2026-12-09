@@ -1,18 +1,22 @@
 ---
 name: nghien-cuu-chu-de
-description: Research và đề xuất 3–5 chủ đề video cho Creator của AI Fire, đo nhu cầu bằng số liệu thật (video vượt trội của các kênh YouTube cùng niche, chủ đề nhiều kênh cùng làm, thảo luận trên Hacker News), kiểm tra tool/flow bằng tài liệu chính thức, rồi ghi mỗi đề xuất kèm người xem, vấn đề, hook, giá trị, demo dự kiến, bằng chứng và điểm. Dùng khi Creator cần "tìm chủ đề video", "research topic", "ý tưởng video", hoặc khi skill lam-video gọi tới.
+description: Research và đề xuất 3–5 chủ đề video (hoặc kiểm và chuẩn hóa một chủ đề có sẵn do Creator/Leader đưa: chủ đề, link hay brief) cho Creator của AI Fire, đo nhu cầu bằng số liệu thật (video vượt trội của các kênh YouTube cùng niche, chủ đề nhiều kênh cùng làm, thảo luận trên Hacker News), kiểm tra tool/flow bằng tài liệu chính thức, rồi ghi mỗi đề xuất kèm người xem, vấn đề, hook, giá trị, demo dự kiến, bằng chứng và điểm. Dùng khi Creator cần "tìm chủ đề video", "research topic", "ý tưởng video", hoặc khi skill lam-video gọi tới.
 ---
 
 # Nghiên cứu chủ đề
 
-Đầu ra: `Documents/AIFire/Video Projects/_research/<YYYY-MM-DD>/de-xuat-chu-de.md` (tạo thư mục nếu chưa có). Nếu Creator đưa sẵn một chủ đề, bỏ qua bước 2–3 và đi thẳng vào bước 4.
+Đầu ra: `Documents/AIFire/Video Projects/_research/<YYYY-MM-DD>/de-xuat-chu-de.md` (tạo thư mục nếu chưa có). Chủ đề có sẵn: `_research/<YYYY-MM-DD>/<slug>/de-xuat-chu-de.md`.
+
+Hai chế độ:
+- **Tìm chủ đề** (Creator chưa có chủ đề): làm các bước 1–6 dưới đây.
+- **Chủ đề có sẵn** (Creator hoặc Leader dán chủ đề, link, hoặc brief): làm mục "Chủ đề có sẵn" bên dưới. Không quét tìm chủ đề khác, không tự đổi chủ đề.
 
 ## Các bước
 
 1. **Đọc kết quả cũ.** Nếu có `Video Projects/ket-qua-video.csv`, đọc để biết loại video nào của AI Fire chạy tốt hay kém. Đọc `Video Projects/kien-thuc/loi-can-tranh.md` nếu có.
 2. **Đo nhu cầu trên YouTube:**
    ```
-   node "<thư mục skill này>/scripts/youtube-outliers.mjs" --channels "<thư mục skill này>/references/kenh-youtube.md" --out "<thư mục research>/youtube.json" --cache "Documents/AIFire/Video Projects/_research/kenh-cache.json" --days 14
+   node "<thư mục skill này>/scripts/youtube-outliers.mjs" --channels "<thư mục skill này>/references/kenh-youtube.md" --out "<thư mục research>/youtube.json" --cache "<HOME>/Documents/AIFire/Video Projects/_research/kenh-cache.json" --days 14
    ```
    - **Vượt trội** = lượt xem / trung vị lượt xem của chính kênh đó (Shorts và video dài tính riêng). Từ 3x trở lên là tín hiệu mạnh.
    - Script quét **các kênh research do CEO chọn** trong `references/kenh-youtube.md` (Fireship, Nate Herk, Tina Huang, Matt Wolfe, Paul J Lipsky, Nick Saraev, Bijan Bowen, Malva AI). Các kênh có trọng số ngang nhau.
@@ -33,13 +37,58 @@ description: Research và đề xuất 3–5 chủ đề video cho Creator của
 5. **Chấm điểm** theo `references/tieu-chi-chon-chu-de.md`, chọn 3–5 chủ đề tốt nhất.
 6. **Ghi file** theo mẫu dưới, rồi **dừng lại chờ Creator chọn** (cổng duyệt 1). Không viết script trước khi Creator chọn.
 
+## Chủ đề có sẵn (Creator hoặc Leader đưa)
+
+Dùng khi Creator nói "làm video về …" hoặc dán link/brief. Mẫu Creator có thể dán (chỉ dòng đầu bắt buộc):
+
+```
+Làm video về: <chủ đề / link / đoạn brief>
+Người giao: Creator | Leader (<tên>)
+Góc / hook / tiêu đề bắt buộc: <nếu đã chốt>
+Người xem: ...
+Định dạng: video dài | Short
+Deadline: ...
+Ghi chú: ...
+```
+
+**Thư mục làm việc** của chế độ này: `<HOME>/Documents/AIFire/Video Projects/_research/<YYYY-MM-DD>/<slug>/` (gọi là `<thư mục chủ đề>`; `<HOME>` là thư mục người dùng, ví dụ `C:/Users/<tên>`). `<slug>`: 3–6 từ tiếng Anh hoặc tiếng Việt bỏ dấu, chữ thường, nối bằng gạch ngang (ví dụ `claude-code-skills-quy-trinh`). Mọi file của chủ đề này nằm trong thư mục đó, không đụng file của chế độ tìm chủ đề cùng ngày. Luôn dùng đường dẫn đầy đủ trong lệnh.
+
+1. **Đọc đầu vào.** Lưu nguyên văn vào `<thư mục chủ đề>/brief.md`, bên dưới tách từng trường.
+   - Link (video YouTube, bài báo, tweet, docs): mở và tóm tắt sự kiện/tính năng, ngày, nguồn chính thức. Không mở được (X, Reddit thường chặn) thì tìm nguồn khác cùng nội dung hoặc hỏi Creator dán nội dung. Link YouTube: dùng làm video tham chiếu ở bước 2.
+   - Không có "Người giao" thì coi là Creator tự tìm.
+   - Chủ đề quá rộng hoặc mơ hồ (ví dụ "làm video về AI agent"): đề xuất 2–3 góc cụ thể để Creator chọn, không tự chọn.
+   - **Bắt buộc giữ** = chủ đề Creator/Leader đưa + mọi trường họ đã điền (góc, hook, tiêu đề, người xem, định dạng, deadline). Không đổi ý, không "cải thiện". Video YouTube của AI Fire nói tiếng Anh: được dịch góc/hook sang tiếng Anh nhưng phải giữ đúng ý, và ghi nguyên văn gốc ở dòng `Bắt buộc giữ`.
+2. **Kiểm nhanh nhu cầu** (để có bằng chứng và video tham chiếu, không phải để loại chủ đề). Chọn 1–2 cụm từ khóa cụ thể (ví dụ "claude code skills", không dùng "skill" đơn lẻ); dùng cùng các cụm này cho cả hai lệnh.
+   - Kênh research đã làm chưa (miễn phí):
+     ```
+     node "<thư mục skill này>/scripts/youtube-outliers.mjs" --channels "<thư mục skill này>/references/kenh-youtube.md" --out "<thư mục chủ đề>/youtube.json" --cache "<HOME>/Documents/AIFire/Video Projects/_research/kenh-cache.json" --days 30 --match "<cụm 1>,<cụm 2>"
+     ```
+     `--match` so khớp chuỗi trong tiêu đề: tự bỏ video lạc đề trước khi ghi vào đề xuất. Script chỉ đọc 15 video mới nhất mỗi kênh (RSS), kênh đăng dày thì có thể chưa phủ hết 30 ngày.
+   - Video YouTube cùng chủ đề và lượt xem (cần YouTube API key, ~100 đơn vị mỗi `--query`, tối đa 2):
+     ```
+     node "<thư mục skill tim-pain-point>/scripts/youtube-comments.mjs" --chi-tim --query "<cụm 1>" [--query "<cụm 2>"] [--video "<link YouTube trong brief>"] --max-videos 10 --months 6 --out "<thư mục chủ đề>/video-cung-chu-de.json"
+     ```
+     Chỉ thêm `--video` khi brief có link YouTube. Kết quả giữ thứ tự liên quan của YouTube, gồm cả video dài trên 20 phút. Ra `video-cung-chu-de.md`: lượt xem, lượt xem/ngày, lượt xem/người đăng ký (≥ 1x là chủ đề kéo được người ngoài kênh), số comment. Đánh dấu video lạc đề; bước tìm pain point dùng các video đúng chủ đề. Mặc định chỉ lấy video tiếng Anh; muốn xem cả đối thủ tiếng Việt thì chạy thêm với `--lang any` và ghi riêng. Chưa có key thì bỏ qua và ghi rõ.
+   - Hacker News 30 ngày (`numericFilters=created_at_i><unix 30 ngày trước>`, URL như bước 3 của chế độ tìm chủ đề), changelog/blog chính thức, tin của agent Social.
+   - **Trùng chủ đề AI Fire:** đọc `Video Projects/ket-qua-video.csv` nếu có; rồi tạo file tạm chỉ có dòng `- @aifire_academy.official` và chạy `youtube-outliers.mjs` với file đó, `--days 30 --match` cùng cụm từ khóa (miễn phí). Không kiểm được thì ghi "chưa kiểm được trùng chủ đề".
+3. **Research tool/flow** như bước 4 của chế độ tìm chủ đề (docs chính thức, chạy thử, `<thư mục chủ đề>/demo-evidence/`, ghi CHƯA TEST). Dùng tài khoản/gói công ty đang có thì được; phải mua thêm hoặc nâng gói thì hỏi Creator trước. Ghi rõ gói người xem cần có để làm theo.
+4. **Chấm điểm để tham khảo** theo `references/tieu-chi-chon-chu-de.md` (có cách tính nhu cầu từ `video-cung-chu-de.md`):
+   - **Leader giao:** không loại, không đề xuất bỏ, kể cả dưới 50 điểm. Ghi rủi ro và gợi ý làm video tốt hơn mà vẫn giữ phần bắt buộc.
+   - **Creator tự tìm:** dưới 50 điểm thì cảnh báo kèm lý do và 1–2 góc thay thế; Creator quyết làm tiếp hay đổi.
+   - Trùng chủ đề AI Fire đã đăng trong 30 ngày: cảnh báo, không tự đổi.
+5. **Ghi `<thư mục chủ đề>/de-xuat-chu-de.md` với đúng một chủ đề** theo mẫu dưới (cùng định dạng với chế độ tìm chủ đề, để các bước sau chạy y hệt). Tiêu đề: dùng tiêu đề trong brief nếu có; không có thì viết working title theo góc bắt buộc, tham khảo tiêu đề các video cùng chủ đề nhiều lượt xem. Đường dẫn trong file ghi tương đối so với `<thư mục chủ đề>`.
+6. **Dừng chờ Creator xác nhận** (cổng duyệt 1): chủ đề, góc, định dạng. Creator xác nhận thì sang `tim-pain-point` như bình thường.
+
 ## Mẫu `de-xuat-chu-de.md`
 
 ```
 # Đề xuất chủ đề video — <DD/MM/YYYY>
-Đã quét: <N> kênh YouTube (<M> video trong 14 ngày), <các nguồn khác>
+Đã quét: <N> kênh YouTube (<M> video trong <số> ngày), <các nguồn khác>
 
 ## 1. <Tên chủ đề / working title học từ tiêu đề các video vượt trội của kênh research> — <điểm>/100
+- Nguồn chủ đề: Agent tìm | Creator tự tìm | Leader giao (<tên nếu có>) — brief gốc: `brief.md` (chỉ khi chủ đề có sẵn)
+- Bắt buộc giữ: <góc / hook / tiêu đề / định dạng Creator hoặc Leader đã chốt> | không có
+- Video cùng chủ đề (để đọc comment): <video-cung-chu-de.md, hoặc các video vượt trội ở dòng dưới>
 - Video vượt trội cùng chủ đề: <kênh research, tiêu đề, lượt xem, x lần trung vị, link> | không có
 - Định dạng đề xuất: video dài 16:9 (~<x> phút) | Short 9:16
 - Người xem: <ai, trình độ>
@@ -55,6 +104,7 @@ description: Research và đề xuất 3–5 chủ đề video cho Creator của
 ...
 
 👉 Chọn chủ đề bằng số thứ tự (ví dụ "2"), có thể kèm định dạng ("2, làm Short").
+   Chủ đề có sẵn: trả lời "ok" để làm tiếp, hoặc sửa góc/định dạng.
 ```
 
 ## Quy tắc

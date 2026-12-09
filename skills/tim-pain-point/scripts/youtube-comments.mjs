@@ -7,6 +7,8 @@
 //
 // node youtube-comments.mjs --query "claude code remotion" [--query "..."] [--video <link hoặc id>] [--max-videos 8]
 //                           [--per-video 100] [--months 12] [--lang en|any] --out "<thư mục dự án>/research/comments.json"
+// node youtube-comments.mjs --chi-tim --query "..." [--query "..."] [--max-videos 10] [--duration medium|long|any] --out "<...>/video-cung-chu-de.json"
+//                           (chỉ tìm video cùng chủ đề + lượt xem, không lấy comment; ~100 đơn vị mỗi từ khóa)
 // node youtube-comments.mjs --replay "<...>/comments.raw.json" --out "<...>/comments.json"   (phân tích lại, không tốn hạn mức)
 //
 // Hạn mức miễn phí: 10.000 đơn vị/ngày. Mỗi --query tốn 100, mỗi 100 comment tốn 1, thông tin video tốn 1 / 50 video.
@@ -30,6 +32,9 @@ const MAX_VIDEOS = Number(opt('max-videos', 8));
 const PER_VIDEO = Math.min(Number(opt('per-video', 100)), 500);
 const MONTHS = Number(opt('months', 12));
 const LANG = String(opt('lang', 'en')).toLowerCase();
+const SEARCH_ONLY = args.includes('--chi-tim');
+// --chi-tim mặc định lấy mọi độ dài (gồm video trên 20 phút); lấy comment thì mặc định 4–20 phút như trước.
+const DURATION = String(opt('duration', SEARCH_ONLY ? 'any' : 'medium'));
 
 // ---------- Lấy dữ liệu ----------
 
@@ -77,7 +82,7 @@ async function fetchAll(key) {
   for (const q of QUERIES) {
     const j = await api(key, 'search', {
       part: 'snippet', q, type: 'video', order: 'relevance', maxResults: String(Math.min(MAX_VIDEOS * 2, 25)),
-      publishedAfter: after, relevanceLanguage: 'en', videoDuration: 'medium',
+      publishedAfter: after, relevanceLanguage: 'en', ...(DURATION === 'any' ? {} : { videoDuration: DURATION }),
     }, 100);
     for (const it of j.items || []) if (it.id?.videoId && !ids.includes(it.id.videoId)) ids.push(it.id.videoId);
   }
@@ -94,11 +99,24 @@ async function fetchAll(key) {
   const langOk = v => { const l = v.snippet.defaultLanguage || v.snippet.defaultAudioLanguage; return LANG === 'any' || !l || l.toLowerCase().startsWith(LANG); };
   const skipped = info.filter(v => !forced.has(v.id) && !langOk(v));
   if (skipped.length) console.log(`  Bỏ ${skipped.length} video khác ngôn ngữ "${LANG}": ${skipped.map(v => v.snippet.title.slice(0, 50)).join(' | ')}`);
-  const picked = [
-    ...info.filter(v => forced.has(v.id)),
-    ...info.filter(v => !forced.has(v.id) && langOk(v)).sort((a, b) => Number(b.statistics?.commentCount || 0) - Number(a.statistics?.commentCount || 0)),
-  ].slice(0, Math.max(MAX_VIDEOS, forced.size));
+  // --chi-tim: giữ thứ tự liên quan của YouTube. Lấy comment: ưu tiên video nhiều comment.
+  const order = new Map(ids.map((id, i) => [id, i]));
+  const rest = info.filter(v => !forced.has(v.id) && langOk(v)).sort(SEARCH_ONLY
+    ? (a, b) => order.get(a.id) - order.get(b.id)
+    : (a, b) => Number(b.statistics?.commentCount || 0) - Number(a.statistics?.commentCount || 0));
+  const picked = [...info.filter(v => forced.has(v.id)), ...rest].slice(0, Math.max(MAX_VIDEOS, forced.size));
   raw.videos = picked;
+  if (SEARCH_ONLY) {
+    // Lượt đăng ký của kênh để so: video có lượt xem vượt xa số người đăng ký = chủ đề kéo được người ngoài kênh.
+    const chIds = [...new Set(picked.map(v => v.snippet.channelId))];
+    raw.channels = {};
+    for (let i = 0; i < chIds.length; i += 50) {
+      const j = await api(key, 'channels', { part: 'statistics', id: chIds.slice(i, i + 50).join(',') }, 1);
+      for (const c of j.items || []) raw.channels[c.id] = c.statistics?.hiddenSubscriberCount ? null : Number(c.statistics?.subscriberCount || 0);
+    }
+    raw.quota_used = quota;
+    return raw;
+  }
 
   for (const v of picked) {
     const items = [];
@@ -231,7 +249,37 @@ function digest(r) {
 
 // ---------- Chạy ----------
 
+function searchReport(raw) {
+  const now = Date.now();
+  const videos = raw.videos.map(v => {
+    const views = Number(v.statistics?.viewCount || 0), subs = raw.channels?.[v.snippet.channelId] ?? null;
+    const days = Math.max(1, (now - Date.parse(v.snippet.publishedAt)) / 864e5);
+    return { id: v.id, title: v.snippet.title, channel: v.snippet.channelTitle, published: v.snippet.publishedAt.slice(0, 10),
+      views, views_per_day: Math.round(views / days), subscribers: subs, views_per_sub: subs ? +(views / subs).toFixed(2) : null,
+      comment_count: Number(v.statistics?.commentCount || 0), link: `https://www.youtube.com/watch?v=${v.id}` };
+  });
+  return { fetched_at: raw.fetched_at, queries: raw.queries, quota_used: raw.quota_used, videos };
+}
+
 let raw;
+if (SEARCH_ONLY) {
+  const key = readKey();
+  if (!key) fail('Chưa có YouTube API key. Đặt biến YOUTUBE_API_KEY hoặc lưu key vào ~/.aifire/youtube-api-key.txt.\nHướng dẫn: skills/tim-pain-point/references/tao-youtube-api-key.md');
+  if (!QUERIES.length && !VIDEO_ARGS.length) fail('Thêm --query "<chủ đề>" hoặc --video <link>.');
+  try { raw = await fetchAll(key); } catch (e) { fail(explain(e.reason || e.message)); }
+  const r = searchReport(raw);
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(r, null, 2));
+  const fmt = n => (n ?? 0).toLocaleString('en-US');
+  const L = [`# Video cùng chủ đề — ${r.fetched_at.slice(0, 10)}`, `Từ khóa: ${r.queries.map(q => `"${q}"`).join(', ') || '(chỉ video chỉ định)'} · ${r.videos.length} video · hạn mức ≈ ${r.quota_used} đơn vị`, '',
+    '| Lượt xem | Xem/ngày | Xem/người đăng ký | Comment | Ngày đăng | Kênh | Video |', '|---|---|---|---|---|---|---|',
+    ...r.videos.map(v => `| ${fmt(v.views)} | ${fmt(v.views_per_day)} | ${v.views_per_sub ?? '?'} | ${fmt(v.comment_count)} | ${v.published} | ${v.channel} | [${v.title.replace(/\|/g, '/')}](${v.link}) |`)];
+  fs.writeFileSync(BASE + '.md', L.join('\n') + '\n');
+  console.log(`Xong: ${r.videos.length} video. Hạn mức ≈ ${r.quota_used} đơn vị.`);
+  for (const v of r.videos.slice(0, 10)) console.log(`  ${fmt(v.views).padStart(10)} views · ${String(v.views_per_sub ?? '?').padStart(5)}x đăng ký · ${v.channel}: ${v.title}`);
+  console.log(`Đọc nhanh: ${BASE}.md`);
+  process.exit(0);
+}
 if (REPLAY) {
   raw = JSON.parse(fs.readFileSync(path.resolve(REPLAY), 'utf8'));
 } else {

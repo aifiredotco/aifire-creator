@@ -1,6 +1,6 @@
 ---
 name: lam-video
-description: Chạy dây chuyền làm video cho Creator của AI Fire, có cổng duyệt của người - research đề xuất chủ đề, chờ Creator chọn, viết script và edit plan, chờ Creator chốt, chuẩn bị tài nguyên và shot list, kiểm tra footage sau khi quay, rồi agent edit video qua Prompt 1 (cắt headtalk) và Prompt 2 (edit video) do Creator hoàn thiện, tới bản review và bản final. Dùng khi Creator nói "làm video mới", "làm video về ...", "bắt đầu video", "lên video tuần này".
+description: Chạy dây chuyền làm video cho Creator của AI Fire, có cổng duyệt của người - research đề xuất chủ đề, chờ Creator chọn, viết script và edit plan, chờ Creator chốt, chuẩn bị tài nguyên và shot list, kiểm tra footage sau khi quay, rồi agent edit video qua Prompt 1 (cắt headtalk) và Prompt 2 (edit video) do Creator hoàn thiện, tới bản review và bản final. Dùng khi Creator nói "làm video mới", "làm video về ...", "bắt đầu video", "lên video tuần này", hoặc dán chủ đề, link, brief do Creator/Leader tự tìm.
 ---
 
 # Làm video (từ chủ đề tới video đã edit)
@@ -16,12 +16,13 @@ Chuẩn sản xuất (thông số video, brand kit, layout headtalk, âm thanh, 
 ## Bước 1 — Research chủ đề
 
 - Creator chưa có chủ đề: làm theo skill `nghien-cuu-chu-de`, ra `_research/<ngày>/de-xuat-chu-de.md`.
-- Creator đã đưa chủ đề: vẫn research tool/flow và nhu cầu cho chủ đề đó (bước 4 của `nghien-cuu-chu-de`), ghi một đề xuất duy nhất để Creator xác nhận góc.
+- Creator hoặc Leader đã có chủ đề (gõ "làm video về …", dán link hoặc brief): làm mục "Chủ đề có sẵn" của skill `nghien-cuu-chu-de`. Ra `_research/<ngày>/<slug>/de-xuat-chu-de.md` với đúng một chủ đề, cùng định dạng như khi agent tự tìm, nên mọi bước sau chạy y hệt. Chủ đề Leader giao không bị loại; phần Leader đã chốt (góc, hook, tiêu đề, định dạng) được giữ nguyên tới script.
 - Video là **một bài trong khóa học** (đã có outline khóa): bỏ phần tìm chủ đề. Đọc outline và script các bài trước, rồi viết giáo án bài này theo mẫu `../viet-script/references/prep-mau/L0-giao-an-prep.md` (mục tiêu bài, phương án hook, outline nội dung ↔ demo cần quay, chi tiết phân đoạn, danh sách demo, tài nguyên). Cổng duyệt 1 là Creator duyệt giáo án.
 
 ## Bước 2 — CỔNG DUYỆT 1: Creator chọn chủ đề
 
 Hiển thị danh sách và **dừng lại chờ**. Không tự chọn. Creator có thể chọn kèm định dạng ("2, làm Short") hoặc đổi góc.
+Chủ đề có sẵn: cho Creator xem bản đã chuẩn hóa (góc, người xem, định dạng, bằng chứng nhu cầu, cảnh báo nếu có) và chờ Creator xác nhận.
 
 ## Bước 3 — Pain point, học nhanh, rồi script và edit plan
 

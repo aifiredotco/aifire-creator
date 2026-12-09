@@ -4,6 +4,7 @@
 // Vượt trội = lượt xem của video / trung vị lượt xem của chính kênh đó.
 //
 // node youtube-outliers.mjs --channels kenh-youtube.md --out youtube.json [--days 14] [--cache kenh-cache.json] [--top 30]
+//                           [--match "từ khóa 1,từ khóa 2"]   (chủ đề có sẵn: liệt kê video của kênh research có tiêu đề chứa từ khóa)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,6 +16,7 @@ const OUT = opt('out', 'youtube.json');
 const DAYS = Number(opt('days', 14));
 const TOP = Number(opt('top', 30));
 const CACHE = opt('cache', path.join(path.dirname(OUT), 'kenh-cache.json'));
+const MATCH = String(opt('match', '')).split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 if (!CHANNELS) { console.error('Thiếu --channels <file .md có danh sách @handle>'); process.exit(1); }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -106,8 +108,10 @@ const topics = clusters
   .map(c => ({ channels_count: c.channels.length, channels: c.channels, best_ratio: c.items[0].ratio, total_views: c.items.reduce((s, i) => s + i.views, 0), videos: c.items }));
 
 const outliers = all.filter(v => v.ratio !== null).sort((a, b) => b.ratio - a.ratio).slice(0, TOP);
+// Chủ đề có sẵn: video nào của kênh research có tiêu đề chứa một trong các từ khóa.
+const matches = MATCH.length ? all.filter(v => MATCH.some(k => v.title.toLowerCase().includes(k))).sort((a, b) => (b.ratio || 0) - (a.ratio || 0)) : undefined;
 fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true });
-fs.writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString(), days: DAYS, channels_ok: handles.length - failed.length, failed, outliers, topics }, null, 2));
+fs.writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString(), days: DAYS, channels_ok: handles.length - failed.length, failed, ...(MATCH.length ? { match: MATCH, matches } : {}), outliers, topics }, null, 2));
 
 const fmt = n => n.toLocaleString('en-US');
 console.log(`Quét ${handles.length - failed.length}/${handles.length} kênh, ${all.length} video trong ${DAYS} ngày.\n`);
@@ -115,5 +119,10 @@ console.log('VIDEO VƯỢT TRỘI (lượt xem / trung vị của kênh):');
 for (const v of outliers.slice(0, 15)) console.log(`  ${String(v.ratio).padStart(5)}x  ${fmt(v.views).padStart(9)} views  ${v.age_days}d  ${v.channel}: ${v.title}${v.short ? ' [Short]' : ''}${v.maybe_paid ? ' [có thể là quảng cáo]' : ''}`);
 console.log('\nCHỦ ĐỀ NHIỀU KÊNH CÙNG LÀM:');
 for (const t of topics.slice(0, 10)) console.log(`  ${t.channels_count} kênh · tốt nhất ${t.best_ratio}x · ${fmt(t.total_views)} views — ${t.videos[0].title}`);
+if (matches) {
+  console.log(`\nVIDEO KHỚP TỪ KHÓA (${MATCH.join(', ')}): ${matches.length}`);
+  for (const v of matches) console.log(`  ${String(v.ratio).padStart(5)}x  ${fmt(v.views).padStart(9)} views  ${v.age_days}d  ${v.channel}: ${v.title}${v.short ? ' [Short]' : ''} ${v.link}`);
+  if (!matches.length) console.log('  (không có: các kênh trong danh sách chưa làm chủ đề này trong khoảng thời gian quét)');
+}
 if (failed.length) console.log('\nKênh lỗi:\n  ' + failed.join('\n  '));
 console.log(`\nĐã ghi: ${path.resolve(OUT)}`);
