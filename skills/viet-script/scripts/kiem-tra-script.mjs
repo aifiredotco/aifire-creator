@@ -3,7 +3,7 @@
 //
 //   node kiem-tra-script.mjs "<thư mục dự án>"
 //
-// Đọc Script.txt, Editing_Notes.md, ket-qua-demo.md, huong-noi-dung.md trong thư mục dự án.
+// Đọc Script.txt, Editing_Notes.md, ket-qua-demo.md, huong-noi-dung.md (hoặc giao-an.md) trong thư mục dự án.
 // Mỗi lỗi in một dòng: PHẢI SỬA | [mã đoạn] | <lỗi> | "<trích>"   hoặc   NÊN SỬA | ...
 // Mã thoát: 0 = không còn lỗi phải sửa · 1 = còn lỗi phải sửa · 2 = thiếu file đầu vào.
 // Danh sách cụm từ: ../references/cum-tu-tranh.txt
@@ -92,7 +92,8 @@ for (const c of rows) if (/SCREEN|BEFORE-AFTER/i.test(c[4]) && !/\bDemo\s+\d+/i.
   add(should, c[1], `đoạn ${c[4]} chưa ghi "Demo <số>" ở cột Asset. Không phải demo thì bỏ qua nhắc này`);
 
 const results = read(path.join(dir, 'ket-qua-demo.md'));
-const noDemo = /^[\s>*_-]*Không cần demo/im.test(read(path.join(dir, 'huong-noi-dung.md')) || '');
+// Bài khóa học dùng giao-an.md thay huong-noi-dung.md.
+const noDemo = ['huong-noi-dung.md', 'giao-an.md'].some(f => /^[\s>*_`-]*(?:\d+[.)]\s*)?(?:Demo:\s*)?[*_`]*Không cần demo/im.test(read(path.join(dir, f)) || ''));
 if (results === null && !noDemo) add(must, 'ket-qua-demo.md', 'chưa có file kết quả demo. Chạy skill thu-demo trước khi viết script');
 else {
   const demos = {};

@@ -18,7 +18,7 @@ Không sửa file nào. Trả về bảng lỗi và kết luận theo mẫu tron
 
 Máy không gọi được agent khác: mở phiên mới và dán lời giao trên. Cũng không được thì tự soát theo cùng tiêu chí, ghi dòng đầu `soat-script.md` là **"Chưa được soát độc lập"** và báo Creator.
 
-Bài khóa học dùng giáo án đã duyệt thay `huong-noi-dung.md`. Video ghi `Không cần demo` thì thay `ket-qua-demo.md` bằng `research.md`.
+Bài khóa học dùng `giao-an.md` đã duyệt thay `huong-noi-dung.md`. Video ghi `Không cần demo` thì thay `ket-qua-demo.md` bằng `research.md`.
 
 ## Sau khi nhận kết quả
 
@@ -37,7 +37,7 @@ Bài khóa học dùng giáo án đã duyệt thay `huong-noi-dung.md`. Video gh
 3. **Đoạn thừa.** Với từng đoạn: che đi rồi đọc nối đoạn trước với đoạn sau. Vẫn liền mạch và người xem không mất gì để trả lời câu hỏi xuyên suốt thì đoạn đó thừa.
 4. **Mạch nối.** Mỗi đoạn mới phải có lý do xuất hiện sau đoạn trước. Trong demo phải đủ: vấn đề, thao tác, thấy gì, nghĩa là gì. Thiếu "nghĩa là gì" là lỗi hay gặp nhất.
 5. **Kết luận.** Mỗi điều rút ra phải có: thấy gì, nghĩa là gì, nên làm gì, khi nào không đúng. Chỉ kể lại tính năng hoặc khen chung là lỗi.
-6. **Một lời hứa.** Tiêu đề, thumbnail, hook và phần kết phải cùng trả lời một câu hỏi, và demo phải chứng minh được câu trả lời đó.
+6. **Một lời hứa.** Tiêu đề, thumbnail, hook và phần kết phải cùng trả lời một câu hỏi, và demo phải chứng minh được câu trả lời đó. Tiêu đề nằm trong `Bắt buộc giữ` mà không khớp thì ghi "cần người chốt tiêu đề quyết", không đề xuất tự đổi.
 7. **Nói thành tiếng.** Câu phải đọc lại mới hiểu, câu nghe như bài viết, câu dẫn không mang thông tin, chuyển ý theo công thức, CTA chen ngang mạch.
 
 **Mức:** "Phải sửa" = người xem bị hiểu sai, bỏ xem, hoặc Creator mất uy tín. "Nên sửa" = nghe chưa hay. Mục 1 luôn là "Phải sửa".

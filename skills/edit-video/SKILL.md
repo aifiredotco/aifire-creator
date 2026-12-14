@@ -88,7 +88,7 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
    | Target runtime | Thời lượng ước tính trong `Script.txt` |
    | Stage 1 clean headtalk + transcript/cutlist/mapping/cue map | File thật Stage 1 vừa tạo (đúng version mới nhất) |
    | Headtalk status, Feedback | Điền theo những gì Creator đã nói ở bước review; chưa nói thì để trống cho Creator |
-   | Demo recordings | Liệt kê từng file trong `Demo/`: cho thấy gì (theo `Shot-List.md`), có tiếng hay câm (ffprobe), raw hay đã zoom, có đúng thứ tự lời thoại không. Không biết thì ghi `UNKNOWN — inspect locally` |
+   | Demo recordings | Liệt kê từng file trong `Demo/`: cho thấy gì (theo `ket-qua-demo.md`, và `Shot-List.md` cho cảnh quay thêm), có tiếng hay câm (ffprobe), raw hay đã zoom, có đúng thứ tự lời thoại không. Không biết thì ghi `UNKNOWN — inspect locally` |
    | Supporting assets | `Assets/` (theo `Assets/nguon-asset.md`), prompt/response trong `Demo/`, logo trong Brand |
    | Reference | `DEFAULT: approved Creator reference library` + 3 kênh ref style (Ben AI @BenAI92, kaye.creatives @Kaye.creates, Jason Lee @jasonleefinance) và các kỹ thuật dựng trong `references/kenh-ref-style.md`, cộng file trong `production-kit/Reference/` nếu có |
    | Creative direction | Mặc định + kỹ thuật dựng của kênh ref style hợp với video này |
@@ -114,7 +114,7 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
 1. Copy `references/prompt-3-sua-loi.txt` sang `edit/prompts/prompt-3-<lần>.txt`, điền sẵn version bản review và thư mục dự án; chép feedback Creator đã nhắn vào bảng lỗi nếu có.
 2. Gửi Creator khung prompt để xác nhận hoặc bổ sung lỗi, **dừng chờ** gửi lại. Creator gửi feedback rõ ràng theo đúng dạng thì có thể điền và xác nhận lại một lần trước khi chạy.
 3. Chạy: chỉ sửa đúng phạm vi, render lại cảnh/chunk bị ảnh hưởng, giữ bản trước, lưu version review tiếp theo, báo thay đổi và QC bằng tiếng Việt.
-4. Chỉ đánh dấu final khi Creator nói rõ là duyệt. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv`.
+4. Chỉ đánh dấu final khi Creator nói rõ là duyệt. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
 
 ## Kết thúc mỗi lượt
 

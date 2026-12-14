@@ -6,8 +6,8 @@ description: Viết script video cho Creator của AI Fire từ kết quả demo
 # Viết script và edit plan
 
 Đầu vào trong thư mục dự án:
-- `huong-noi-dung.md` và `ket-qua-demo.md` (từ skill `thu-demo`). **Chưa có thì dừng, chạy `thu-demo` trước**, kể cả dự án cũ còn script nháp. Ngoại lệ: `huong-noi-dung.md` ghi `Không cần demo` thì không cần `ket-qua-demo.md`; bài khóa học dùng giáo án đã duyệt thay `huong-noi-dung.md`.
-- `pain-points.md` (từ `tim-pain-point`; chưa có thì chạy trước, trừ khi Creator bảo bỏ qua), chủ đề đã chọn và research notes.
+- `huong-noi-dung.md` và `ket-qua-demo.md` (từ skill `thu-demo`). **Chưa có thì dừng, chạy `thu-demo` trước**, kể cả dự án cũ còn script nháp. Ngoại lệ: `huong-noi-dung.md` ghi `Không cần demo` thì không cần `ket-qua-demo.md`; bài khóa học dùng giáo án đã duyệt (`giao-an.md`) thay `huong-noi-dung.md`.
+- `pain-points.md` (từ `tim-pain-point`; chưa có thì chạy trước, trừ khi Creator bảo bỏ qua hoặc `giao-an.md` đã ghi lý do bỏ qua), `de-xuat-chu-de.md` và research notes.
 
 Đầu ra trong thư mục dự án `Documents/AIFire/Video Projects/<YYYY-MM-DD>-<slug>/`:
 
@@ -26,7 +26,7 @@ description: Viết script video cho Creator của AI Fire từ kết quả demo
    - Video dài: mỗi section một ý rõ, đánh số section. Short: một thông điệp duy nhất, hook trong 2 giây đầu.
    - Nếu là một bài trong khóa học: mở "Welcome back! In the last lesson…", kết "What's Next?… I'll see you there!" (xem script mẫu).
    - Viết 2–3 phương án hook theo kiểu giáo án mẫu (Phương án A/B/C, mỗi phương án có Ý tưởng / Hình ảnh / Hướng lời dẫn). Chọn 1 đặt vào script, các phương án còn lại ghi trong `Editing_Notes.md`. Có thể dùng skill `hook-forge` để sinh thêm.
-   - Video YouTube độc lập: câu đầu cho thấy kết quả hoặc nêu vấn đề lớn nhất (pain point số 1), không chào hỏi dài; hook giữ đúng lời hứa của tiêu đề. Chọn lại tiêu đề trong 3 tiêu đề ở `huong-noi-dung.md` theo kết quả demo: tiêu đề hứa điều demo không chứng minh được thì bỏ hoặc sửa (tiêu đề trong `Bắt buộc giữ` thì không tự đổi, báo Creator chỗ không khớp). Ghi tiêu đề chọn và ý thumbnail ở đầu `Script.txt`, các tiêu đề còn lại trong `Editing_Notes.md`.
+   - Video YouTube độc lập: câu đầu cho thấy kết quả hoặc nêu vấn đề lớn nhất (pain point số 1), không chào hỏi dài; hook giữ đúng lời hứa của tiêu đề. Chọn lại tiêu đề trong 3 tiêu đề ở `huong-noi-dung.md` theo kết quả demo: tiêu đề hứa điều demo không chứng minh được thì bỏ hoặc sửa (tiêu đề trong `Bắt buộc giữ` thì không tự đổi: dừng và hỏi người đã chốt nó theo phần B, việc 8 của skill `thu-demo`). Ghi tiêu đề chọn và ý thumbnail ở đầu `Script.txt`, các tiêu đề còn lại trong `Editing_Notes.md`.
    - **Lồng pain point vào script** (từ `pain-points.md`, ưu tiên 3–5 pain point xếp hạng cao nhất):
      - Hook hoặc phần vấn đề mở bằng pain point số 1, nói bằng chữ người dùng hay dùng ("Your render keeps failing with 'Chrome not found'?"), không bằng thuật ngữ của mình.
      - Phần "cái sai phổ biến" trong khung hook lấy từ pain point thật, không tự nghĩ ra.
@@ -38,6 +38,7 @@ description: Viết script video cho Creator của AI Fire từ kết quả demo
 5. **Chỉ nói kết quả có trong `ket-qua-demo.md`.** Không có kết quả thì không viết câu đó.
    - Mỗi demo đi theo mạch: vấn đề → thao tác → thấy gì → nghĩa là gì → vì sao phải sang phần sau. Nói cả điểm chưa tốt. Demo `KHÔNG ĐẠT` được dùng như một hạn chế thật.
    - Phần kết: mỗi điều rút ra có đủ bốn ý, nói tự nhiên chứ không đọc như danh sách: thấy gì, nghĩa là gì, nên làm gì, khi nào không đúng. Lấy từ "Nhận xét của Creator", không nhắc lại tính năng.
+   - Video ghi `Không cần demo`: bằng chứng là `research.md` thay cho `ket-qua-demo.md`, lời thoại nói rõ nguồn; pain point được giải quyết bằng giải thích có nguồn; phần kết lấy từ mục "Nhận xét của Creator" trong `research.md`. Chưa có nhận xét thì hỏi, đừng tự nghĩ ra.
    - Cần một kết quả chưa thử thì quay lại `thu-demo` thử thêm. Trong lúc viết được đánh dấu tạm bằng `[CHƯA TEST]` (chỉ dùng đúng dấu này), nhưng bản đưa Creator ở cổng duyệt 3 **không còn dấu nào**.
 6. **Ước lượng thời lượng:** 169 từ/phút cho lời thoại (đã tính headtalk tăng 1.2×); cộng riêng thời gian demo, playback video/audio. Lập bảng **time budget theo section** (như `prep-mau/L5-demo-click-by-click-va-thoi-luong.md`) và ghi tổng ở đầu `Script.txt`. Video YouTube nhắm **khoảng 10 phút** (CEO chốt). Nếu vượt xa, cắt bớt tính năng hoặc tách thành 2 video, chuyển phần phụ (số liệu, checklist, search phrase) sang text overlay hoặc tài nguyên đi kèm thay vì đọc hết.
 7. Lên edit plan cho từng đoạn (format bên dưới). Ưu tiên asset thật: giao diện thật, logo thật, kết quả thật.
@@ -74,6 +75,7 @@ Wait, you're still spending hours editing videos?
 ```
 # Edit plan — <working title>
 
+Cần đăng trước: <ngày · còn mấy ngày>   ← bỏ dòng này nếu không có hạn
 Viewer outcome: <một câu>
 Thời lượng dự kiến: <x:xx> · Vai trò của video: <…>
 
@@ -118,7 +120,7 @@ Ghi chú quay: dừng ~2 giây ở …; che email/token/đường dẫn riêng t
 - Các đoạn cần xem/nghe nguyên tốc độ: <liệt kê>.
 ```
 
-**Loại visual** chỉ dùng các mã: `HEADTALK`, `BROLL`, `SCREEN` (quay màn hình thật), `UI-REBUILD` (dựng lại giao diện từ screenshot thật), `TYPO` (kinetic typography), `MOTION` (motion graphic), `PIP`, `BEFORE-AFTER`, `IMAGE`.
+**Loại visual** chỉ dùng các mã: `HEADTALK`, `BROLL`, `SCREEN` (quay màn hình thật), `UI-REBUILD` (dựng lại giao diện từ screenshot thật), `TYPO` (kinetic typography), `MOTION` (motion graphic), `PIP`, `BEFORE-AFTER`, `IMAGE`. Mỗi dòng ghi **một mã**; đoạn có nhiều loại thì tách thành nhiều dòng (`[05a]`, `[05b]`).
 Đoạn `SCREEN` hoặc `BEFORE-AFTER` lấy từ demo phải ghi `Demo <số>` ở cột Asset, đúng số trong `ket-qua-demo.md`, để script kiểm được đoạn nào dựa vào demo nào.
 **Trạng thái** chỉ dùng: `Có sẵn`, `Cần quay`, `Cần làm`, `Cần tìm`, `Thiếu quyền`.
 
@@ -145,7 +147,7 @@ Ghi chú quay: dừng ~2 giây ở …; che email/token/đường dẫn riêng t
 - [ ] Mỗi câu có chủ ngữ và vị ngữ, từ ngữ đơn giản, không hype, không claim thiếu bằng chứng.
 - [ ] Đọc thử thành tiếng (hoặc tự rà nhịp): nghe như đang nói, không như bài viết.
 - [ ] Có ví dụ cụ thể và kết quả thật; giải thích **vì sao** làm từng thao tác, không đọc lại danh sách tính năng.
-- [ ] `kiem-tra-script.mjs` không còn `PHẢI SỬA`; không còn `[CHƯA TEST]`; mọi kết quả nói trong script đều có trong `ket-qua-demo.md`.
+- [ ] `kiem-tra-script.mjs` không còn `PHẢI SỬA`; không còn `[CHƯA TEST]`; mọi kết quả nói trong script đều có trong `ket-qua-demo.md` (video không cần demo: trong `research.md`).
 - [ ] Đã soát độc lập, có `soat-script.md`.
 - [ ] Hook hoặc phần vấn đề dùng pain point thật từ `pain-points.md`; 3–5 pain point hàng đầu đều có đoạn giải quyết (hoặc ghi lý do không đưa vào) trong bảng "Pain point → đoạn giải quyết".
 - [ ] Không đọc tên người comment; con số "bao nhiêu người gặp" khớp số đã đếm.

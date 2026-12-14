@@ -7,7 +7,7 @@ description: Chốt hướng nội dung và thử demo thật TRƯỚC khi viế
 
 Script chỉ được viết khi đã biết demo ra kết quả gì. Skill này có hai phần: **A** chuẩn bị rồi dừng chờ duyệt, **B** thử và ghi kết quả.
 
-Đầu vào trong thư mục dự án: `research.md` hoặc `de-xuat-chu-de.md` của chủ đề đã chọn, `pain-points.md`, `hoc-nhanh.md`.
+Đầu vào trong thư mục dự án: `de-xuat-chu-de.md` (chủ đề đã chọn; chưa có thì chép từ `_research/<ngày>/`), `pain-points.md`, `hoc-nhanh.md`. Bài khóa học: `giao-an.md` thay cho `de-xuat-chu-de.md`.
 Đầu ra trong thư mục dự án: `huong-noi-dung.md`, `the-demo.md`, `ket-qua-demo.md`, và footage trong `Demo/`.
 
 **Trần:** tối đa 3 demo, mỗi demo 3 lần thử, cả bước 90 phút (tính cả lúc bấm thử khả năng). Creator được vượt trần; ghi lý do vào `ket-qua-demo.md`.
@@ -54,7 +54,7 @@ Theo mẫu bên dưới. Creator phải làm được mà không cần hỏi th�
 
 ### A5. CỔNG DUYỆT 2: dừng chờ Creator
 
-Cho Creator xem hướng nội dung, 3 tiêu đề, danh sách demo, các dòng `CHỈ ĐỌC DOCS` cần bấm thử, đạo cụ cần chuẩn bị, thời gian ước tính và những chỗ khác với đề xuất đã chọn. Chờ Creator đồng ý hoặc sửa. **Chưa viết script.**
+Cho Creator xem hướng nội dung, 3 tiêu đề, danh sách demo, các dòng `CHỈ ĐỌC DOCS` cần bấm thử, đạo cụ cần chuẩn bị, thời gian ước tính và những chỗ khác với đề xuất đã chọn. Chờ Creator đồng ý hoặc sửa. Duyệt xong thì đổi dòng `Trạng thái` thành `ĐÃ DUYỆT <ngày>`. **Chưa viết script.**
 
 ## B. Thử và ghi kết quả
 
@@ -65,17 +65,20 @@ Cho Creator xem hướng nội dung, 3 tiêu đề, danh sách demo, các dòng 
 5. **Hỏi Creator 2–3 câu ngắn** sau mỗi demo, theo "Câu cần quan sát" trong thẻ. Ghi nguyên văn câu trả lời: phần nhận xét và kết luận của video lấy từ đây. Không tự nghĩ ra trải nghiệm thay Creator.
 6. **Ghi `ket-qua-demo.md`** theo mẫu, kể cả demo hỏng và demo bỏ. Lưu các prompt đã dùng thật vào `Demo/demo-<số>-prompt.txt` (agent lưu, Creator không phải chép).
 7. Báo Creator ngắn gọn: demo nào dùng được, câu hỏi xuyên suốt được trả lời thế nào, tiêu đề nào còn đúng. Câu trả lời khác dự kiến thì sửa `huong-noi-dung.md` và cho Creator xem lại, rồi sang skill `viet-script`.
+8. **Tiêu đề hoặc góc bắt buộc mà demo không chứng minh được:** dừng, đưa người đã chốt nó (Creator hoặc Leader) chọn: sửa tiêu đề theo kết quả thật, thử thêm một demo, hoặc giữ tiêu đề và nói thẳng kết quả trái ngược ngay trong hook. Ghi quyết định vào dòng `Bắt buộc giữ` của `huong-noi-dung.md`.
 
 ## Trường hợp riêng
 
-- **Không có gì để demo** (tin tức, giải thích): ghi một dòng `Không cần demo: <lý do>` trong `huong-noi-dung.md`, vẫn qua cổng duyệt 2, bỏ phần B. Đừng dùng cách này cho tool chỉ vì khó demo.
-- **Bài trong khóa học:** giáo án đã duyệt thay cho `huong-noi-dung.md`; vẫn làm A3, A4 và phần B trước khi viết lời thoại.
+- **Không có gì để demo** (tin tức, giải thích): ghi một dòng riêng, đứng đầu dòng, `Không cần demo: <lý do>` trong `huong-noi-dung.md` (bài khóa học: trong `giao-an.md`), vẫn qua cổng duyệt 2, bỏ phần B. Thay vào đó ghi `research.md`: mỗi dữ kiện một dòng kèm link nguồn chính thức và ngày kiểm; hỏi Creator 2–3 câu về ý kiến của họ và ghi nguyên văn vào mục "Nhận xét của Creator". Đừng dùng cách này cho tool chỉ vì khó demo.
+- **Bài trong khóa học:** giáo án đã duyệt (`giao-an.md`) thay cho `huong-noi-dung.md`; vẫn làm A3, A4 và phần B trước khi viết lời thoại.
 - **Agent chạy được cả demo** (code, dòng lệnh, không mất phí): agent chạy và lưu output; Creator chỉ quay lại thao tác cần lên hình.
 
 ## Mẫu `huong-noi-dung.md`
 
 ```
 # Hướng nội dung — <working title>
+Trạng thái: CHỜ DUYỆT
+Cần đăng trước: <ngày · còn mấy ngày>   ← bỏ dòng này nếu chủ đề không có hạn
 Bắt buộc giữ: <chép từ chủ đề đã chọn | không có>
 
 Câu hỏi xuyên suốt: <một câu tiếng Anh>

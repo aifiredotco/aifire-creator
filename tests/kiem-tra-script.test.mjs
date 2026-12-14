@@ -11,10 +11,10 @@ const ketQua = (kq = 'ĐẠT', dung = 'đoạn [04]') => `# Kết quả demo\n\n
 // n từ, câu 10 từ, câu kề nhau không mở cùng một từ.
 const tu = n => Array.from({ length: n / 10 }, (_, i) => `${['We', 'They', 'Now'][i % 3]} open the file and check the colors with care.`).join(' ');
 
-function kiem(t, { s = script(tu(1690)), plan = dong('[04]', 'SCREEN', 'Demo 1'), kq = ketQua(), huong = null } = {}) {
+function kiem(t, { s = script(tu(1690)), plan = dong('[04]', 'SCREEN', 'Demo 1'), kq = ketQua(), huong = null, giaoAn = null } = {}) {
   const cwd = tmp(t), d = path.join(cwd, 'du-an');
   fs.mkdirSync(d);
-  for (const [f, nd] of Object.entries({ 'Script.txt': s, 'Editing_Notes.md': plan, 'ket-qua-demo.md': kq, 'huong-noi-dung.md': huong }))
+  for (const [f, nd] of Object.entries({ 'Script.txt': s, 'Editing_Notes.md': plan, 'ket-qua-demo.md': kq, 'huong-noi-dung.md': huong, 'giao-an.md': giaoAn }))
     if (nd !== null) fs.writeFileSync(path.join(d, f), nd);
   const r = chay('viet-script/scripts/kiem-tra-script.mjs', [d], { cwd, giaLap: '' });
   const loc = dau => r.out.split('\n').filter(l => l.startsWith(dau));
@@ -48,6 +48,13 @@ test('kết quả demo còn nguyên mẫu', t => phaiSua(kiem(t, { kq: ketQua('�
 test('thiếu ket-qua-demo.md', t => phaiSua(kiem(t, { kq: null }), /ket-qua-demo\.md/));
 test('video không cần demo: không đòi ket-qua-demo.md', t =>
   khongLoi(kiem(t, { kq: null, huong: '# Hướng nội dung\nKhông cần demo: tin tức, dùng trang chính thức\n', plan: dong('[04]', 'HEADTALK', '—') })));
+const khongDemo = { kq: null, plan: dong('[04]', 'HEADTALK', '—') };
+test('bài khóa học không có demo: ghi trong giao-an.md', t =>
+  khongLoi(kiem(t, { ...khongDemo, giaoAn: '# Giáo án\nKhông cần demo: bài tổng kết\n' })));
+for (const dongGhi of ['1. Không cần demo: tin tức', 'Demo: Không cần demo, tin tức', '`Không cần demo: tin tức`', '**Không cần demo:** tin tức'])
+  test(`nhận dòng "${dongGhi}"`, t => khongLoi(kiem(t, { ...khongDemo, huong: `# Hướng\n${dongGhi}\n` })));
+test('nhắc tới giữa câu thì không tính là miễn demo', t =>
+  phaiSua(kiem(t, { ...khongDemo, huong: '# Hướng\nPhần mở đầu thì không cần demo.\n' }), /ket-qua-demo\.md/));
 test('đoạn quay màn hình không ghi số demo: chỉ nhắc', t => nenSua(kiem(t, { plan: dong('[04]', 'SCREEN', 'Cuộn trang docs') }), /\[04\].*Demo/));
 test('edit plan không có dòng nào', t => phaiSua(kiem(t, { plan: 'chưa viết' }), /Editing_Notes/));
 

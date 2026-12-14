@@ -54,7 +54,7 @@ if (fs.existsSync(P('Script.txt'))) {
 } else miss.push('Script.txt');
 
 // 2. Edit plan
-const pending = [];
+const pending = [], usedDemos = new Set();
 // Agent tự dựng các loại này khi edit, nên "Cần làm" không phải đầu vào còn thiếu.
 const AGENT_MADE = /^(MOTION|TYPO|UI-REBUILD)$/i;
 if (fs.existsSync(P('Editing_Notes.md'))) {
@@ -63,7 +63,10 @@ if (fs.existsSync(P('Editing_Notes.md'))) {
   for (const r of rows) {
     const c = r.split('|').map(x => x.trim());
     const status = c[8] || '';
-    if (/^Có sẵn$/i.test(status)) continue;
+    if (/^Có sẵn$/i.test(status)) {
+      for (const m of c[6].matchAll(/\bDemo\s+(\d+)/gi)) usedDemos.add(m[1]);
+      continue;
+    }
     const agentMakes = AGENT_MADE.test(c[4]) && /^Cần làm$/i.test(status);
     pending.push(`${c[1]} ${c[4]} — ${c[6]} — trạng thái: ${status || '(trống)'}${agentMakes ? ' (agent dựng khi edit, không chặn)' : ''}`);
     if (!agentMakes) blocked = true;
@@ -71,6 +74,23 @@ if (fs.existsSync(P('Editing_Notes.md'))) {
   if (rows.length) ok.push(`Editing_Notes.md có ${rows.length} đoạn`);
   else block('Editing_Notes.md không có dòng edit plan nào theo đúng format "| [01] | ...".');
 } else miss.push('Editing_Notes.md');
+
+// Footage quay lúc thử demo: file ghi trong ket-qua-demo.md phải có thật. Dự án v0.8 không có file này thì bỏ qua.
+if (usedDemos.size && fs.existsSync(P('ket-qua-demo.md'))) {
+  const blocks = fs.readFileSync(P('ket-qua-demo.md'), 'utf8').split(/^(?=##\s+Demo\s+\d+)/im);
+  const has = f => {
+    const [head, star] = f.split('*');
+    if (star !== undefined) return walk(P(path.dirname(head + 'x'))).some(x => path.basename(x).startsWith(path.basename(head + 'x').slice(0, -1)));
+    return [f, f.split(/\s/)[0]].some(x => fs.existsSync(P(x)) || fs.existsSync(P('Demo', x)));
+  };
+  for (const n of usedDemos) {
+    const b = blocks.find(x => x.match(/^##\s+Demo\s+(\d+)/i)?.[1] === n);
+    const files = (b?.match(/^[\s*-]*File:[ \t*]*(.*)$/im)?.[1] || '').split(/[,;]/).map(x => x.replace(/`/g, '').replace(/\\/g, '/').trim()).filter(Boolean);
+    if (!files.length) block(`Demo ${n} chưa ghi file nào trong ket-qua-demo.md, nhưng edit plan ghi "Có sẵn".`);
+    const lost = files.filter(f => !has(f));
+    if (lost.length) block(`Demo ${n} thiếu file: ${lost.join(', ')}. Chép file vào Demo/ hoặc sửa dòng "File" trong ket-qua-demo.md.`);
+  }
+}
 
 // 3. Headtalk
 const rootFiles = fs.readdirSync(dir).filter(f => fs.statSync(P(f)).isFile());
