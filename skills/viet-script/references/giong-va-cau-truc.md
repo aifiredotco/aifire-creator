@@ -21,7 +21,7 @@ Nguồn: "Quy trình sản xuất và edit video bằng AI" (bản cập nhật 
 - Hook thực hiện đúng lời hứa của title/thumbnail. Nêu vấn đề hoặc cho thấy kết quả đủ sớm. Không clickbait, không giới thiệu dài, không kéo dài cho đủ phút.
 - Xác định **một viewer outcome rõ**: xem xong người xem biết gì, làm được gì, hoặc quyết định tốt hơn điều gì. Mỗi section phải thêm kiến thức, bằng chứng hoặc góc nhìn mới.
 - Giải thích vừa đủ cho beginner. Dùng ví dụ cụ thể, một tình huống xuyên suốt nếu hợp. Không đọc danh sách tính năng. Với tutorial: giải thích **vì sao** làm và **cách biết đã làm đúng**.
-- Đưa nhận xét có căn cứ của Creator, kể cả khi tool thất bại. Không dựng chuyện "I've tested..." nếu chưa có bằng chứng; đánh dấu `[CHƯA TEST]`.
+- Đưa nhận xét có căn cứ của Creator, kể cả khi tool thất bại. Không dựng chuyện "I've tested..." nếu chưa có trong `ket-qua-demo.md`.
 - Narration sạch: không chèn timestamp. Cue edit, hướng dẫn quay, prompt và time budget để ở file riêng.
 
 **Video là một bài trong khóa học** (như thư viện tham chiếu): "Welcome back! In the last lesson, we…" → mục tiêu hôm nay → section đánh số → "Creative takeaway" sau demo quan trọng → "What's Next?" dẫn sang bài sau → "I'll see you there!".
@@ -36,6 +36,8 @@ Nguồn: "Quy trình sản xuất và edit video bằng AI" (bản cập nhật 
 | Mô tả hành động cụ thể; giải thích thuật ngữ khi người xem cần để theo kịp | Từ quảng cáo sáo rỗng: dive into, unlock, unleash, game changer, revolutionize, seamless |
 | Khi nhận xét tool hay kết quả: điểm tốt, vấn đề, nguyên nhân, hướng xử lý | Khen chung chung, cảm thán vô nghĩa: "And there we go!", "Pretty amazing, right?" |
 | Dấu câu linh hoạt, nối câu và đoạn mạch lạc, dễ đọc thành tiếng | Lạm dụng em dash; giải thích lan man; nhắc lại điều người xem đã hiểu |
+
+Danh sách cụm từ cấm và cần hạn chế: `cum-tu-tranh.txt` (Leader và Creator tự thêm bớt; `kiem-tra-script.mjs` đọc file này). Script mẫu khóa học có dùng vài cụm trong danh sách; gặp trường hợp đó thì **theo danh sách, không theo script mẫu**.
 
 Script phải nghe như một creator có kinh nghiệm đang trực tiếp chia sẻ, không giống bài viết được đọc lại.
 Ưu tiên "video", "finished video", "export" thay cho thuật ngữ định dạng kỹ thuật khi người xem không cần biết. Dùng thuật ngữ chính xác khi đang hướng dẫn thao tác.

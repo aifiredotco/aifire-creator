@@ -47,7 +47,7 @@ if (fs.existsSync(P('Script.txt'))) {
   else if (/16:9/.test(s)) format = '16:9';
   const m = s.match(/Thời lượng ước tính:\s*(\d+):(\d{2})/);
   if (m) estSec = +m[1] * 60 + +m[2];
-  const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Định dạng|Thời lượng|Ghi chú)/.test(l) && !CODE.test(l));
+  const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Tiêu đề|Định dạng|Thời lượng|Ghi chú)/.test(l) && !CODE.test(l));
   words = spoken.join(' ').split(/\s+/).filter(Boolean).length;
   const untested = (s.match(/\[(CHƯA TEST|PENDING)[^\]]*\]/gi) || []).length;
   if (untested) block(`Script còn ${untested} chỗ [CHƯA TEST] hoặc [PENDING…]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);

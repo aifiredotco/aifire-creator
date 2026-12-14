@@ -100,3 +100,6 @@ test('dự án v0.8 không có ket-qua-demo.md vẫn sẵn sàng', t => {
   assert.match(out, SAN_SANG);
   assert.doesNotMatch(out, /ket-qua-demo/);
 });
+
+test('dòng Tiêu đề ở đầu script không tính vào lời thoại', t =>
+  assert.match(kiemTra(t, { dinhDang: 'video dài 16:9\nTiêu đề: ' + 'word '.repeat(600) }), SAN_SANG));

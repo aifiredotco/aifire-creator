@@ -1,0 +1,24 @@
+TRẠNG THÁI: NHÁP
+Chủ đề: Update a campaign image without starting over
+Tiêu đề: Change One Thing in an AI Image, Keep the Rest · Thumbnail: lon nước giữa hai nền, "KEEP THE CAN"
+Định dạng: video dài 16:9
+Thời lượng mục tiêu: 4:00
+Thời lượng ước tính: 3:50 (lời thoại + demo 0:50)
+
+[01] HOOK
+Photoshop has been around for more than thirty years, and most designers still open it every morning. You learn the layers panel first, then masks, then smart objects, and after a few months you can finally move a product without wrecking the background. Adobe keeps adding new features to it as well, so the menus only get longer. Today we're looking at Nano Banana 3.
+
+[02] THE JOB
+Here's the job. A small drinks brand sends us its summer ad, and they need a fall version this afternoon. The background and the headline have to change, but the can must stay exactly as it is. If you've tried this with AI before, you know what usually happens. You ask for a new background, and the can comes back with a different shape. So we're going to change one part at a time and see what survives.
+
+[03] CHANGING THE BACKGROUND AND HEADLINE
+I'll open the ad in Google Flow and click the background first. Only the background is selected, so I can ask for warm orange light and dry leaves without touching anything else. Then I'll click the headline and type the new one. Now let's zoom in. The shape of the can is the same, and so is the logo. But look at the small line at the bottom that shows the volume. It's blurry, and it was blurry on my second try too. On a phone nobody will notice, but on a printed poster your client will see it right away. So before you send anything to print, zoom in and check the small text. It also handled every language I tried, including Japanese and Arabic, without a single mistake. That gives us a fall ad we can post, and the next request is already in the inbox, because the client wants a story as well.
+
+[04] HOW GOOGLE GOT HERE
+Google released its first image model a few years ago, and the early versions were mostly used for fun. The second generation improved the lighting, and the Pro version added better text. Each release also became a little faster than the one before. The name started as a joke inside the team, and people liked it so much that it stayed.
+
+[05] REUSING THE CAN
+For the story, we need the same can on a taller canvas. I'll run Image Extract on our fall ad, and it gives us four separate PNG layers. I can drag the can onto a light background, and it's ready, so I don't have to cut it out by hand. On a dark background it's a different story. You can see a thin bright edge around the can, and that means I'd have to clean it up first. If your brand uses dark colors, plan a few extra minutes for that edge.
+
+[06] TAKEAWAYS
+So that's Nano Banana 3. You can select objects, you can change the background, you can edit the headline, and you can split an image into layers. It's a really powerful tool with a lot of great features for creators and marketers. If you enjoyed this video, subscribe to the channel, and I'll see you in the next one.
