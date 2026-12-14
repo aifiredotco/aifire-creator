@@ -123,3 +123,37 @@ test('kết quả demo không ghi file nào thì chưa sẵn sàng', t => {
   assert.match(out, /Demo 1 chưa ghi/);
   assert.match(out, CHUA);
 });
+
+for (const [ten, file, demo] of [
+  ['ghi chú trong ngoặc có dấu phẩy', 'Demo/a.png (lần 1, 2)', ['Demo/a.png']],
+  ['mỗi file một gạch đầu dòng', '\n- Demo/a.png — ảnh cuối\n- Demo/b.png: ảnh gốc', ['Demo/a.png', 'Demo/b.png']],
+  ['tên có dấu cách kèm ghi chú', 'Demo/bản cuối.png (ảnh chính)', ['Demo/bản cuối.png']],
+  ['tên có ngoặc như Windows hay đặt', 'Demo/quay (1).png', ['Demo/quay (1).png']],
+  ['link Markdown, nháy kép, dấu chấm cuối', '[ảnh](Demo/a.png), "Demo/b.png".', ['Demo/a.png', 'Demo/b.png']],
+  ['đường dẫn kiểu Windows', 'Demo\\a.png', ['Demo/a.png']],
+  ['dấu * thay nhiều file', 'Demo/03-*.png', ['Demo/03-nen.png']],
+  ['hai file nối bằng chữ và', 'Demo/a.png và b.png', ['Demo/a.png', 'Demo/b.png']],
+])
+  test(`dòng File viết kiểu: ${ten}`, t => assert.match(kiemTra(t, { plan: dongDemo, kq: ketQua(file), demo }), SAN_SANG));
+
+for (const [ten, file, demo, thieu] of [
+  ['gạch đầu dòng', '\n- Demo/a.png\n- Demo/b.png', ['Demo/a.png'], /thiếu file: Demo\/b\.png/],
+  ['nối bằng chữ và', 'Demo/a.png và b.png', ['Demo/a.png'], /thiếu file: b\.png/],
+  ['thư mục rỗng', 'Demo/', [], /thiếu file: Demo\//],
+])
+  test(`thiếu file vẫn bị chặn: ${ten}`, t => {
+    const out = kiemTra(t, { plan: dongDemo, kq: ketQua(file), demo });
+    assert.match(out, thieu);
+    assert.match(out, CHUA);
+  });
+
+test('"Demo 1 và 2" kiểm file của cả hai demo', t =>
+  assert.match(kiemTra(t, { plan: dongDemo.replace('Demo 1, đoạn 0:20–0:45', 'Demo 1 và 2'), kq: ketQua('Demo/a.png'), demo: ['Demo/a.png'] }), /Demo 2 thiếu file/));
+
+test('dòng edit plan thiếu | cuối vẫn được kiểm', t =>
+  assert.match(kiemTra(t, { plan: `${dong('SCREEN', 'Có sẵn')}\n${dong('SCREEN', 'Cần quay', '[02]').replace(/ \|$/, '')}` }), CHUA));
+
+test('chữ có dấu tách rời (NFD) được đọc như thường', t => {
+  assert.match(kiemTra(t, { loi: '\nIt works [CHƯA TEST].'.normalize('NFD') }), CHUA);
+  assert.match(kiemTra(t, { plan: dong('SCREEN', 'Có sẵn').normalize('NFD') }), SAN_SANG);
+});

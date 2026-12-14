@@ -34,6 +34,7 @@ const PER_VIDEO = Math.min(Number(opt('per-video', 100)), 500);
 const MONTHS = Number(opt('months', 12));
 const LANG = String(opt('lang', 'en')).toLowerCase();
 const TOPICS = optAll('chu-de');
+if (TOPICS.some(x => !/[\p{L}\p{N}]/u.test(x))) fail('--chu-de phải có chữ hoặc số, ví dụ --chu-de "nano banana 3".');
 const SEARCH_ONLY = args.includes('--chi-tim');
 // --chi-tim mặc định lấy mọi độ dài (gồm video trên 20 phút); lấy comment thì mặc định 4–20 phút như trước.
 const DURATION = String(opt('duration', SEARCH_ONLY ? 'any' : 'medium'));
@@ -163,8 +164,10 @@ const CONTACT = /(https?:\/\/(?!localhost|127\.)|www\.|t\.me|telegram|whats ?app
 const DOMAIN = /\b[\w-]+\.(com|io)\b/i;
 const PROBLEM = /(error|doesn'?t work|does not work|not working|won'?t|can'?t|cannot|couldn'?t|stuck|fail|issue|problem|bug|crash|confus|struggl|help|how (do|can|to)|what if|limit|expensive|cost|price|paid|subscription|token|slow|wrong|broke|missing|skipped|didn'?t (show|explain|work)|tried|but when|keeps? (failing|crashing|getting|giving|saying|showing|asking)|hallucinat)/i;
 // So tiêu đề với --chu-de: không phân biệt hoa thường, "Nano-Banana 3" khớp "nano banana 3".
-const plain = s => s.toLowerCase().replace(/[^\p{L}\p{N}.]+/gu, ' ').trim();
-const onTopic = title => !TOPICS.length || TOPICS.some(x => plain(title).includes(plain(x)));
+// So trọn từ (cho thêm "s" số nhiều) để "flow" không khớp "workflow"; giữ + và # để "C++" không thành "c".
+const plain = s => s.toLowerCase().replace(/[^\p{L}\p{N}.+#]+/gu, ' ').trim();
+const TOPIC_RE = TOPICS.map(x => new RegExp(`(?<![\\p{L}\\p{N}])${plain(x).replace(/[.+?^${}()|[\]\\*]/g, '\\$&')}s?(?![\\p{L}\\p{N}+#])`, 'u'));
+const onTopic = title => !TOPICS.length || TOPIC_RE.some(re => re.test(plain(title)));
 const EMOJI_ONLY = s => !/\p{L}{2,}/u.test(s);
 const norm = s => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 80);
 const words = s => s.trim().split(/\s+/).filter(Boolean).length;

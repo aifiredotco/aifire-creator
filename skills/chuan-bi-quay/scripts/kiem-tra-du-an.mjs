@@ -32,6 +32,10 @@ const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).
 
 // Mã đoạn: [01], hoặc có chữ khi một đoạn chia nhiều cảnh: [01c].
 const CODE = /^\[\d+[a-z]*\]/i;
+// "Demo 1", "Demo 1 và 2", "Demo 1, 2" → các số demo. "Demo 1, 0:20–0:45" hay "Demo 1, 10 giây" chỉ là demo 1.
+const demoNums = s => [...s.matchAll(/\bDemo\s+(\d+(?:\s*(?:,|và|&|\+)\s*\d+(?=\s*(?:$|[,;(&+]|và\s|—)))*)/gi)].flatMap(m => m[1].match(/\d+/g).map(Number));
+// Dấu tiếng Việt có thể ở dạng tách rời tùy máy soạn: đưa về một dạng trước khi so.
+const read = f => fs.readFileSync(P(f), 'utf8').replace(/^\ufeff/, '').normalize('NFC');
 const ok = [], warn = [], miss = [];
 // block = cảnh báo khiến dự án CHƯA SẴN SÀNG; warn.push = chỉ nhắc.
 let blocked = false;
@@ -40,7 +44,7 @@ const block = m => { warn.push(m); blocked = true; };
 // 1. Script
 let format = null, estSec = null, words = 0;
 if (fs.existsSync(P('Script.txt'))) {
-  const s = fs.readFileSync(P('Script.txt'), 'utf8');
+  const s = read('Script.txt');
   if (/TRẠNG THÁI:\s*ĐÃ DUYỆT/i.test(s)) ok.push('Script.txt đã duyệt');
   else block('Script.txt chưa ở trạng thái "ĐÃ DUYỆT". Creator cần chốt script trước khi edit.');
   if (/9:16|short/i.test((s.match(/Định dạng:.*$/m) || [''])[0])) format = '9:16';
@@ -59,12 +63,12 @@ const pending = [], usedDemos = new Set();
 const AGENT_MADE = /^(MOTION|TYPO|UI-REBUILD)$/i;
 if (fs.existsSync(P('Editing_Notes.md'))) {
   // Chỉ lấy bảng edit plan (8 cột); bỏ qua bảng time budget cũng bắt đầu bằng [01].
-  const rows = fs.readFileSync(P('Editing_Notes.md'), 'utf8').split(/\r?\n/).filter(l => /^\|\s*\[\d+[a-z]*\]/i.test(l) && l.split('|').length >= 10);
+  const rows = read('Editing_Notes.md').split(/\r?\n/).filter(l => /^\|\s*\[\d+[a-z]*\]/i.test(l) && l.split('|').length >= 9); // 9: dòng thiếu dấu | cuối
   for (const r of rows) {
     const c = r.split('|').map(x => x.trim());
     const status = c[8] || '';
     if (/^Có sẵn$/i.test(status)) {
-      for (const m of c[6].matchAll(/\bDemo\s+(\d+)/gi)) usedDemos.add(m[1]);
+      for (const n of demoNums(c[6])) usedDemos.add(n);
       continue;
     }
     const agentMakes = AGENT_MADE.test(c[4]) && /^Cần làm$/i.test(status);
@@ -77,15 +81,27 @@ if (fs.existsSync(P('Editing_Notes.md'))) {
 
 // Footage quay lúc thử demo: file ghi trong ket-qua-demo.md phải có thật. Dự án v0.8 không có file này thì bỏ qua.
 if (usedDemos.size && fs.existsSync(P('ket-qua-demo.md'))) {
-  const blocks = fs.readFileSync(P('ket-qua-demo.md'), 'utf8').split(/^(?=##\s+Demo\s+\d+)/im);
-  const has = f => {
-    const [head, star] = f.split('*');
-    if (star !== undefined) return walk(P(path.dirname(head + 'x'))).some(x => path.basename(x).startsWith(path.basename(head + 'x').slice(0, -1)));
-    return [f, f.split(/\s/)[0]].some(x => fs.existsSync(P(x)) || fs.existsSync(P('Demo', x)));
+  const blocks = read('ket-qua-demo.md').split(/^(?=#{2,3}\s+Demo\s+\d+)/im);
+  const exists = x => [/^([a-z]:)?\//i.test(x) ? x : P(x), P('Demo', x)].some(f => fs.existsSync(f) && (!fs.statSync(f).isDirectory() || walk(f).length));
+  const glob = x => { const [head] = x.split('*'), full = P(head + 'x'); return walk(path.dirname(full)).some(f => path.basename(f).startsWith(path.basename(full).slice(0, -1))); };
+  // Dòng File viết tay hay kèm ghi chú: "(lần 1, 2)", "— ảnh cuối", "a.png tới b.png". Thử từ nguyên văn tới bản bỏ ghi chú.
+  const has = f => [f, f.replace(/\s*\([^)]*\)/g, ''), f.split(/\s+[—–-]\s+|:\s/)[0], f.split(/\s/)[0]]
+    .map(x => x.trim().replace(/\.$/, '')).filter(Boolean).some(x => (x.includes('*') ? glob(x) : exists(x)));
+  const filesOf = b => {
+    const lines = b.split(/\r?\n/), i = lines.findIndex(l => /^[\s*-]*File:/i.test(l));
+    if (i < 0) return [];
+    const items = [lines[i].replace(/^[\s*-]*File:[\s*]*/i, '')];
+    for (const l of lines.slice(i + 1)) {
+      if (!l.trim()) continue;
+      if (!/^\s*[-*•]\s+/.test(l) || /^[\s*-]*[\p{L} ]+:/u.test(l)) break;
+      items.push(l.replace(/^\s*[-*•]\s+/, ''));
+    }
+    return items.flatMap(x => x.replace(/\[[^\]]*\]\(([^)]+)\)/g, '$1').split(/[,;](?![^(]*\))/))
+      .map(x => x.replace(/\*\*|[`"“”]/g, '').replace(/\\/g, '/').trim())
+      .flatMap(x => (!exists(x) && /\.\w{2,4}\s+và\s+\S.*\.\w{2,4}/.test(x) ? x.split(/\s+và\s+/) : [x])).filter(x => /[\p{L}\p{N}]/u.test(x));
   };
   for (const n of usedDemos) {
-    const b = blocks.find(x => x.match(/^##\s+Demo\s+(\d+)/i)?.[1] === n);
-    const files = (b?.match(/^[\s*-]*File:[ \t*]*(.*)$/im)?.[1] || '').split(/[,;]/).map(x => x.replace(/`/g, '').replace(/\\/g, '/').trim()).filter(Boolean);
+    const files = filesOf(blocks.find(x => +x.match(/^#{2,3}\s+Demo\s+(\d+)/i)?.[1] === n) || '');
     if (!files.length) block(`Demo ${n} chưa ghi file nào trong ket-qua-demo.md, nhưng edit plan ghi "Có sẵn".`);
     const lost = files.filter(f => !has(f));
     if (lost.length) block(`Demo ${n} thiếu file: ${lost.join(', ')}. Chép file vào Demo/ hoặc sửa dòng "File" trong ket-qua-demo.md.`);

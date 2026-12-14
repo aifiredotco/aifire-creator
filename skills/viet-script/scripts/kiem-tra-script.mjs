@@ -14,8 +14,9 @@ import { fileURLToPath } from 'node:url';
 
 const WORDS_PER_MIN = 169; // headtalk đã tăng 1.2×
 const MAX_DRIFT = 0.2, MAX_QUESTIONS = 3;
-const RESULTS = ['ĐẠT', 'ĐẠT MỘT PHẦN', 'KHÔNG ĐẠT'];
 const CODE = /^\[\d+[a-z]*\]/i;
+// "Demo 1", "Demo 1 và 2", "Demo 1, 2" → các số demo. "Demo 1, 0:20–0:45" hay "Demo 1, 10 giây" chỉ là demo 1.
+const demoNums = s => [...s.matchAll(/\bDemo\s+(\d+(?:\s*(?:,|và|&|\+)\s*\d+(?=\s*(?:$|[,;(&+]|và\s|—)))*)/gi)].flatMap(m => m[1].match(/\d+/g).map(Number));
 
 const dir = process.argv[2];
 const stop = msg => { console.error(msg); process.exit(2); };
@@ -34,7 +35,7 @@ const add = (list, code, msg, quote = '') => list.push(`${code} | ${msg}${quote 
 const header = [], sections = [];
 for (const line of script.split('\n')) {
   const m = line.trim().match(CODE);
-  if (m) sections.push({ code: m[0], text: '' });
+  if (m) sections.push({ code: m[0], title: line.trim().slice(m[0].length).trim(), text: '' });
   else if (sections.length) sections.at(-1).text += line + ' ';
   else header.push(line);
 }
@@ -42,6 +43,9 @@ if (!sections.length) add(must, 'Script.txt', 'không có đoạn nào theo dạ
 for (const s of sections) {
   s.text = s.text.replace(/\s+/g, ' ').trim();
   s.sentences = s.text.split(/(?<=[.!?…]["”']?)\s+/).filter(Boolean);
+  if (s.text) continue;
+  if (/\p{Ll}.*[.!?…]/u.test(s.title)) add(must, s.code, 'lời thoại phải nằm ở dòng dưới mã đoạn, không cùng dòng với mã', s.title);
+  else add(should, s.code, 'đoạn không có lời thoại nào. Đúng ý thì bỏ qua nhắc này');
 }
 
 for (const s of sections) for (const c of s.sentences) {
@@ -51,9 +55,12 @@ for (const s of sections) for (const c of s.sentences) {
 
 const listFile = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'references', 'cum-tu-tranh.txt');
 const phrase = p => p.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '\\p{L}*').replace(/\s+/g, '\\s+');
-for (const line of read(listFile).split('\n')) {
-  const m = line.match(/^\s*(cấm|nhắc)\s*(?:>\s*(\d+))?\s*:\s*(.+)$/i);
-  if (!m) continue;
+for (const [i, raw] of read(listFile).split('\n').entries()) {
+  const line = raw.replace(/(^|\s)#.*$/, '').trim();
+  if (!line) continue;
+  const m = line.match(/^(?:[-*•]\s*)?(cấm|nhắc)\s*(?:>\s*(\d+))?\s*:\s*(.+)$/i);
+  if (m) m[3] = m[3].split('|').map(p => p.trim()).filter(p => /[\p{L}\p{N}]/u.test(p)).join(' | ');
+  if (!m?.[3]) { add(should, 'cum-tu-tranh.txt', `dòng ${i + 1} không hiểu, cần dạng "cấm: <cụm>" hoặc "nhắc: <cụm>"`, line); continue; }
   const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${m[3].split('|').map(phrase).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
   const hits = sections.flatMap(s => s.sentences.flatMap(c => [...c.matchAll(re)].map(() => ({ code: s.code, c }))));
   if (m[2]) { if (hits.length > +m[2]) add(should, hits[0].code, `dùng "${m[3].trim()}" ${hits.length} lần (nên tối đa ${m[2]})`, hits[0].c); }
@@ -85,30 +92,37 @@ if (words && Math.abs(est - target) / target > MAX_DRIFT)
 // ---------- Demo ----------
 
 // Bảng edit plan 8 cột, cùng cách đọc với kiem-tra-du-an.mjs.
-const rows = notes.split('\n').map(l => l.split('|').map(x => x.trim())).filter(c => c.length >= 10 && CODE.test(c[1]));
+const rows = notes.split('\n').map(l => l.split('|').map(x => x.trim())).filter(c => c.length >= 9 && CODE.test(c[1])); // 9: dòng thiếu dấu | cuối
 if (!rows.length) add(must, 'Editing_Notes.md', 'không có dòng edit plan nào theo đúng format "| [01] | ..."');
-const uses = rows.flatMap(c => [...c[6].matchAll(/\bDemo\s+(\d+)/gi)].map(m => ({ code: c[1], n: m[1] })));
+const uses = rows.flatMap(c => demoNums(c[6]).map(n => ({ code: c[1], n })));
 for (const c of rows) if (/SCREEN|BEFORE-AFTER/i.test(c[4]) && !/\bDemo\s+\d+/i.test(c[6]))
   add(should, c[1], `đoạn ${c[4]} chưa ghi "Demo <số>" ở cột Asset. Không phải demo thì bỏ qua nhắc này`);
 
 const results = read(path.join(dir, 'ket-qua-demo.md'));
-// Bài khóa học dùng giao-an.md thay huong-noi-dung.md.
-const noDemo = ['huong-noi-dung.md', 'giao-an.md'].some(f => /^[\s>*_`-]*(?:\d+[.)]\s*)?(?:Demo:\s*)?[*_`]*Không cần demo/im.test(read(path.join(dir, f)) || ''));
-if (results === null && !noDemo) add(must, 'ket-qua-demo.md', 'chưa có file kết quả demo. Chạy skill thu-demo trước khi viết script');
+// Bài khóa học dùng giao-an.md thay huong-noi-dung.md. Phải là một dòng riêng "Không cần demo: ...", không phải "Không cần demo dự phòng".
+const noDemo = ['huong-noi-dung.md', 'giao-an.md'].some(f => /^[\s>*_`#-]*(?:\d+[.)]\s*)?(?:Demo:\s*)?[*_`]*Không cần demo[*_`]*[ \t]*(?:[:,.;(–—-]|$)/im.test(read(path.join(dir, f)) || ''));
+const R = 'ket-qua-demo.md';
+if (results === null) { if (!noDemo) add(must, R, 'chưa có file kết quả demo. Chạy skill thu-demo trước khi viết script'); }
 else {
   const demos = {};
-  for (const block of (results || '').split(/^(?=##\s+Demo\s+\d+)/im)) {
-    const n = block.match(/^##\s+Demo\s+(\d+)/i)?.[1];
-    const field = name => (block.match(new RegExp(`^[\\s*-]*${name}:[ \\t*]*(.*)$`, 'im'))?.[1] || '').trim();
-    if (n) demos[n] = { result: field('Kết quả').toUpperCase(), use: field('Dùng vào video') };
+  for (const block of results.split(/^(?=#{2,3}\s+Demo\s+\d+)/im)) {
+    const n = block.match(/^#{2,3}\s+Demo\s+(\d+)/i)?.[1];
+    const field = name => (block.match(new RegExp(`^[\\s*-]*${name}:[ \\t*]*(.*)$`, 'im'))?.[1] || '').replace(/[*_`]/g, '').trim();
+    if (n) demos[+n] = { result: field('Kết quả'), use: field('Dùng vào video') };
+  }
+  const dropped = d => /^(bỏ|không dùng)(?!\p{L})/iu.test(d.use);
+  if (!Object.keys(demos).length && !noDemo) add(must, R, 'không có mục "## Demo <số>" nào');
+  // Xét mọi demo, kể cả khi edit plan quên ghi số: script viết khi demo chưa có kết quả là lỗi chính cần chặn.
+  for (const [n, d] of Object.entries(demos)) {
+    if (dropped(d)) continue;
+    if (d.result.includes('|') || !/^(ĐẠT MỘT PHẦN|KHÔNG ĐẠT|ĐẠT)(?!\p{L})/iu.test(d.result)) add(must, R, `Demo ${n} chưa điền kết quả (cần một trong: ĐẠT, ĐẠT MỘT PHẦN, KHÔNG ĐẠT)`);
+    else if (!d.use || d.use.startsWith('<')) add(must, R, `Demo ${n} chưa điền "Dùng vào video"`);
   }
   for (const { code, n } of uses) {
-    const d = demos[n];
-    if (!d) add(must, code, `dùng Demo ${n} nhưng ket-qua-demo.md không có Demo ${n}`);
-    else if (!RESULTS.includes(d.result)) add(must, code, `Demo ${n} chưa điền kết quả (cần một trong: ${RESULTS.join(', ')})`);
-    else if (!d.use || d.use.startsWith('<')) add(must, code, `Demo ${n} chưa điền "Dùng vào video"`);
-    else if (/^bỏ(?!\p{L})/iu.test(d.use)) add(must, code, `Demo ${n} đã ghi là bỏ, không được dùng trong video`, d.use);
+    if (!demos[n]) add(must, code, `dùng Demo ${n} nhưng ket-qua-demo.md không có Demo ${n}`);
+    else if (dropped(demos[n])) add(must, code, `Demo ${n} đã ghi là bỏ, không được dùng trong video`, demos[n].use);
   }
+  if (rows.length && !uses.length && Object.values(demos).some(d => !dropped(d))) add(should, 'Editing_Notes.md', 'không đoạn nào ghi "Demo <số>" ở cột Asset, nên chưa kiểm được đoạn nào dựa vào demo nào');
 }
 
 for (const x of must) console.log('PHẢI SỬA | ' + x);

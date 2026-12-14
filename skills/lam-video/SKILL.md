@@ -11,7 +11,7 @@ Thư mục làm việc: `Documents/AIFire/Video Projects/`. Mỗi video một th
 
 Mỗi bước bàn giao bằng file. Nếu phiên làm việc dài, có thể dừng sau mỗi cổng duyệt; lần sau mở phiên mới, đọc file trong thư mục dự án để làm tiếp.
 
-**Làm tiếp dự án dở:** xem file đã có để biết đang ở đâu. Dự án từ bản 0.8 có `Script.txt` đã `ĐÃ DUYỆT` thì đi tiếp từ Bước 5, không cần `huong-noi-dung.md` hay `ket-qua-demo.md`. Khi sửa lời thoại của dự án này, vẫn chạy `kiem-tra-script.mjs` nhưng bỏ qua riêng dòng báo thiếu `ket-qua-demo.md`. Script còn nháp thì làm phần thử demo (Bước 3 việc 3) trước khi viết tiếp. Dòng `Trạng thái` trong `huong-noi-dung.md` cho biết cổng 2 đã duyệt chưa.
+**Làm tiếp dự án dở:** xem file đã có để biết đang ở đâu. Dự án từ bản 0.8 có `Script.txt` đã `ĐÃ DUYỆT` thì đi tiếp từ Bước 5, không cần `huong-noi-dung.md` hay `ket-qua-demo.md`. Khi sửa lời thoại của dự án này, vẫn chạy `kiem-tra-script.mjs` nhưng bỏ qua riêng dòng báo thiếu `ket-qua-demo.md`. Script còn nháp thì làm phần thử demo (Bước 3 việc 3) trước khi viết tiếp. Dòng `Trạng thái` trong `the-demo.md` cho biết cổng 2 đã duyệt chưa (video không cần demo: trong `huong-noi-dung.md`).
 
 **Ghi thời gian:** mỗi lần Creator trả lời một cổng duyệt, hỏi một câu: "Bước vừa rồi bạn mất khoảng bao lâu?". Ghi một dòng vào `Video Projects/thoi-gian.csv` (chưa có thì tạo với dòng đầu `ngay,du_an,buoc,phut_creator,ghi_chu`). `buoc` dùng: `chon-chu-de`, `duyet-huong`, `thu-demo`, `chot-script`, `quay`, `cat-headtalk`, `edit`, `sua-loi`. Creator không nhớ hoặc không trả lời thì để trống `phut_creator`, không tự đoán, không hỏi lại. `ghi_chu` ghi lý do nếu lâu bất thường (ví dụ "demo 2 thử 5 lần").
 
@@ -38,7 +38,7 @@ Creator chọn xong thì tạo thư mục dự án và ghi `de-xuat-chu-de.md` t
 2. Làm theo skill `hoc-nhanh`: soạn `hoc-nhanh.md` cho Creator (đọc ~10 phút) và cập nhật thư viện `Video Projects/kien-thuc/`. Creator đã rành tool thì chỉ làm phần "người xem sẽ hỏi gì" và "không được nói".
 3. Làm theo skill `thu-demo`, phần A: ra `huong-noi-dung.md` (1 trang) và `the-demo.md` (tối đa 3 demo, bảng kiểm khả năng, từng bước bấm, prompt đầy đủ).
 
-**CỔNG DUYỆT 2: Creator duyệt hướng nội dung và thẻ demo.** Đây là lúc rẻ nhất để đổi hướng, nên hỏi Creator (và Leader nếu chủ đề Leader giao) ngay ở đây, đừng để tới khi có script. Duyệt xong thì đổi dòng `Trạng thái` trong `huong-noi-dung.md` thành `ĐÃ DUYỆT <ngày>`. Chưa viết script.
+**CỔNG DUYỆT 2: Creator duyệt hướng nội dung và thẻ demo.** Đây là lúc rẻ nhất để đổi hướng, nên hỏi Creator (và Leader nếu chủ đề Leader giao) ngay ở đây, đừng để tới khi có script. Duyệt xong thì đổi dòng `Trạng thái` trong `huong-noi-dung.md` và `the-demo.md` thành `ĐÃ DUYỆT <ngày>`. Chưa viết script.
 
 **Hạn đăng:** nếu chủ đề đã chọn có dòng `Cần đăng trước`, chép dòng đó lên đầu `huong-noi-dung.md`, sau này lên đầu `Editing_Notes.md`. Ở mỗi cổng duyệt và khi báo cuối lượt, nhắc số ngày còn lại. Còn ít ngày thì gợi ý rút gọn (1–2 demo thay vì 3, bỏ bước học nhanh nếu Creator đã rành tool, chọn `AUTO TO REVIEW` ở Prompt 2, làm bản ngắn hơn), Creator quyết.
 

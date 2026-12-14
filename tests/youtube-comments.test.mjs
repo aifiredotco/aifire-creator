@@ -123,3 +123,15 @@ test('câu hỏi có nhắc tên miền vẫn được giữ', t => {
   const r = chayComment(t, { threads: { [V[0]]: [trang(['Is this one better than n8n.io for beginners?'])], [V[1]]: [trang([])], [V[2]]: [trang([])] } });
   assert.equal(r.json().comments[0].group, 'huu-ich');
 });
+
+test('--chu-de so theo từ trọn vẹn', t => {
+  const khop = (titles, cum) => chayComment(t, { titles, args: ['--chu-de', cum], threads: Object.fromEntries(V.map(v => [v, [trang([HOI])]])) }).json().videos.map(v => v.on_topic);
+  assert.deepEqual(khop(['n8n workflow', 'Google Flow: full guide', 'FLOW!'], 'flow'), [false, true, true]);
+  assert.deepEqual(khop(['Claude Code tips', 'Learn C++ fast', 'C++'], 'C++'), [false, true, true]);
+  assert.deepEqual(khop(['Custom GPTs are ending', 'custom gpt', 'ChatGPT'], 'custom gpt'), [true, true, false]);
+});
+test('--chu-de chỉ có ký hiệu: báo lỗi, không chạy', t => {
+  const r = chayComment(t, { args: ['--chu-de', '???'], threads: Object.fromEntries(V.map(v => [v, [trang([HOI])]])) });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /--chu-de/);
+});

@@ -54,7 +54,7 @@ Theo mẫu bên dưới. Creator phải làm được mà không cần hỏi th�
 
 ### A5. CỔNG DUYỆT 2: dừng chờ Creator
 
-Cho Creator xem hướng nội dung, 3 tiêu đề, danh sách demo, các dòng `CHỈ ĐỌC DOCS` cần bấm thử, đạo cụ cần chuẩn bị, thời gian ước tính và những chỗ khác với đề xuất đã chọn. Chờ Creator đồng ý hoặc sửa. Duyệt xong thì đổi dòng `Trạng thái` thành `ĐÃ DUYỆT <ngày>`. **Chưa viết script.**
+Cho Creator xem hướng nội dung, 3 tiêu đề, danh sách demo, các dòng `CHỈ ĐỌC DOCS` cần bấm thử, đạo cụ cần chuẩn bị, thời gian ước tính và những chỗ khác với đề xuất đã chọn. Chờ Creator đồng ý hoặc sửa. Duyệt xong thì đổi dòng `Trạng thái` ở cả `huong-noi-dung.md` và `the-demo.md` thành `ĐÃ DUYỆT <ngày>`. **Chưa viết script.**
 
 ## B. Thử và ghi kết quả
 
@@ -104,6 +104,7 @@ Không đưa vào: <tính năng> — <lý do>
 
 ```
 # Thẻ demo — <working title>
+Trạng thái: CHỜ DUYỆT
 Ước tính lần thử đầu: <n> phút (tối đa 60) · Tài khoản dùng: <loại gói, không ghi email>
 Trước khi quay: <cài đặt quay và thông tin phải che, theo quay-man-hinh.md>
 
