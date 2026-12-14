@@ -1,6 +1,6 @@
 ---
 name: chuan-bi-quay
-description: Chuẩn bị tài nguyên và hướng dẫn quay cho video của AI Fire sau khi script đã chốt - tạo cấu trúc thư mục dự án, tìm asset có sẵn trước khi nhờ người quay, viết Shot-List (hướng dẫn quay headtalk, quay demo từng bước bấm, prompt dùng khi quay, checklist che thông tin riêng tư), rồi kiểm tra file thật sau khi quay (đủ file, thông số video, đoạn còn thiếu). Dùng khi Creator cần "chuẩn bị quay", "shot list", "hướng dẫn quay demo", "kiểm tra footage", hoặc khi skill lam-video gọi tới.
+description: Chuẩn bị tài nguyên và hướng dẫn quay cho video của AI Fire sau khi script đã chốt - tạo cấu trúc thư mục dự án, tìm asset có sẵn trước khi nhờ người quay, viết Shot-List (hướng dẫn quay headtalk và những cảnh còn thiếu sau bước thử demo, checklist che thông tin riêng tư), rồi kiểm tra file thật sau khi quay (đủ file, thông số video, đoạn còn thiếu). Dùng khi Creator cần "chuẩn bị quay", "shot list", "hướng dẫn quay demo", "kiểm tra footage", hoặc khi skill lam-video gọi tới.
 ---
 
 # Chuẩn bị tài nguyên và quay
@@ -17,6 +17,8 @@ Làm việc trong thư mục dự án `Documents/AIFire/Video Projects/<YYYY-MM-
   Demo-Asset-Checklist.md
   Shot-List.md          # hướng dẫn quay (skill này viết)
   research.md
+  huong-noi-dung.md, the-demo.md, ket-qua-demo.md   # từ skill thu-demo
+  soat-script.md        # kết quả soát độc lập
   Demo/                 # quay màn hình, screenshot, prompt/response nguyên văn
   Assets/               # logo, hình ảnh, B-roll, SFX… kèm Assets/nguon-asset.md
   Reference/            # video tham chiếu (chỉ để học kỹ thuật)
@@ -37,8 +39,9 @@ node "<thư mục skill này>/scripts/kiem-tra-du-an.mjs" --init "<thư mục d�
    - Logo, ảnh sản phẩm, mascot từ **press kit chính thức** của công ty.
    - Copy vào `Assets/` và ghi vào `Assets/nguon-asset.md`: tên file, nguồn (link), quyền sử dụng.
 2. **Phân biệt reference và footage được dùng.** Video công khai của người khác chỉ để vào `Reference/` để học bố cục, motion, pacing; không đưa vào video cuối. Ghi nguồn của từng reference.
-3. **Viết `Shot-List.md`** theo mẫu bên dưới, cho từng đoạn có trạng thái `Cần quay`.
-4. Cập nhật cột Trạng thái trong `Editing_Notes.md` (ví dụ `Cần tìm` → `Có sẵn` khi đã có asset).
+3. **Dùng lại footage demo trước.** Với mỗi đoạn ghi `Demo <số>`, mở file trong `ket-qua-demo.md`: có đúng thao tác, đủ rõ, không lộ thông tin riêng tư thì ghi `Có sẵn`. Chỉ quay lại khi footage hỏng hoặc thiếu đúng thao tác mà lời thoại nhắc tới.
+4. **Viết `Shot-List.md`** theo mẫu bên dưới, chỉ gồm headtalk và các đoạn có trạng thái `Cần quay`.
+5. Cập nhật cột Trạng thái trong `Editing_Notes.md` (ví dụ `Cần tìm` → `Có sẵn` khi đã có asset).
 
 ## Mẫu `Shot-List.md`
 
@@ -46,9 +49,8 @@ node "<thư mục skill này>/scripts/kiem-tra-du-an.mjs" --init "<thư mục d�
 # Shot list — <working title>
 
 ## Trước khi bấm quay
-- [ ] Đã đọc `hoc-nhanh.md` và tự làm bài thực hành 30 phút (đúng demo sẽ quay).
 - [ ] Trả lời được 5 câu tự kiểm tra cuối `hoc-nhanh.md`.
-- [ ] Đã thử các bước ghi `CHƯA TEST — Creator thử`; kết quả khác dự kiến thì báo để sửa lời thoại trước khi quay.
+- [ ] Đã đọc lại `ket-qua-demo.md`: biết mình đang nói về kết quả nào, kể cả chỗ chưa tốt.
 
 ## Headtalk
 - Quay theo Script.txt đã duyệt, đoạn [01] → [nn].
@@ -59,27 +61,24 @@ node "<thư mục skill này>/scripts/kiem-tra-du-an.mjs" --init "<thư mục d�
 - Tốc độ nói bình thường. Bản dựng sẽ tăng headtalk 1.2×, nên không cần nói nhanh.
 - Lưu file tên `Headtalk.mp4` (nhiều file: `Headtalk-01.mp4`, `Headtalk-02.mp4`) vào thư mục gốc dự án.
 
-## Demo 1 — <tên> (đoạn [04])
+## Cảnh quay thêm 1 — <tên> (đoạn [04])   ← bỏ mục này nếu không thiếu cảnh nào
+Vì sao cần: <footage demo thiếu gì>
 Chuẩn bị: <tài khoản test, file mẫu, tab cần mở sẵn>
-Cài đặt quay: màn hình 1920x1080, zoom trình duyệt 125%, ẩn bookmark và thông báo, dùng tài khoản test.
+Cài đặt quay: theo `references/quay-man-hinh.md` của skill này (chép phần cần thiết vào đây cho Creator).
 1. Mở <trang>. Dừng 2 giây cho người xem đọc giao diện.
 2. Bấm <nút>. ...
 3. Dán prompt sau (nguyên văn):
    > <prompt>
 4. Chờ kết quả hiện đủ, giữ màn hình thêm 3 giây.
-Lưu: `Demo/demo-1.mp4`, kèm `Demo/demo-1-prompt.txt` và `Demo/demo-1-response.txt` (response nguyên văn).
-Thao tác chậm, có chủ đích; giữ đủ lâu để đọc được giao diện. Ghi rõ đoạn nào cần xem/nghe **nguyên tốc độ** khi edit (playback kết quả, audio mẫu).
-Nếu kết quả khác dự kiến: ghi lại kết quả thật, báo để sửa lời thoại. Không quay lại cho "giống script".
-Nếu không quay được: chụp screenshot giao diện thật từng bước + lưu prompt/response nguyên văn, để dựng lại (UI-REBUILD) và ghi nhãn minh họa. Không dùng bản dựng lại làm bằng chứng cho thao tác chưa xảy ra.
+Lưu: `Demo/demo-1b.mp4` (không ghi đè footage lúc thử).
+Nếu kết quả khác lúc thử: ghi lại kết quả thật vào `ket-qua-demo.md`, báo để sửa lời thoại. Không quay lại cho "giống script".
 
 ## Product asset (khi video giới thiệu sản phẩm)
 Gợi ý từ giáo án L2: 1–2 ảnh tổng quan, 3–6 ảnh chi tiết, 1–3 clip sản phẩm đang dùng (nếu có).
 Chụp ở độ phân giải cao nhất, giữ file gốc, chụp cả tổng quan lẫn chi tiết, chữ quan trọng đọc được, bỏ thông tin riêng tư, dùng hình mới nhất (không còn khuyến mãi cũ).
 
 ## Che thông tin riêng tư khi quay
-- [ ] Không lộ email cá nhân, API key, token, billing, số điện thoại, dữ liệu khách hàng, tab không liên quan.
-- [ ] Không lộ tên file, đường dẫn ổ đĩa, tên chat riêng, thanh địa chỉ có `utm`, số liệu nội bộ.
-- [ ] Đăng xuất hoặc dùng tài khoản test cho mọi tool.
+<chép danh sách trong `references/quay-man-hinh.md`>
 ```
 
 ## B. Sau khi quay

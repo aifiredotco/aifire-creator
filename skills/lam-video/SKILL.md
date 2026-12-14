@@ -1,15 +1,19 @@
 ---
 name: lam-video
-description: Chạy dây chuyền làm video cho Creator của AI Fire, có cổng duyệt của người - research đề xuất chủ đề, chờ Creator chọn, viết script và edit plan, chờ Creator chốt, chuẩn bị tài nguyên và shot list, kiểm tra footage sau khi quay, rồi agent edit video qua Prompt 1 (cắt headtalk) và Prompt 2 (edit video) do Creator hoàn thiện, tới bản review và bản final. Dùng khi Creator nói "làm video mới", "làm video về ...", "bắt đầu video", "lên video tuần này", hoặc dán chủ đề, link, brief do Creator/Leader tự tìm.
+description: Chạy dây chuyền làm video cho Creator của AI Fire, có cổng duyệt của người - research đề xuất chủ đề, chờ Creator chọn, chốt hướng nội dung, thử demo thật trước, viết script và edit plan từ kết quả demo, chờ Creator chốt, chuẩn bị tài nguyên và shot list, kiểm tra footage sau khi quay, rồi agent edit video qua Prompt 1 (cắt headtalk) và Prompt 2 (edit video) do Creator hoàn thiện, tới bản review và bản final. Dùng khi Creator nói "làm video mới", "làm video về ...", "bắt đầu video", "lên video tuần này", hoặc dán chủ đề, link, brief do Creator/Leader tự tìm.
 ---
 
 # Làm video (từ chủ đề tới video đã edit)
 
-Dây chuyền: **Research → [Creator chọn chủ đề] → Tìm pain point → Học nhanh cho Creator → Script + edit plan → [Creator chốt script] → Chuẩn bị tài nguyên + shot list → (Creator quay) → Kiểm tra footage → [Creator hoàn thiện Prompt 1] → Cắt headtalk → [Creator duyệt headtalk, hoàn thiện Prompt 2] → Edit video → [Creator xem bản review, sửa lỗi] → Final.**
+Dây chuyền: **Research → [Creator chọn chủ đề] → Tìm pain point → Học nhanh cho Creator → Hướng nội dung + thẻ demo → [Creator duyệt hướng] → Thử demo và quay luôn → Script + edit plan từ kết quả thật → [Creator chốt script] → Shot list phần còn thiếu → (Creator quay headtalk) → Kiểm tra footage → [Creator hoàn thiện Prompt 1] → Cắt headtalk → [Creator duyệt headtalk, hoàn thiện Prompt 2] → Edit video → [Creator xem bản review, sửa lỗi] → Final.**
 
 Thư mục làm việc: `Documents/AIFire/Video Projects/`. Mỗi video một thư mục `<YYYY-MM-DD>-<slug>/`.
 
 Mỗi bước bàn giao bằng file. Nếu phiên làm việc dài, có thể dừng sau mỗi cổng duyệt; lần sau mở phiên mới, đọc file trong thư mục dự án để làm tiếp.
+
+**Làm tiếp dự án dở:** xem file đã có để biết đang ở đâu. Dự án từ bản 0.8 có `Script.txt` đã `ĐÃ DUYỆT` thì đi tiếp từ Bước 5, không cần `huong-noi-dung.md` hay `ket-qua-demo.md`. Script còn nháp thì làm phần thử demo (Bước 3 việc 3) trước khi viết tiếp.
+
+**Ghi thời gian:** mỗi lần Creator trả lời một cổng duyệt, hỏi một câu: "Bước vừa rồi bạn mất khoảng bao lâu?". Ghi một dòng vào `Video Projects/thoi-gian.csv` (chưa có thì tạo với dòng đầu `ngay,du_an,buoc,phut_creator,ghi_chu`). `buoc` dùng: `chon-chu-de`, `duyet-huong`, `thu-demo`, `chot-script`, `quay`, `cat-headtalk`, `edit`, `sua-loi`. Creator không nhớ hoặc không trả lời thì để trống `phut_creator`, không tự đoán, không hỏi lại. `ghi_chu` ghi lý do nếu lâu bất thường (ví dụ "demo 2 thử 5 lần").
 
 Chuẩn sản xuất (thông số video, brand kit, layout headtalk, âm thanh, QC, bộ công cụ edit): `references/chuan-san-xuat.md`. Đọc trước khi bắt đầu.
 
@@ -17,33 +21,38 @@ Chuẩn sản xuất (thông số video, brand kit, layout headtalk, âm thanh, 
 
 - Creator chưa có chủ đề: làm theo skill `nghien-cuu-chu-de`, ra `_research/<ngày>/de-xuat-chu-de.md`.
 - Creator hoặc Leader đã có chủ đề (gõ "làm video về …", dán link hoặc brief): làm mục "Chủ đề có sẵn" của skill `nghien-cuu-chu-de`. Ra `_research/<ngày>/<slug>/de-xuat-chu-de.md` với đúng một chủ đề, cùng định dạng như khi agent tự tìm, nên mọi bước sau chạy y hệt. Chủ đề Leader giao không bị loại; phần Leader đã chốt (góc, hook, tiêu đề, định dạng) được giữ nguyên tới script.
-- Video là **một bài trong khóa học** (đã có outline khóa): bỏ phần tìm chủ đề. Đọc outline và script các bài trước, rồi viết giáo án bài này theo mẫu `../viet-script/references/prep-mau/L0-giao-an-prep.md` (mục tiêu bài, phương án hook, outline nội dung ↔ demo cần quay, chi tiết phân đoạn, danh sách demo, tài nguyên). Cổng duyệt 1 là Creator duyệt giáo án.
+- Video là **một bài trong khóa học** (đã có outline khóa): bỏ phần tìm chủ đề. Đọc outline và script các bài trước, rồi viết giáo án bài này theo mẫu `../viet-script/references/prep-mau/L0-giao-an-prep.md` (mục tiêu bài, phương án hook, outline nội dung ↔ demo cần quay, chi tiết phân đoạn, danh sách demo, tài nguyên). Cổng duyệt 1 là Creator duyệt giáo án. Sau đó vẫn thử demo trước khi viết lời thoại.
 
 ## Bước 2 — CỔNG DUYỆT 1: Creator chọn chủ đề
 
 Hiển thị danh sách và **dừng lại chờ**. Không tự chọn. Creator có thể chọn kèm định dạng ("2, làm Short") hoặc đổi góc.
 Chủ đề có sẵn: cho Creator xem bản đã chuẩn hóa (góc, người xem, định dạng, bằng chứng nhu cầu, cảnh báo nếu có) và chờ Creator xác nhận.
 
-## Bước 3 — Pain point, học nhanh, rồi script và edit plan
+## Bước 3 — Pain point, học nhanh, hướng nội dung và thẻ demo
 
-1. Làm theo skill `tim-pain-point`: tạo thư mục dự án, đọc comment YouTube của các video cùng chủ đề (YouTube Data API), lọc seeding, bổ sung nguồn khác, ra `pain-points.md`.
+1. Làm theo skill `tim-pain-point`: tạo thư mục dự án, đọc comment YouTube của các video đúng chủ đề (YouTube Data API), lọc seeding, bổ sung nguồn khác, ra `pain-points.md`.
    - Chưa có API key: chỉ Creator làm theo `../tim-pain-point/references/tao-youtube-api-key.md`. Creator muốn làm tiếp ngay thì tìm pain point từ nguồn khác và ghi rõ là chưa đọc comment YouTube.
    - Bài trong khóa học: làm bước này nếu chủ đề bài có video hướng dẫn trên YouTube; không có thì bỏ qua.
-2. Làm theo skill `hoc-nhanh`: soạn `hoc-nhanh.md` cho Creator (đọc ~15 phút, thực hành ~30 phút đúng demo sẽ quay) và cập nhật thư viện `Video Projects/kien-thuc/`. Creator đã rành tool thì chỉ làm phần "người xem sẽ hỏi gì" và "không được nói".
-3. Làm theo skill `viet-script`: `Script.txt`, `Editing_Notes.md`, `Demo-Asset-Checklist.md`, lồng giải pháp cho các pain point hàng đầu vào script.
+2. Làm theo skill `hoc-nhanh`: soạn `hoc-nhanh.md` cho Creator (đọc ~10 phút) và cập nhật thư viện `Video Projects/kien-thuc/`. Creator đã rành tool thì chỉ làm phần "người xem sẽ hỏi gì" và "không được nói".
+3. Làm theo skill `thu-demo`, phần A: ra `huong-noi-dung.md` (1 trang) và `the-demo.md` (tối đa 3 demo, bảng kiểm khả năng, từng bước bấm, prompt đầy đủ).
 
-**Hạn đăng:** nếu chủ đề đã chọn có dòng `Cần đăng trước`, chép dòng đó lên đầu `Editing_Notes.md`. Ở mỗi cổng duyệt và khi báo cuối lượt, nhắc số ngày còn lại. Còn ít ngày thì gợi ý rút gọn (bỏ bước học nhanh nếu Creator đã rành tool, chọn `AUTO TO REVIEW` ở Prompt 2, làm bản ngắn hơn), Creator quyết.
+**CỔNG DUYỆT 2: Creator duyệt hướng nội dung và thẻ demo.** Đây là lúc rẻ nhất để đổi hướng, nên hỏi Creator (và Leader nếu chủ đề Leader giao) ngay ở đây, đừng để tới khi có script. Chưa viết script.
 
-## Bước 4 — CỔNG DUYỆT 2: Creator chốt script
+**Hạn đăng:** nếu chủ đề đã chọn có dòng `Cần đăng trước`, chép dòng đó lên đầu `huong-noi-dung.md`, sau này lên đầu `Editing_Notes.md`. Ở mỗi cổng duyệt và khi báo cuối lượt, nhắc số ngày còn lại. Còn ít ngày thì gợi ý rút gọn (1–2 demo thay vì 3, bỏ bước học nhanh nếu Creator đã rành tool, chọn `AUTO TO REVIEW` ở Prompt 2, làm bản ngắn hơn), Creator quyết.
 
-Nhắc Creator đọc `hoc-nhanh.md` trước khi sửa lời thoại (hiểu tool thì sửa lời thoại đúng hơn). Cho Creator xem: các pain point hàng đầu (số comment, trích dẫn tiêu biểu) và bảng "Pain point → đoạn giải quyết", viewer outcome, bảng time budget, toàn bộ lời thoại, các phương án hook, edit plan, hướng dẫn demo click-by-click, các chỗ `[CHƯA TEST]`.
-- Creator sửa lời thoại → cập nhật `Script.txt` và edit plan cho khớp.
-- Còn `[CHƯA TEST]` → đề xuất cách test (agent tự chạy thử nếu không tốn phí, hoặc nhờ Creator) hoặc bỏ câu đó.
-- Chỉ khi Creator nói rõ là chốt mới đổi trạng thái thành `ĐÃ DUYỆT <ngày>`.
+## Bước 4 — Thử demo, rồi viết script từ kết quả thật
+
+1. Làm phần B của skill `thu-demo`: Creator bấm thử khả năng tới bước cuối, chạy demo theo thẻ và **quay luôn**; agent xem output, ghi `ket-qua-demo.md`. Demo hỏng thì dùng như một hạn chế thật, đổi, hoặc bỏ. Hướng ghi `Không cần demo` thì sang việc 2.
+2. Làm theo skill `viet-script`: viết `Script.txt`, `Editing_Notes.md`, `Demo-Asset-Checklist.md` từ `ket-qua-demo.md`, kiểm bằng máy, nhờ agent khác soát (`soat-script.md`).
+
+**CỔNG DUYỆT 3: Creator chốt script.** Cho Creator xem: toàn bộ lời thoại, viewer outcome, bảng time budget, tiêu đề và hook đã chọn kèm phương án khác, bảng "Pain point → đoạn giải quyết", edit plan, và lỗi soát còn lại.
+- Creator sửa lời thoại → cập nhật `Script.txt` và edit plan cho khớp, chạy lại `kiem-tra-script.mjs`. Câu Creator tự viết mà máy nhắc thì báo, Creator quyết.
+- Creator thêm một kết quả chưa có trong `ket-qua-demo.md` → hỏi đã thấy ở đâu và ghi vào đó, hoặc thử thêm. Không để `[CHƯA TEST]` trong script đã chốt.
+- Chỉ khi Creator nói rõ là chốt mới đổi trạng thái thành `ĐÃ DUYỆT <ngày>`. Script đã chốt thì không tự viết lại; cần đổi thì đề xuất và chờ đồng ý.
 
 ## Bước 5 — Chuẩn bị tài nguyên và hướng dẫn quay
 
-Làm theo phần A của skill `chuan-bi-quay`: tìm asset có sẵn, viết `Shot-List.md`. Báo Creator ngắn gọn: cần quay những gì, ở đâu có hướng dẫn, và nhắc làm bài thực hành + 5 câu tự kiểm tra trong `hoc-nhanh.md` trước khi bấm quay.
+Làm theo skill `chuan-bi-quay`, phần A: tìm asset có sẵn, viết `Shot-List.md` cho headtalk và những cảnh **còn thiếu**. Demo đã quay lúc thử thì không quay lại. Báo Creator ngắn gọn: cần quay những gì, ở đâu có hướng dẫn.
 
 ## Bước 6 — Sau khi Creator quay xong
 
@@ -54,9 +63,9 @@ Khi Creator báo đã quay (hoặc mở phiên mới và nói "kiểm tra footag
 ## Bước 7 — Edit video (agent là người edit)
 
 Làm theo skill `edit-video`, theo "AI Fire Creator – Video Editing Prompt Guide" v3.0:
-1. Gửi **Prompt 1 (cắt headtalk)** đã điền sẵn từ file dự án, nhắc Creator hoàn thiện các chỗ còn trống rồi gửi lại. **CỔNG DUYỆT 3: chờ Creator gửi lại Prompt 1.**
-2. Chạy Prompt 1 bằng skill `video-use` + Production Kit, giao bản clean headtalk. **CỔNG DUYỆT 4: Creator xem/nghe bản clean, chọn trạng thái, hoàn thiện Prompt 2 và gửi lại.**
-3. Chạy Prompt 2, dựng tới bản review (dừng ở motion preview hoặc plan nếu Creator chọn). **CỔNG DUYỆT 5: Creator xem bản review, gửi lỗi qua Prompt 3 sửa lỗi; lặp tới khi duyệt final.**
+1. Gửi **Prompt 1 (cắt headtalk)** đã điền sẵn từ file dự án, nhắc Creator hoàn thiện các chỗ còn trống rồi gửi lại. **CỔNG DUYỆT 4: chờ Creator gửi lại Prompt 1.**
+2. Chạy Prompt 1 bằng skill `video-use` + Production Kit, giao bản clean headtalk. **CỔNG DUYỆT 5: Creator xem/nghe bản clean, chọn trạng thái, hoàn thiện Prompt 2 và gửi lại.**
+3. Chạy Prompt 2, dựng tới bản review (dừng ở motion preview hoặc plan nếu Creator chọn). **CỔNG DUYỆT 6: Creator xem bản review, gửi lỗi qua Prompt 3 sửa lỗi; lặp tới khi duyệt final.**
 
 Mỗi lượt chỉ gửi một prompt. Cài môi trường, tải model, dùng API trả phí đều cần Creator đồng ý trước. Không tự đăng video.
 
