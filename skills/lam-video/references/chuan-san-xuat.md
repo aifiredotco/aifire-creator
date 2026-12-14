@@ -41,23 +41,29 @@ Hệ tiêu đề (quyết định Lesson 1 trong Production Kit, quy trình mớ
 - (A) số mục Poppins 300 màu nhấn + tiêu đề Poppins 700, thẻ toàn màn hình rồi thu về trái-trên; (B) dấu hiệu theo chủ đề, chỉ khi được duyệt; (C) chữ biên tập Poppins 700 + một cụm Light Italic màu nhấn, dùng đúng chữ trong lời. Màu nhấn chọn theo nội dung như trên.
 - Cấm: eyebrow viết hoa giãn chữ, gạch trang trí trước tiêu đề, em dash trong chữ mới viết, nhãn lặp thông tin.
 - Chữ trên màn hình chỉ cho: tên khóa/tiêu đề mục, tên công cụ/model/thuật ngữ, điều cần nhớ, số liệu đã kiểm chứng, hướng dẫn giao diện, chữ thật của prompt/tài liệu. Không dùng cho phụ đề hay câu diễn giải lời. Chữ quan trọng giữ ≥ 1,5 s.
+- Không để chú thích sản xuất trên hình: "Screen recording", "Demo footage", "Prompt", tên app ghi dưới chính bản quay app đó.
 - Nhãn minh bạch khi cần: "Illustration", "Concept", "Original export, original speed", "Review copy · … rights pending".
 
 ## Cắt headtalk
 
 - faster-whisper local cho word-level timestamp; so với script theo ý nghĩa, giữ câu nói thêm tự nhiên, không ép khớp từng chữ.
-- Retake: giữ take hoàn chỉnh, mạch lạc nhất (thường là take cuối; chọn take trước nếu tốt hơn). Bỏ false start, lặp ngoài chủ ý, filler thừa, mouth noise, dead air; giữ hơi thở và âm tiết nhỏ.
+- Retake: giữ **lần nói cuối cùng** trọn câu và đúng lời. Chỉ lấy lần trước khi mọi lần sau bị dở hoặc có lỗi nêu tên được (cụt chữ, tiếng ồn, sai tên, sai số), và ghi lý do; "khớp script hơn" không phải lý do. Chi tiết: `skills/edit-video/references/bo-sung-prompt-1.txt`. Bỏ false start, lặp ngoài chủ ý, filler thừa, mouth noise, dead air; giữ hơi thở và âm tiết nhỏ.
 - Cắt theo timestamp + waveform + khung hình gốc. Không cắt giữa từ. Ví dụ trong quy trình:
   - Raw: `So what, | what we're going to do next is...`
   - Đúng: `So what we're going to do next is...` (bỏ trọn cụm "what" lặp)
   - Sai: `So wha we're going to do next is...` (cụt âm cuối)
+- Mọi phần đã quay đều phải còn, kể cả từng CTA. Script dán trùng hay sai tiêu đề thì tin bản ghi âm.
+- Một từ dài hơn khoảng 0,8 giây trên file gốc thường là hai lần nói bị máy gộp: nhận giọng lại riêng đoạn đó.
+- Trước khi giao Creator, chạy `skills/edit-video/scripts/kiem-tra-headtalk.mjs`.
 - Sau khi cắt, transcribe lại bản clean, nghe các điểm cắt đáng ngờ. ASR điểm cao chưa đủ; còn nghi thì xuất clip ngắn cho Human nghe.
 - Lưu: clean headtalk, transcript có timestamp, cutlist, cue map, danh sách lỗi chưa xử lý.
 
 ## Layout headtalk
 
 - Không viền, không glow. Ngoài toàn màn hình, giảng viên **luôn ở bên phải hoặc góc dưới phải**; không bao giờ ở bên trái.
-- Tích hợp: giảng viên bên phải, đồ họa đặt thẳng lên footage bên trái, không khung bao. Portrait phải: 620×860 tại (1204, 110), bo 22 px. PiP dưới phải: 448×384 tại (1416, 640); ẩn PiP nếu che nội dung.
+- Tích hợp: giảng viên bên phải, đồ họa đặt thẳng lên footage bên trái, không khung bao. Portrait phải: 620×860 tại (1204, 110), bo 22 px. PiP dưới phải: ô vuông bo góc khoảng 384×384, sát vị trí cũ (mép phải 1864, mép trên 640), thấy trọn đầu và vai.
+- **Người nói luôn có trên hình khi đang nói**, kể cả hook và đoạn so sánh; chỉ trừ intro đã duyệt và đoạn playback. PiP che nội dung thì dời, thu nhỏ demo hoặc đổi bố cục, không ẩn người nói (góp ý của Creator 12/12/2026, thay quy tắc "ẩn PiP" cũ trong Prompt Guide).
+- Đổi bố cục bằng chuyển động mượt (vị trí, cỡ, khung cắt, mask, bo góc cùng lúc), không tiếng động.
 - Không lật ảnh, kéo giãn, crop quá tay. Không đóng băng mặt đang nói.
 - Khoảng nghỉ tham khảo: câu liên quan 0,2–0,4 s; ý mới 0,4–0,7 s; trước demo 0,5–1 s; sau reveal 0,5–1,2 s; chuyển mục 0,8–1,5 s.
 - Kết bài: giữ 1–1,5 s footage thật sau câu cuối, fade đen 0,6–1 s. Không outro, không nhạc.
@@ -74,7 +80,7 @@ Hệ tiêu đề (quyết định Lesson 1 trong Production Kit, quy trình mớ
 | So sánh hai output | Cùng điều kiện, cùng kích thước; giữ nguyên điểm chưa tốt của bản đầu |
 | Chiếu trước kết quả chưa muốn lộ | Làm mờ toàn vùng; kiểm mọi khung để không lộ chi tiết |
 
-Design before animation. Mỗi cảnh một focal point. Không animate mọi câu. Tránh slide chữ dài, card/icon generic, bounce/zoom lặp, trang trí ngẫu nhiên, zoom chồng zoom có sẵn, UI giả, subtitle tự động.
+Design before animation. Mỗi cảnh một focal point. Không đặt bản quay lên nền gradient rồi để trống phần còn lại. Nửa sau video được dựng kỹ như hook. Không animate mọi câu. Tránh slide chữ dài, card/icon generic, bounce/zoom lặp, trang trí ngẫu nhiên, zoom chồng zoom có sẵn, UI giả, subtitle tự động.
 
 ## Âm thanh
 

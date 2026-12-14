@@ -1,0 +1,68 @@
+## 5. AI FIRE ADDENDUM — TAKE SELECTION & COVERAGE
+
+This section comes from a rejected headtalk cut. Where it
+differs from sections 3 and 4, this section wins.
+
+Take selection:
+- When a sentence or phrase was delivered more than once, keep
+  the LAST complete delivery with correct wording. The speaker
+  repeats a line because the previous attempt was not good.
+- Find every later delivery in the raw transcript before you
+  accept an earlier one.
+- An earlier delivery is allowed only when every later one is
+  unfinished or has a defect you can name: cut-off word, noise,
+  wrong name or number. Write the defect in the cutlist note as
+  "GIỮ TAKE TRƯỚC: <lý do>". A closer match to the script is not
+  a defect in the later take.
+- Take each sentence from one delivery. Do not assemble it word
+  by word from several takes.
+
+Repeats that ASR hides:
+- ASR can merge two deliveries into one clean-looking sentence.
+  The sign is a single word lasting more than about 0.8 s in the
+  raw recording. Re-transcribe that short range on its own,
+  without a prompt, before deciding it is slow speech.
+- Re-transcribe the exported headtalk twice: once normally and
+  once in short chunks of about 9 s. Compare both with the
+  intended cut text.
+
+Coverage:
+- Check the raw recording against the script section by section.
+  Every section that was recorded stays, including each CTA. A
+  sentence that is missing from the cut is searched for in the
+  whole raw recording before it is reported as not spoken.
+- If the script contains the same passage twice, or a heading
+  does not match its text, trust the recording: keep what was
+  actually said and flag the script.
+- Useful ad-libs, criticism and limitations stay. List them for
+  the Creator instead of removing them silently.
+
+Cut points:
+- Put both edges of every cut in real silence. An edge louder
+  than -60 dB still has speech on it: move it.
+
+What a machine cannot judge:
+- Pronunciation, intonation and natural delivery. When a word
+  sounds doubtful or the Creator reported it, export short
+  clips of each delivery with raw timestamps, and mark the item
+  NEEDS HUMAN REVIEW. Never report it as fixed.
+
+Cutlist format, so the checker can read it. Save it as
+cutlist.json in the output folder:
+  {"speed": 1.2, "ranges": [{"start": 12.40, "end": 17.85,
+   "section": "02 DEMO", "quote": "exact words kept",
+   "note": "last of 3", "flags": []}]}
+- start and end are seconds in the raw recording; ranges are in
+  output order.
+- Measure the level at both edges of every range. Edges louder
+  than -60 dB go into flags as "tight-start(-41.2 dB)" or
+  "tight-end(-34.4 dB)"; clean edges leave flags empty.
+
+Required before handoff:
+1. Run the headtalk checker named by the agent skill with the
+   raw word-level transcript. Repair until it reports zero
+   "PHẢI SỬA", then resolve or explain each "NGHE LẠI" line.
+2. Report a coverage table in Vietnamese:
+   | Section | Recorded? | Sentences missing | Earlier take kept, why |
+3. Report a listening list of at most 10 items, hardest first:
+   | Clean timestamp | Spoken phrase | What to listen for |

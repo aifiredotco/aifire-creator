@@ -56,7 +56,9 @@ node "<thư mục skill này>/scripts/kiem-tra-du-an.mjs" --init "<thư mục d�
 - Quay theo Script.txt đã duyệt, đoạn [01] → [nn].
 - Khung hình: 16:9 ngang, 1920×1080, **30 fps cố định** (tắt chế độ fps tự động trên điện thoại). Ngồi lệch để có chỗ đặt đồ họa bên trái: khi edit, giảng viên luôn ở bên phải hoặc góc dưới phải. Giữ cùng một góc máy suốt buổi quay.
 - Âm thanh: mic cài áo hoặc mic rời, phòng yên tĩnh, tắt điều hòa/quạt nếu ồn. Quay sẵn 10 giây im lặng (room tone) ở đầu buổi.
-- Nói sai: dừng lại rồi đọc lại **cả câu hoặc cả cụm ý**. Không cần tự cắt.
+- Nói sai: dừng 1–2 giây rồi đọc lại **cả câu từ đầu**, không nối từ giữa câu. Bản cắt lấy **lần nói cuối cùng**, nên câu nào chưa ưng thì cứ đọc lại thêm lần nữa. Không cần tự cắt.
+- Đọc thử các tên và từ dễ vấp trước khi quay: <tên tool, số phiên bản, mã giảm giá, từ chuyên ngành có trong script>.
+- Đọc khác script ở ý nào (đổi, thêm, bỏ câu) thì sửa luôn `Script.txt` hoặc báo agent, để lúc cắt còn biết có thiếu câu nào không.
 - Để khoảng đệm 1–2 giây ở đầu và cuối mỗi take; sau câu cuối của bài giữ yên thêm 2 giây.
 - Tốc độ nói bình thường. Bản dựng sẽ tăng headtalk 1.2×, nên không cần nói nhanh.
 - Lưu file tên `Headtalk.mp4` (nhiều file: `Headtalk-01.mp4`, `Headtalk-02.mp4`) vào thư mục gốc dự án.

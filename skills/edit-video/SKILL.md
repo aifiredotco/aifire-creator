@@ -12,6 +12,10 @@ Ba prompt template, giữ **nguyên văn**:
 - `references/prompt-2-video-editing.txt`: Prompt 2, edit video.
 - `references/prompt-3-sua-loi.txt`: prompt sửa lỗi sau khi xem bản review.
 
+Hai phần bổ sung, ghép **nguyên văn vào cuối** prompt khi chạy, kể cả khi Creator gửi lại prompt tự viết:
+- `references/bo-sung-prompt-1.txt`: chọn take, đủ phần so với script, điểm cắt. Rút từ một bản cắt headtalk bị trả lại.
+- `references/bo-sung-prompt-2.txt`: bố cục, độ đều cả video, CTA. Rút từ góp ý của Creator cho bản preview.
+
 Style dựng: `references/kenh-ref-style.md` (Ben AI, kaye.creatives, Jason Lee). Chỉ dùng cho phần edit.
 
 ```
@@ -24,7 +28,7 @@ Creator quay xong
 ## Nguyên tắc
 
 - **Mỗi lượt chỉ một prompt.** Không gửi Prompt 1 và Prompt 2 cùng lúc. Prompt 2 chỉ gửi khi đã có bản clean headtalk.
-- **Chỉ điền vào chỗ trong ngoặc vuông `[...]`.** Không sửa phần quy tắc của prompt. Creator tự sửa quy tắc thì làm theo bản của Creator và nói rõ chỗ khác template.
+- **Chỉ điền vào chỗ trong ngoặc vuông `[...]`**, rồi ghép phần bổ sung vào cuối. Không sửa phần quy tắc của prompt. Creator tự sửa quy tắc thì làm theo bản của Creator và nói rõ chỗ khác template.
 - Agent điền sẵn mọi trường lấy được từ file thật trong dự án. Trường nào agent không biết chắc thì để nguyên `[REQUIRED: ...]` / `[OPTIONAL: ...]` và hỏi Creator. Không đoán.
 - Prompt viết tiếng Anh như template; trao đổi và báo cáo với Creator bằng tiếng Việt. Creator có thể điền bằng tiếng Việt.
 - Khi chạy prompt: dùng skill `video-use` (đọc `SKILL.md` của skill đó trước) và AI Fire Production Kit ở `Documents/AIFire/Video Projects/_reference/production-kit/`, đúng như prompt yêu cầu. Không cài phần mềm, không tải model mới, không dùng API trả phí, không tải footage lên dịch vụ ngoài khi Creator chưa đồng ý.
@@ -35,7 +39,8 @@ Creator quay xong
 
 1. `Script.txt` có trạng thái `ĐÃ DUYỆT`. Chưa duyệt thì dừng, nhắc Creator chốt script trước.
 2. Có kết quả kiểm tra footage `edit/kiem-tra-dau-vao.md` (phần B của skill `chuan-bi-quay`); chưa có thì chạy trước. Prompt 1 chỉ cần raw headtalk và script; demo và asset còn thiếu không chặn bước cắt headtalk, chỉ ghi lại để nhắc ở Prompt 2.
-3. Skill `video-use` có trên máy (thường ở `~/.claude/skills/video-use/`). Không có thì báo Creator cần cài trước khi edit; vẫn gửi Prompt 1 để Creator điền.
+3. `Script.txt` đúng là bản Creator đã đọc khi quay. Creator đổi lời lúc quay hoặc có nhiều bản script thì hỏi lấy đúng bản; sai bản thì không kiểm được có mất câu nào không.
+4. Skill `video-use` có trên máy (thường ở `~/.claude/skills/video-use/`). Không có thì báo Creator cần cài trước khi edit; vẫn gửi Prompt 1 để Creator điền.
 
 ## Bước 1 — Gửi Prompt 1 (cắt headtalk)
 
@@ -64,18 +69,23 @@ Creator quay xong
 
 ## Bước 2 — Chạy Prompt 1
 
-1. Ghép phần Creator gửi vào prompt, lưu `edit/prompts/prompt-1-final.txt`.
+1. Ghép phần Creator gửi vào prompt, thêm nguyên văn `references/bo-sung-prompt-1.txt` vào cuối, lưu `edit/prompts/prompt-1-final.txt`.
 2. Kiểm: không còn `[REQUIRED`; mọi đường dẫn tồn tại; thông tin khớp file thật. Thiếu hoặc sai thì hỏi đúng chỗ đó, không chạy.
 3. Thực hiện đúng Prompt 1 như một yêu cầu của Creator (dùng skill `video-use`). Stage 1 only: không dựng visual, không thêm nhạc/SFX.
-4. Báo cáo bằng tiếng Việt theo mục 4 của Prompt 1 (đường dẫn file, version, thời lượng trước/sau, đã cắt/giữ gì, đã kiểm gì, chỗ cần Creator nghe lại).
-5. **DỪNG.** Hướng dẫn Creator review (mục "Human review sau Prompt 1" của guide):
+4. **Kiểm bằng máy trước khi giao:**
+   ```
+   node "<thư mục skill này>/scripts/kiem-tra-headtalk.mjs" "<thư mục dự án>" --tu-goc "<transcript nguồn có mốc từng từ .json>"
+   ```
+   Script tìm câu nói lặp còn sót, phần hoặc câu bị mất so với script, điểm cắt còn dính tiếng, chỗ dùng take trước dù có lần nói sau. Sửa hết `PHẢI SỬA` rồi chạy lại. Mỗi dòng `NGHE LẠI` thì kiểm đúng đoạn đó; còn nghi thì đưa vào danh sách nghe cho Creator. Cutlist nằm chỗ khác thì thêm `--cutlist <file>`.
+5. Báo cáo bằng tiếng Việt theo mục 4 và mục 5 của prompt (đường dẫn file, version, thời lượng trước/sau, bảng đủ/thiếu từng phần, danh sách tối đa 10 chỗ cần Creator nghe). Máy báo đạt không có nghĩa là phát âm đúng: nói rõ điều đó.
+6. **DỪNG.** Hướng dẫn Creator review (mục "Human review sau Prompt 1" của guide):
    - Xem/nghe bản clean ở tốc độ 1.0x trên player (bản đã tăng 1.2x, không tăng thêm).
    - Ghi lỗi theo timestamp **của chính bản clean**: `Timestamp | câu nói | lỗi | cách sửa`.
    - Chọn trạng thái: không lỗi → `APPROVED` + Feedback `NONE`; lỗi nhỏ → `APPROVED WITH FIXES` + ghi feedback; lỗi nhiều, sai ý, phải đổi take → `STOP FOR REAPPROVAL`.
 
 ## Bước 3 — Gửi Prompt 2 (edit video)
 
-Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAPPROVAL`: sửa headtalk theo feedback (quy tắc mục 2 của Prompt 2), giao bản mới, chờ duyệt lại rồi mới gửi Prompt 2.
+Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAPPROVAL`: sửa headtalk theo feedback (quy tắc mục 2 của Prompt 2), giao bản mới, chờ duyệt lại rồi mới gửi Prompt 2. Creator báo một lỗi chọn take, lặp hoặc mất câu thì **soát lại cả bản cắt** theo mục 5 của prompt, không chỉ sửa câu được nêu, và chạy lại `kiem-tra-headtalk.mjs`.
 
 1. Copy `references/prompt-2-video-editing.txt` sang `edit/prompts/prompt-2.txt`.
 2. Điền sẵn:
@@ -95,6 +105,7 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
    | Section-specific directions | Chỉ các đoạn có yêu cầu đặc biệt trong edit plan (`Editing_Notes.md`): câu thoại mở đầu đoạn, người xem cần hiểu gì, nguồn/bằng chứng, yêu cầu visual, kiểu playback |
    | Topic-specific visual ideas | 3–6 thứ thật lấy từ edit plan (giao diện, prompt block, kết quả, before/after) |
    | Protected playback windows | Các đoạn cần xem/nghe nguyên tốc độ trong `Editing_Notes.md` |
+   | Hook / ending / CTA | Liệt kê từng CTA có trong bản clean kèm timestamp. Intro kênh, dòng "Comment ..." hay logo cuối video chỉ ghi khi Creator yêu cầu |
    | Music / SFX | Theo "Yêu cầu riêng cho bản dựng" trong `Editing_Notes.md` (mặc định: không nhạc, SFX nhẹ) |
    | Output | `edit/` |
 
@@ -104,17 +115,19 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
 
 ## Bước 4 — Chạy Prompt 2
 
-1. Ghép, lưu `edit/prompts/prompt-2-final.txt`, kiểm như Bước 2. `APPROVED WITH FIXES` mà không có feedback thì hỏi lại trước khi dựng.
+1. Ghép, thêm nguyên văn `references/bo-sung-prompt-2.txt` vào cuối, lưu `edit/prompts/prompt-2-final.txt`, kiểm như Bước 2. `APPROVED WITH FIXES` mà không có feedback thì hỏi lại trước khi dựng.
 2. Thực hiện đúng Prompt 2 (dùng skill `video-use` và Production Kit). Dừng ở checkpoint Creator đã chọn (motion preview hoặc plan) và chờ duyệt.
-3. Bàn giao bản review và báo cáo tiếng Việt theo mục 7 của Prompt 2.
-4. **DỪNG.** Nhắc Creator xem và nghe **toàn bộ** bản review ở tốc độ bình thường, ghi lỗi theo dạng `Timestamp | Lỗi | Cách sửa | Giữ nguyên gì`.
+3. Dựng lâu: cập nhật `edit/tien-do.md` sau mỗi cảnh hoặc chunk (xong gì, đang làm gì, còn gì, ước tính còn bao lâu). Creator hỏi "xong chưa" hoặc nhắn "continue" thì đọc file này, trả lời và làm tiếp, không làm lại từ đầu.
+4. Bàn giao bản review và báo cáo tiếng Việt theo mục 7 của Prompt 2, kèm bảng kiểm ở mục 8.
+5. **DỪNG.** Nhắc Creator xem và nghe **toàn bộ** bản review ở tốc độ bình thường, ghi lỗi theo dạng `Timestamp | Lỗi | Cách sửa | Giữ nguyên gì`.
 
 ## Bước 5 — Sửa lỗi (Prompt 3), lặp tới khi Creator duyệt
 
 1. Copy `references/prompt-3-sua-loi.txt` sang `edit/prompts/prompt-3-<lần>.txt`, điền sẵn version bản review và thư mục dự án; chép feedback Creator đã nhắn vào bảng lỗi nếu có.
 2. Gửi Creator khung prompt để xác nhận hoặc bổ sung lỗi, **dừng chờ** gửi lại. Creator gửi feedback rõ ràng theo đúng dạng thì có thể điền và xác nhận lại một lần trước khi chạy.
-3. Chạy: chỉ sửa đúng phạm vi, render lại cảnh/chunk bị ảnh hưởng, giữ bản trước, lưu version review tiếp theo, báo thay đổi và QC bằng tiếng Việt.
-4. Chỉ đánh dấu final khi Creator nói rõ là duyệt. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
+3. Góp ý nói về **kiểu lỗi** (ví dụ "bỏ chú thích xám", "headtalk phải luôn hiện") thì tìm và sửa mọi cảnh có kiểu lỗi đó, liệt kê timestamp đã sửa. Góp ý nói về một cảnh thì chỉ sửa cảnh đó.
+4. Chạy: chỉ sửa đúng phạm vi, render lại cảnh/chunk bị ảnh hưởng, giữ bản trước, lưu version review tiếp theo, báo thay đổi và QC bằng tiếng Việt.
+5. Chỉ đánh dấu final khi Creator nói rõ là duyệt. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
 
 ## Kết thúc mỗi lượt
 

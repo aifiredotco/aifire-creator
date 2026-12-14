@@ -1,8 +1,21 @@
 # AI Fire — Đội Agent cho Creator
 
-**Phiên bản 0.9.0** (14/12/2026) · Repo nội bộ, giữ private.
+**Phiên bản 0.10.0** (14/12/2026) · Repo nội bộ, giữ private.
 
 Plugin giúp Creator đi từ **chọn chủ đề → thử demo → script → quay → video đã edit**. Agent làm phần nghiên cứu, chuẩn bị và **edit video**; bạn quyết định ở các bước in đậm.
+
+## Có gì mới ở bản 0.10
+
+**Cắt headtalk và dựng video theo đúng góp ý của Creator.** Rút từ bản cắt bị trả lại, bản V2 và góp ý cho bản preview của video Nano Banana 3.
+
+- **Luôn lấy lần nói cuối cùng.** Bạn đọc lại một câu nghĩa là lần trước chưa ưng. Agent chỉ được dùng lần trước khi lần sau bị dở hoặc có lỗi, và phải ghi lý do.
+- **Máy kiểm bản cắt trước khi bạn xem:** câu nói lặp còn sót, phần hoặc CTA bị mất so với script, chỗ cắt còn dính tiếng, chỗ chọn nhầm take cũ. Agent gửi bạn tối đa 10 chỗ cần nghe thay vì bắt bạn dò cả bài. **Phát âm thì máy không biết, bạn vẫn phải nghe.**
+- **Mặt bạn luôn có trên hình khi đang nói.** Vướng thì agent dời phần demo, không ẩn người.
+- **Bỏ chú thích xám** kiểu "Screen recording", "Prompt". Không cắt mất chữ, con trỏ trong demo. Nửa sau video và các CTA được dựng kỹ như hook.
+- **Biết đang dựng tới đâu:** agent ghi `edit\tien-do.md`, hỏi "xong chưa" là có câu trả lời.
+- **Script dán trùng đoạn** (ví dụ cùng một CTA ở hai chỗ) bị bắt ngay từ bước viết. Đây là nguyên nhân bản cắt cũ mất một CTA.
+
+**Khi quay, nhớ 2 việc:** nói sai thì đọc lại **cả câu từ đầu**; đọc khác script thì sửa lại `Script.txt`.
 
 ## Có gì mới ở bản 0.9
 
@@ -101,7 +114,8 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 
 - `Brand Video Rules.md` ghi thư mục font là `Fonts/`, nhưng thư mục thật tên là `Font/`: sửa một trong hai.
 - Video YouTube đầu tiên làm theo quy trình mới (edit theo style 3 kênh ref style), kèm số liệu sau 7 ngày, để làm mẫu cho các video sau.
-- Production Kit còn thiếu: renderer v3C đã duyệt, script kiểm tra headtalk Lesson 5–6.
+- Production Kit còn thiếu: renderer v3C đã duyệt, script kiểm tra headtalk Lesson 5–6. Plugin đã có `kiem-tra-headtalk.mjs` kiểm phần dựa trên chữ và mốc thời gian, chưa thay được phần phân tích âm thanh của Kit.
+- Prompt Guide gốc vẫn ghi "chọn take trước nếu tốt hơn" và "ẩn PiP nếu che nội dung", trái với góp ý mới của Creator. Plugin đang dùng quy tắc mới qua hai file `bo-sung-prompt-*.txt`; cần sửa doc gốc cho khớp.
 
 ---
 
@@ -119,9 +133,10 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 | `thu-demo` | Hướng nội dung, thẻ demo, bấm thử khả năng, ghi kết quả thật (`huong-noi-dung.md`, `the-demo.md`, `ket-qua-demo.md`) |
 | `viet-script` | Script từ kết quả demo, thời lượng, edit plan; `kiem-tra-script.mjs` và soát độc lập (`soat-script.md`) |
 | `chuan-bi-quay` | Asset, shot list cho headtalk và cảnh còn thiếu, kiểm tra footage |
-| `edit-video` | Agent edit video qua Prompt 1 (cắt headtalk), Prompt 2 (edit), Prompt 3 (sửa lỗi); style dựng theo 3 kênh ref style |
+| `edit-video` | Agent edit video qua Prompt 1 (cắt headtalk), Prompt 2 (edit), Prompt 3 (sửa lỗi), kèm quy tắc bổ sung `bo-sung-prompt-1.txt`, `bo-sung-prompt-2.txt`; `kiem-tra-headtalk.mjs` kiểm bản cắt; style dựng theo 3 kênh ref style |
 
 **Lịch sử thay đổi**
+- **0.10.0:** phần edit, theo hồ sơ cắt headtalk V1/V2 và góp ý preview của video Nano Banana 3. Ba prompt gốc giữ nguyên văn; thêm `bo-sung-prompt-1.txt` (chọn take cuối, đủ phần, điểm cắt, định dạng cutlist) và `bo-sung-prompt-2.txt` (người nói luôn hiện, 4 bố cục, không chú thích sản xuất, chất lượng đều, bảng kiểm) ghép vào cuối prompt khi chạy. Thêm `kiem-tra-headtalk.mjs`. `kiem-tra-script.mjs` bắt câu dài dán trùng ở hai chỗ. `chuan-san-xuat.md` bỏ "chọn take trước nếu tốt hơn" và "ẩn PiP". `edit-video` thêm `edit/tien-do.md`, xác nhận đúng bản script đã đọc khi quay, sửa theo kiểu lỗi chứ không chỉ một timestamp. `thu-demo` tạo sẵn thư mục `Demo/`.
 - **0.9.0:** đổi thứ tự thành demo trước, script sau, theo góp ý của Creator khi dùng bản 0.8 cho video Nano Banana 3. Thêm skill `thu-demo` và cổng duyệt 2 (các cổng sau tăng một số, tổng 6). `viet-script` chỉ viết kết quả có trong `ket-qua-demo.md`; thêm `kiem-tra-script.mjs`, `cum-tu-tranh.txt`, `tieu-chi-soat-script.md`. `youtube-comments.mjs` thêm `--chu-de` để tách comment lân cận, câu hỏi không còn tự động tính là vấn đề. `kiem-tra-du-an.mjs` nhận mã đoạn như `[01c]` và dấu `[PENDING…]`, chặn khi footage demo ghi trong `ket-qua-demo.md` không có thật. `hoc-nhanh` tối đa 700 từ; `chuan-bi-quay` dùng lại footage lúc thử demo. Thêm `thoi-gian.csv` và test nối các skill. Phần edit (Prompt 1–3) chưa đổi.
 - **0.8.2:** sửa lỗi 3 script, thêm test. Kiểm footage không còn báo SẴN SÀNG khi edit plan còn asset thiếu (trừ MOTION/TYPO/UI-REBUILD "Cần làm" do agent dựng), khi thiếu FFmpeg, file video hỏng, hoặc headtalk quay dọc cho script 16:9; nhiều file headtalk thì so tổng thời lượng. Quét kênh báo rõ kênh lỗi thay vì tính là "0 video"; sửa cờ quảng cáo. Đọc comment: một video lỗi hoặc hết hạn mức giữa chừng vẫn giữ phần đã tải; key sai hiện hướng dẫn tiếng Việt; không loại câu hỏi lỗi chỉ vì nhắc tên miền như "n8n.io". Sửa các đường dẫn bị hỏng trong README.
 - **0.8.1:** trường "Deadline" đổi thành "Cần đăng trước ngày" và được dùng thật: mục "Chủ đề có hạn" trong `nghien-cuu-chu-de` (agent tự phát hiện hạn từ nguồn chính thức, dòng `Cần đăng trước` trong đề xuất, cảnh báo khi còn ít ngày); `lam-video` chép hạn vào `Editing_Notes.md` và nhắc ở mỗi cổng duyệt; `viet-script` dùng ngày cụ thể thay vì "in two days".
