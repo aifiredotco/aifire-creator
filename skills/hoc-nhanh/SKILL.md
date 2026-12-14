@@ -1,6 +1,6 @@
 ---
 name: hoc-nhanh
-description: Soạn bản học nhanh cho chính Creator của AI Fire khi làm video về một chủ đề hoặc tool mới - tool là gì, khái niệm cốt lõi, gói/giá/giới hạn, bài thực hành đúng demo sẽ quay, lỗi hay gặp, câu hỏi người xem sẽ hỏi, điều không được nói, câu tự kiểm tra - để Creator đọc 15 phút, thực hành 30 phút là đủ hiểu để quay và trả lời comment. Lưu thêm vào thư viện kiến thức để dùng lại. Dùng khi Creator nói "hướng dẫn mình nhanh về tool này", "mình chưa rành tool này", "học nhanh", hoặc khi skill lam-video gọi tới.
+description: Soạn bản học nhanh cho chính Creator của AI Fire khi làm video về một chủ đề hoặc tool mới - tool là gì, khái niệm cốt lõi, gói/giá/giới hạn, lỗi hay gặp, câu hỏi người xem sẽ hỏi, điều không được nói, câu tự kiểm tra - để Creator đọc khoảng 10 phút là đủ hiểu để thử demo, quay và trả lời comment (thực hành nằm ở thẻ demo của skill thu-demo). Lưu thêm vào thư viện kiến thức để dùng lại. Dùng khi Creator nói "hướng dẫn mình nhanh về tool này", "mình chưa rành tool này", "học nhanh", hoặc khi skill lam-video gọi tới.
 ---
 
 # Học nhanh cho Creator
@@ -12,23 +12,22 @@ Creator là người đứng trước camera: phải hiểu tool đủ để nó
 - `<thư mục dự án>/hoc-nhanh.md`: bài học cho video này.
 - `Documents/AIFire/Video Projects/kien-thuc/<slug-tool>.md`: bản lưu vào thư viện kiến thức chung (ví dụ `claude-motion.md`, `remotion.md`), để video sau và người mới dùng lại.
 
-Mục tiêu: **đọc 15 phút + thực hành 30 phút**. Cả file dài tối đa khoảng 2 trang. Viết tiếng Việt, câu ngắn, không thuật ngữ khi không cần. Thuật ngữ bắt buộc phải có thì giải thích ngay bằng ví dụ đời thường.
+Mục tiêu: **đọc khoảng 10 phút**. Cả file **tối đa 700 từ**: chỉ nói về đúng nơi Creator sẽ dùng tool (ví dụ chỉ bản web, không kể thêm API và các app khác). Phần thực hành không nằm ở đây: Creator thực hành bằng chính thẻ demo (`the-demo.md`, skill `thu-demo`) và quay luôn. Viết tiếng Việt, câu ngắn, không thuật ngữ khi không cần. Thuật ngữ bắt buộc phải có thì giải thích ngay bằng ví dụ đời thường.
 
 ## Các bước
 
-1. **Hỏi nhanh Creator đã biết tool chưa** (nếu chưa rõ). Creator nói "rành rồi" thì chỉ làm mục 6, 7 và cập nhật thư viện; bỏ các mục còn lại.
+1. **Hỏi nhanh Creator đã biết tool chưa** (nếu chưa rõ). Creator nói "rành rồi" thì chỉ làm mục 5, 6 và cập nhật thư viện; bỏ các mục còn lại.
 2. **Đọc thư viện trước:** nếu đã có `kien-thuc/<slug-tool>.md`, đọc và chỉ kiểm tra lại phần có thể đã đổi (giá, gói, tính năng beta, giao diện), ghi ngày kiểm. Không làm lại từ đầu.
 3. **Kiểm thông tin bằng nguồn chính thức:** docs, trang giá, changelog, help center của tool. Mỗi dữ kiện về gói, giá, giới hạn, tính năng đều có link và ngày kiểm. Tin từ video YouTube hay bài tổng hợp chỉ là gợi ý, phải đối chiếu nguồn chính thức.
-4. **Soạn bài thực hành** đúng demo sẽ quay (theo "Demo dự kiến" trong đề xuất chủ đề). Phần nào agent đã tự chạy thử thì ghi `ĐÃ TEST` kèm link evidence; phần cần tài khoản trả phí hoặc agent không chạy được thì ghi `CHƯA TEST — Creator thử`.
-5. **Ghi `hoc-nhanh.md`** theo mẫu, rồi ghi bản tổng quát (bỏ phần riêng của video này: bài thực hành chi tiết, câu tự kiểm tra) vào `kien-thuc/<slug-tool>.md`. Thư viện đã có file thì cập nhật, ghi thêm dòng lịch sử ở cuối.
-6. Báo Creator: file ở đâu, cần khoảng bao lâu, phần nào phải tự thử. Bài học không phải cổng duyệt: dây chuyền đi tiếp sang `viet-script`.
+4. **Ghi `hoc-nhanh.md`** theo mẫu, rồi ghi bản tổng quát (bỏ phần riêng của video này: câu tự kiểm tra) vào `kien-thuc/<slug-tool>.md`. Thư viện đã có file thì cập nhật, ghi thêm dòng lịch sử ở cuối.
+5. Đếm từ; quá 700 thì cắt mục ít giúp Creator nhất. Báo Creator: file ở đâu, đọc khoảng bao lâu. Bài học không phải cổng duyệt: dây chuyền đi tiếp sang `thu-demo`.
 
 ## Mẫu `hoc-nhanh.md`
 
 ```
 # Học nhanh: <tên tool / chủ đề>
 Cho video: <working title> · Soạn ngày <DD/MM/YYYY> · Thông tin kiểm tra ngày <DD/MM/YYYY>
-Thời gian: đọc ~15 phút, thực hành ~30 phút
+Đọc ~10 phút · Thực hành: làm theo `the-demo.md`
 
 ## 1. Tool này là gì (3 câu)
 <làm được gì> · <dùng khi nào> · <khi nào KHÔNG nên dùng>
@@ -43,24 +42,16 @@ Giống/khác gì với <tool Creator đã quen>: <…>
 - Giá: <…> · Giới hạn: <…>
 - Tài khoản AI Fire hiện dùng được chưa: <ĐÃ KIỂM | CHƯA KIỂM — Creator kiểm>
 
-## 4. Thực hành 30 phút (đúng demo sẽ quay)
-Bước 1. <việc cần làm>
-- Bạn làm: <thao tác cụ thể>
-- Đúng thì thấy: <kết quả mong đợi>
-- Trạng thái: ĐÃ TEST <link evidence> | CHƯA TEST — Creator thử
-...
-Thử thêm 1 lần "làm sai" có chủ đích (ví dụ prompt mơ hồ) để thấy kết quả xấu trông thế nào: <…>
-
-## 5. Lỗi hay gặp và cách sửa
+## 4. Lỗi hay gặp và cách sửa
 - <lỗi> → <cách sửa> — nguồn: <pain-points.md mục n | docs>
 
-## 6. Người xem sẽ hỏi gì (để trả lời comment)
+## 5. Người xem sẽ hỏi gì (để trả lời comment)
 - <câu hỏi> → <trả lời 1–2 câu, có nguồn>
 
-## 7. Không được nói / phải nói cẩn thận
+## 6. Không được nói / phải nói cẩn thận
 - <claim chưa test, tính năng beta, chỉ có ở gói cao, con số chưa đo> → nói thế này: "<cách nói an toàn>"
 
-## 8. Tự kiểm tra trước khi quay
+## 7. Tự kiểm tra trước khi quay
 Trả lời được cả 5 câu là sẵn sàng quay:
 1. <câu hỏi về khái niệm cốt lõi>
 2. <câu hỏi về cách làm demo>

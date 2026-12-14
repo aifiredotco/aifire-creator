@@ -1,10 +1,25 @@
 # AI Fire — Đội Agent cho Creator
 
-**Phiên bản 0.8.1** (09/12/2026) · Repo nội bộ, giữ private.
+**Phiên bản 0.9.0** (14/12/2026) · Repo nội bộ, giữ private.
 
-Plugin giúp Creator đi từ **chọn chủ đề → script → quay → video đã edit**. Agent làm phần nghiên cứu, chuẩn bị và **edit video**; bạn quyết định ở các bước in đậm.
+Plugin giúp Creator đi từ **chọn chủ đề → thử demo → script → quay → video đã edit**. Agent làm phần nghiên cứu, chuẩn bị và **edit video**; bạn quyết định ở các bước in đậm.
 
-## Có gì mới ở bản 0.8
+## Có gì mới ở bản 0.9
+
+**Thử demo trước, viết script sau.** Trước đây script viết trước rồi mới biết demo không làm được, phải sửa lại từ đầu. Bây giờ:
+
+- **Duyệt hướng trước khi có script.** Agent viết `huong-noi-dung.md` (1 trang): video trả lời câu hỏi gì, theo tình huống thật nào, 3 tiêu đề. Đổi hướng ở đây rẻ hơn nhiều so với sửa script.
+- **Thẻ demo làm theo được ngay** (`the-demo.md`): tối đa 3 demo, từng bước bấm, prompt dán nguyên văn, thế nào là đạt, không đạt thì làm gì. Trước demo 1, bạn bấm thử bằng file nháp xem tài khoản có làm được tới **bước cuối** (tải, xuất file) không.
+- **Quay luôn khi thử.** Mỗi demo tối đa 3 lần, cả bước tối đa 90 phút. Demo hỏng vẫn dùng được, như một hạn chế thật. Quay xong thì chỉ còn headtalk và cảnh thiếu.
+- **Script viết từ kết quả thật** (`ket-qua-demo.md`), không còn chỗ `[CHƯA TEST]` khi tới tay bạn.
+- **Hai lớp kiểm script trước khi bạn đọc:** máy bắt cụm từ sáo, câu hỏi dồn dập, sai thời lượng, đoạn dựa vào demo chưa có kết quả; rồi một agent khác soát bằng chứng, hook, đoạn thừa, kết luận. Danh sách cụm từ ở `skills/viet-script/references/cum-tu-tranh.txt`, bạn tự thêm bớt được.
+- **Bài học nhanh ngắn hơn:** tối đa 700 từ, đọc ~10 phút. Thực hành nằm luôn ở thẻ demo.
+- **Pain point đúng chủ đề hơn:** comment từ video không nhắc tới tool được tách riêng, không cộng vào số chính.
+- **Ghi thời gian từng bước** vào `Video Projects\thoi-gian.csv` để biết chỗ nào chậm. Không nhớ thì bỏ qua.
+
+Dự án đang làm dở ở bản 0.8: script đã duyệt thì đi tiếp như cũ; script còn nháp thì agent cho thử demo trước rồi mới viết tiếp.
+
+## Đã có sẵn chủ đề
 
 **Bạn hoặc Leader đã có chủ đề? Dán vào, agent làm tiếp đủ các bước như bình thường.**
 
@@ -21,7 +36,7 @@ Ghi chú: ...
 ```
 
 Agent sẽ:
-- Đọc link hoặc brief, lưu nguyên văn vào `_research<ngày><slug>rief.md` (mỗi chủ đề một thư mục riêng).
+- Đọc link hoặc brief, lưu nguyên văn vào `_research\<ngày>\<slug>\brief.md` (mỗi chủ đề một thư mục riêng).
 - Kiểm nhanh nhu cầu: 8 kênh research đã làm chủ đề này chưa, tìm ~10 video YouTube cùng chủ đề kèm lượt xem và lượt xem/người đăng ký (dùng luôn cho bước đọc comment), và kiểm kênh AI Fire có làm chủ đề này trong 30 ngày chưa.
 - Ghi `de-xuat-chu-de.md` với đúng 1 chủ đề, cùng định dạng như khi agent tự tìm, nên các bước sau (pain point, học nhanh, script, quay, edit) chạy y hệt.
 - **Chủ đề Leader giao không bị loại.** Phần đã ghi "bắt buộc" được giữ nguyên tới script. Điểm thấp thì agent chỉ ghi rủi ro và gợi ý cách làm tốt hơn.
@@ -32,7 +47,7 @@ Agent sẽ:
 ## Các tính năng có từ bản trước
 
 - **Agent edit video (0.7):** sau khi quay, agent gửi lần lượt Prompt 1 (cắt headtalk), Prompt 2 (edit video), Prompt 3 (sửa lỗi) đã điền sẵn; bạn điền nốt, gửi lại, xem bản clean và bản review. Theo "AI Fire Creator – Video Editing Prompt Guide" v3.0, lưu trong `skills/edit-video/references/`.
-- **Bài học nhanh cho Creator (0.5):** agent soạn `hoc-nhanh.md` (đọc ~15 phút, thực hành ~30 phút đúng demo sẽ quay), có mục **điều không được nói** và 5 câu tự kiểm tra. Lưu chung vào `Video Projects\kien-thuc\`.
+- **Bài học nhanh cho Creator (0.5):** agent soạn `hoc-nhanh.md` (đọc ~10 phút), có mục **điều không được nói** và 5 câu tự kiểm tra. Lưu chung vào `Video Projects\kien-thuc\`.
 - **Pain point từ comment YouTube (0.4):** agent đọc ~800 comment cùng chủ đề, loại comment seeding, ra `pain-points.md`; script mở bằng vấn đề lớn nhất và giải quyết các vấn đề hàng đầu.
 
 **Kênh YouTube dùng trong plugin**
@@ -46,18 +61,19 @@ Muốn thêm/bớt kênh research: sửa danh sách `- @handle` trong `skills/ng
 
 ## Làm một video
 
-1. Mở Claude ở thư mục `Documents\AIFire`, gõ **"làm video mới"**. Đã có chủ đề thì dán theo mẫu ở trên. *(mới)*
+1. Mở Claude ở thư mục `Documents\AIFire`, gõ **"làm video mới"**. Đã có chủ đề thì dán theo mẫu ở trên.
 2. Agent đề xuất 3–5 chủ đề (hoặc chuẩn hóa chủ đề bạn đưa). **Bạn chọn 1 / xác nhận góc.**
 3. Agent đọc comment YouTube và viết `pain-points.md`.
-4. Agent soạn `hoc-nhanh.md` cho bạn. **Bạn đọc trước khi duyệt script.**
-5. Agent viết script và edit plan. **Bạn xem pain point, sửa lời thoại và chốt.**
-6. Agent viết shot list. **Bạn làm bài thực hành + 5 câu tự kiểm tra trong `hoc-nhanh.md`, rồi quay** headtalk và demo.
-7. Nhắn **"quay xong rồi"**: agent kiểm tra footage, rồi gửi **Prompt 1**. **Bạn điền nốt và gửi lại.**
-8. Agent cắt headtalk. **Bạn xem bản clean, điền Prompt 2 và gửi lại.**
-9. Agent dựng bản review. **Bạn xem, gửi lỗi qua Prompt 3 tới khi duyệt final.**
-10. 7 ngày sau khi đăng: **bạn điền** views, CTR, retention vào `Video Projects\ket-qua-video.csv`.
+4. Agent soạn `hoc-nhanh.md`, hướng nội dung và thẻ demo. **Bạn đọc rồi duyệt hướng.** *(mới)*
+5. **Bạn bấm thử và quay demo theo thẻ.** Agent xem kết quả, ghi `ket-qua-demo.md`. *(mới)*
+6. Agent viết script và edit plan từ kết quả thật, kiểm bằng máy, nhờ agent khác soát. **Bạn sửa lời thoại và chốt.**
+7. Agent viết shot list. **Bạn quay** headtalk và những cảnh còn thiếu.
+8. Nhắn **"quay xong rồi"**: agent kiểm tra footage, rồi gửi **Prompt 1**. **Bạn điền nốt và gửi lại.**
+9. Agent cắt headtalk. **Bạn xem bản clean, điền Prompt 2 và gửi lại.**
+10. Agent dựng bản review. **Bạn xem, gửi lỗi qua Prompt 3 tới khi duyệt final.**
+11. 7 ngày sau khi đăng: **bạn điền** views, CTR, retention vào `Video Projects\ket-qua-video.csv`.
 
-Hướng dẫn kèm hình (chưa có bước 3, 4 và 7–9): https://claude.ai/artifact/C4MSuSEY61ouMZUSPX1fu9
+Hướng dẫn kèm hình (làm theo bản cũ: chưa có bước 3–5 và 8–10, thứ tự script và demo đã đổi): https://claude.ai/artifact/C4MSuSEY61ouMZUSPX1fu9
 
 ## Trước khi dùng: lưu YouTube API key (làm một lần)
 
@@ -79,7 +95,7 @@ Lưu ý:
 
 Node.js 18+, FFmpeg, Internet.
 
-Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERPROFILE%.claudeskillsideo-use`) và Production Kit ở `DocumentsAIFireVideo Projects_referenceproduction-kit`. Chưa có thì agent báo; lần đầu cài môi trường (Python, model nhận giọng) agent sẽ hỏi bạn trước.
+Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERPROFILE%\.claude\skills\video-use`) và Production Kit ở `Documents\AIFire\Video Projects\_reference\production-kit`. Chưa có thì agent báo; lần đầu cài môi trường (Python, model nhận giọng) agent sẽ hỏi bạn trước.
 
 ## Còn thiếu (cần người bổ sung)
 
@@ -96,15 +112,18 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 
 | Skill | Việc |
 |---|---|
-| `lam-video` | Chạy cả dây chuyền, có 5 cổng duyệt |
+| `lam-video` | Chạy cả dây chuyền, có 6 cổng duyệt; ghi thời gian từng bước vào `Video Projects\thoi-gian.csv` |
 | `nghien-cuu-chu-de` | Đề xuất chủ đề bằng số liệu video vượt trội của 8 kênh research (`references/kenh-youtube.md`); hoặc kiểm và chuẩn hóa chủ đề Creator/Leader đưa (mục "Chủ đề có sẵn") |
 | `tim-pain-point` | Đọc comment YouTube (YouTube Data API), lọc seeding, ra `pain-points.md` |
 | `hoc-nhanh` | Bài học nhanh cho Creator về tool/chủ đề mới (`hoc-nhanh.md`), lưu vào thư viện `Video Projects\kien-thuc\` |
-| `viet-script` | Script, thời lượng, edit plan, checklist demo/asset |
-| `chuan-bi-quay` | Asset, shot list, kiểm tra footage |
+| `thu-demo` | Hướng nội dung, thẻ demo, bấm thử khả năng, ghi kết quả thật (`huong-noi-dung.md`, `the-demo.md`, `ket-qua-demo.md`) |
+| `viet-script` | Script từ kết quả demo, thời lượng, edit plan; `kiem-tra-script.mjs` và soát độc lập (`soat-script.md`) |
+| `chuan-bi-quay` | Asset, shot list cho headtalk và cảnh còn thiếu, kiểm tra footage |
 | `edit-video` | Agent edit video qua Prompt 1 (cắt headtalk), Prompt 2 (edit), Prompt 3 (sửa lỗi); style dựng theo 3 kênh ref style |
 
 **Lịch sử thay đổi**
+- **0.9.0:** đổi thứ tự thành demo trước, script sau, theo góp ý của Creator khi dùng bản 0.8 cho video Nano Banana 3. Thêm skill `thu-demo` và cổng duyệt 2 (các cổng sau tăng một số, tổng 6). `viet-script` chỉ viết kết quả có trong `ket-qua-demo.md`; thêm `kiem-tra-script.mjs`, `cum-tu-tranh.txt`, `tieu-chi-soat-script.md`. `youtube-comments.mjs` thêm `--chu-de` để tách comment lân cận, câu hỏi không còn tự động tính là vấn đề. `kiem-tra-du-an.mjs` nhận mã đoạn như `[01c]` và dấu `[PENDING…]`, chặn khi footage demo ghi trong `ket-qua-demo.md` không có thật. `hoc-nhanh` tối đa 700 từ; `chuan-bi-quay` dùng lại footage lúc thử demo. Thêm `thoi-gian.csv` và test nối các skill. Phần edit (Prompt 1–3) chưa đổi.
+- **0.8.2:** sửa lỗi 3 script, thêm test. Kiểm footage không còn báo SẴN SÀNG khi edit plan còn asset thiếu (trừ MOTION/TYPO/UI-REBUILD "Cần làm" do agent dựng), khi thiếu FFmpeg, file video hỏng, hoặc headtalk quay dọc cho script 16:9; nhiều file headtalk thì so tổng thời lượng. Quét kênh báo rõ kênh lỗi thay vì tính là "0 video"; sửa cờ quảng cáo. Đọc comment: một video lỗi hoặc hết hạn mức giữa chừng vẫn giữ phần đã tải; key sai hiện hướng dẫn tiếng Việt; không loại câu hỏi lỗi chỉ vì nhắc tên miền như "n8n.io". Sửa các đường dẫn bị hỏng trong README.
 - **0.8.1:** trường "Deadline" đổi thành "Cần đăng trước ngày" và được dùng thật: mục "Chủ đề có hạn" trong `nghien-cuu-chu-de` (agent tự phát hiện hạn từ nguồn chính thức, dòng `Cần đăng trước` trong đề xuất, cảnh báo khi còn ít ngày); `lam-video` chép hạn vào `Editing_Notes.md` và nhắc ở mỗi cổng duyệt; `viet-script` dùng ngày cụ thể thay vì "in two days".
 - **0.8.0:** chế độ "Chủ đề có sẵn" trong `nghien-cuu-chu-de` cho chủ đề/link/brief do Creator hoặc Leader đưa: lưu brief gốc, kiểm nhu cầu, ra `de-xuat-chu-de.md` 1 chủ đề cùng định dạng, thêm dòng `Nguồn chủ đề` và `Bắt buộc giữ`; Leader giao thì không loại. Bỏ mâu thuẫn cũ (lam-video bảo đo nhu cầu, nghien-cuu-chu-de bảo bỏ qua). `youtube-outliers.mjs` thêm `--match` (video kênh research khớp từ khóa); `youtube-comments.mjs` thêm `--chi-tim` (chỉ tìm video cùng chủ đề theo thứ tự liên quan, mọi độ dài, kèm lượt xem, lượt xem/người đăng ký; không lấy comment) và `--duration`. Tiêu chí chấm điểm thêm cách tính nhu cầu từ video cùng chủ đề. Chạy thử với brief Leader giao "Claude Code skills": ra đúng 1 đề xuất 53/100, giữ nguyên góc bắt buộc, không bị loại; đã sửa 16 chỗ hướng dẫn chưa rõ mà lần chạy thử phát hiện. `tim-pain-point` lấy video từ `video-cung-chu-de.json`; `viet-script` giữ đúng phần "Bắt buộc giữ".
 - **0.7.0:** thêm skill `edit-video` theo "AI Fire Creator – Video Editing Prompt Guide" v3.0 (bản lưu và 3 prompt template trong `skills/edit-video/references/`, nguồn: https://claude.ai/artifact/RoeGX9idvz8UqwUGjJQQrq). `lam-video` thêm bước 7 edit với 3 cổng duyệt mới. 3 kênh ref style chỉ còn dùng cho phần edit: `kenh-mau-viral.md` chuyển thành `edit-video/references/kenh-ref-style.md`, bỏ phần hook, cấu trúc nội dung, tiêu đề, thumbnail; `viet-script` không lấy hook/tiêu đề từ các kênh này nữa.
@@ -117,6 +136,8 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 **Tài liệu tham chiếu:** Prompt Guide edit và kênh ref style ở `skills/edit-video/references/` (doc gốc đổi thì lưu lại file ở đây); script mẫu và giáo án ở `skills/viet-script/references/`; chuẩn sản xuất ở `skills/lam-video/references/chuan-san-xuat.md`; video mẫu và Production Kit ở `Documents\AIFire\Video Projects\_reference\`; brand kit ở `Documents\AIFire\Brand\`.
 
 **Cài đặt:** gói Team: claude.ai → Organization settings → Plugins & skills → Add → Sync from GitHub, chọn repo này, bật "Sync automatically". Claude Code: `claude plugin marketplace add aifiredotco/aifire-creator` rồi `claude plugin install aifire-creator@aifire-creator-agents`.
+
+**Sửa script:** chạy `node --test` ở thư mục gốc repo (không cần cài gì thêm, không cần API key hay FFmpeg).
 
 **Phát hành bản mới:** tăng `version` trong `.claude-plugin/plugin.json`, ghi vào "Lịch sử thay đổi", commit và push. Không tăng version thì máy nhân viên giữ bản cũ.
 

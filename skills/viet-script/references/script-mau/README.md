@@ -1,7 +1,7 @@
 # Script mẫu: khóa "Claude Code + Remotion: Create On-Brand Marketing Videos & Workflow"
 
 Đây là thư viện tham chiếu 7 video Creator đưa vào quy trình (mục 0C). Narration do Evie (AI Fire) đọc, tiếng Anh.
-Dùng để bám **giọng, nhịp câu, cách chuyển ý và cách nói về demo**. Không chép câu chữ sang video mới.
+Dùng để bám **giọng, nhịp câu, cách chuyển ý và cách nói về demo**. Không chép câu chữ sang video mới. Các script này quay trước khi có danh sách `../cum-tu-tranh.txt` nên vẫn còn cụm như "here's something", "there's", "let's say": đừng học theo các cụm đó.
 
 Video gốc tải về: `Documents/AIFire/Video Projects/_reference/videos/Lesson-<N>.mp4` (1920×1080, 30 fps, BT.709 limited).
 Giáo án tiếng Việt đi kèm (hook, outline, demo click-by-click, thời lượng): `../prep-mau/`.

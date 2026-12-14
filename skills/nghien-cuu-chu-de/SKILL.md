@@ -24,6 +24,7 @@ Hai chế độ:
    - **Chủ đề nhiều kênh cùng làm** = khán giả đang muốn xem chủ đề đó.
    - Không dùng lượt xem kênh AI Fire hiện tại để chọn góc hay style (kênh chưa viral); chỉ dùng để tránh trùng chủ đề.
    - Bỏ qua video gắn cờ "có thể là quảng cáo": lượt xem đến từ tiền quảng cáo, không phải nhu cầu.
+   - Script in "Kênh lỗi" thì chạy lại một lần; vẫn lỗi thì ghi rõ trong đề xuất đã quét được bao nhiêu kênh. Kênh lỗi là chưa có dữ liệu, không phải chủ đề không có nhu cầu.
 3. **Tìm thêm tín hiệu** bằng web search: Hacker News (`https://hn.algolia.com/api/v1/search?tags=story&query=<từ khóa>&numericFilters=created_at_i><unix 7 ngày trước>`), changelog và blog chính thức của các tool AI lớn, Google Trends nếu mở được. Nếu có `Documents/AIFire/AIFire-Posts/<hôm nay>/tin-hom-nay.md` (của agent Social), đọc để lấy tin nóng. Reddit và X thường chặn truy cập tự động: không cố vượt.
    - Tin mới: kiểm tra ngày xảy ra sự kiện, ngày đăng, và có nguồn chính thức. Chủ đề gắn với một ngày (ngừng hoạt động, hạn chuyển đổi, sự kiện…): ghi hạn theo mục "Chủ đề có hạn".
    - Viral không đồng nghĩa với tool tốt hay có nhu cầu mua. Đánh giá thêm: audience, pain point, tính mới, ứng dụng thực tế, content gap, khả năng minh họa.
@@ -33,7 +34,7 @@ Hai chế độ:
    - Lưu prompt, response, ảnh chụp kết quả và lỗi gặp phải vào `<thư mục research>/demo-evidence/<slug>/`.
    - Kiểm tra version. Nếu cần so sánh nhiều phương án, chạy trên **cùng một input**.
    - Mọi thứ chưa tự chạy thử được thì ghi rõ "CHƯA TEST". Tách kết quả đã test khỏi giả định.
-   - Chọn góc có bằng chứng và kết quả cụ thể; tránh tutorial chung chung.
+   - Chọn góc có bằng chứng và kết quả cụ thể; tránh tutorial chung chung. Demo phải là việc người xem cần làm thật, không phải bài test chỉ để trình diễn tính năng.
 5. **Chấm điểm** theo `references/tieu-chi-chon-chu-de.md`, chọn 3–5 chủ đề tốt nhất.
 6. **Ghi file** theo mẫu dưới, rồi **dừng lại chờ Creator chọn** (cổng duyệt 1). Không viết script trước khi Creator chọn.
 
@@ -107,7 +108,7 @@ Ghi chú: ...
 - Vấn đề: <pain point cụ thể> (sơ bộ; sau khi Creator chọn, skill `tim-pain-point` đọc comment YouTube để xác nhận và tìm thêm)
 - Hook: "<câu mở đầu, tiếng Anh>"
 - Giá trị nhận được: <xem xong làm được gì>
-- Demo dự kiến: <sẽ quay/minh họa gì> — <ĐÃ TEST: link evidence | CHƯA TEST>
+- Demo dự kiến (tối đa 3): <mỗi demo một dòng, là một bước của việc thật người xem cần làm> — <ĐÃ TEST: link evidence | CHƯA TEST> — bước cuối (tải, xuất, mở ở tool khác): <đã thử | chưa thử>
 - Bằng chứng nhu cầu: <video vượt trội: kênh, tiêu đề, lượt xem, x lần trung vị, link> · <số kênh cùng làm> · <HN, trend…>
 - Góc khác biệt: <khác gì các video đang có>
 - Nguồn: <docs chính thức, bài gốc>

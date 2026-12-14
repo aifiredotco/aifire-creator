@@ -1,0 +1,25 @@
+# Cụm từ tránh trong lời thoại. Leader và Creator tự thêm bớt ở đây, không cần sửa code.
+# cấm: <cụm>             gặp là phải sửa
+# nhắc: <cụm>            gặp thì nhắc xem lại
+# nhắc >2: <cụm> | <cụm> chỉ nhắc khi cả script dùng quá 2 lần (tính tổng các cụm)
+# Dấu * ở cuối từ khớp mọi đuôi: seamless* bắt cả "seamlessly". Không phân biệt hoa thường.
+
+# Lead và Creator chê ở video Nano Banana 3 (12/2026)
+cấm: what's interesting is
+cấm: I've put together
+cấm: here's something
+nhắc: let's say
+nhắc >2: there's | there are
+
+# Từ quảng cáo sáo rỗng
+cấm: dive into
+cấm: unlock*
+cấm: unleash*
+cấm: game changer
+cấm: game-changer
+cấm: revolutioni*
+cấm: seamless*
+
+# Cảm thán không có thông tin
+cấm: and there we go
+cấm: pretty amazing, right
