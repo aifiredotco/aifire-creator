@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chay, tmp } from './ho-tro.mjs';
+
+// probes: tên file -> kết quả ffprobe, null = ffprobe không đọc được file. probes = null: máy không có ffprobe.
+const ffprobe = probes => `
+import cp from 'node:child_process';
+import path from 'node:path';
+import { syncBuiltinESMExports } from 'node:module';
+const P = ${JSON.stringify(probes)};
+cp.spawnSync = (cmd, args) => {
+  if (!P) return { status: null, stdout: null };
+  if (args[0] === '-version') return { status: 0, stdout: '' };
+  const j = P[path.basename(args.at(-1))];
+  return j ? { status: 0, stdout: JSON.stringify(j) } : { status: 1, stdout: '{\\n\\n}\\n' };
+};
+syncBuiltinESMExports();`;
+
+const video = (giay, them = {}) => ({
+  streams: [{ codec_type: 'video', width: 1920, height: 1080, avg_frame_rate: '30/1', ...them }, { codec_type: 'audio' }],
+  format: { duration: String(giay) },
+});
+const dong = (visual, trangThai) => `| [01] | 0:00 | "x" | ${visual} | mô tả | asset | tự quay | ${trangThai} |`;
+
+// 1410 từ ≈ 10 phút khi quay (169/1.2 từ/phút).
+function kiemTra(t, { files = { 'Headtalk.mp4': video(600) }, plan = dong('SCREEN', 'Có sẵn'), dinhDang = 'video dài 16:9', coFfprobe = true } = {}) {
+  const cwd = tmp(t), d = path.join(cwd, 'du-an');
+  fs.mkdirSync(d);
+  fs.writeFileSync(path.join(d, 'Script.txt'), `TRẠNG THÁI: ĐÃ DUYỆT 08/12\nĐịnh dạng: ${dinhDang}\n[01] HOOK\n${'word '.repeat(1410)}`);
+  fs.writeFileSync(path.join(d, 'Editing_Notes.md'), plan + '\n');
+  for (const f of Object.keys(files)) fs.writeFileSync(path.join(d, f), '');
+  const r = chay('chuan-bi-quay/scripts/kiem-tra-du-an.mjs', [d], { cwd, giaLap: ffprobe(coFfprobe ? files : null) });
+  assert.equal(r.code, 0, r.err);
+  return r.out;
+}
+const SAN_SANG = /Kết luận: SẴN SÀNG/, CHUA = /Kết luận: CHƯA SẴN SÀNG/;
+
+test('dự án đủ đầu vào thì sẵn sàng', t => assert.match(kiemTra(t), SAN_SANG));
+
+for (const tt of ['Cần quay', 'Cần tìm', 'Cần làm', 'Thiếu quyền', ''])
+  test(`đoạn quay màn hình ở trạng thái "${tt}" thì chưa sẵn sàng`, t => assert.match(kiemTra(t, { plan: dong('SCREEN', tt) }), CHUA));
+
+for (const v of ['MOTION', 'TYPO', 'UI-REBUILD'])
+  test(`${v} "Cần làm" do agent dựng lúc edit nên không chặn`, t => assert.match(kiemTra(t, { plan: dong(v, 'Cần làm') }), SAN_SANG));
+
+test('MOTION thiếu quyền asset thì vẫn chặn', t => assert.match(kiemTra(t, { plan: dong('MOTION', 'Thiếu quyền') }), CHUA));
+
+test('edit plan không có dòng nào thì chưa sẵn sàng', t => assert.match(kiemTra(t, { plan: 'chưa viết' }), CHUA));
+
+test('không có ffprobe thì chưa sẵn sàng', t => assert.match(kiemTra(t, { coFfprobe: false }), CHUA));
+
+test('headtalk hỏng, ffprobe không đọc được, thì chưa sẵn sàng', t => {
+  const out = kiemTra(t, { files: { 'Headtalk.mp4': null } });
+  assert.match(out, /Không đọc được: Headtalk\.mp4/);
+  assert.match(out, CHUA);
+});
+
+for (const [ten, them] of [
+  ['side data', { side_data_list: [{ rotation: -90 }] }],
+  ['tag rotate', { tags: { rotate: '90' } }],
+]) test(`headtalk điện thoại quay dọc (${ten}) không hợp script 16:9`, t => {
+  const out = kiemTra(t, { files: { 'Headtalk.mp4': video(600, them) } });
+  assert.match(out, /quay dọc/);
+  assert.match(out, /1080x1920/);
+  assert.match(out, CHUA);
+});
+
+test('video xoay 180 độ vẫn là quay ngang', t =>
+  assert.match(kiemTra(t, { files: { 'Headtalk.mp4': video(600, { side_data_list: [{ rotation: 180 }] }) } }), SAN_SANG));
+
+test('nhiều file headtalk: so tổng thời lượng với lời thoại', t => {
+  const out = kiemTra(t, { files: { 'Headtalk-01.mp4': video(300), 'Headtalk-02.mp4': video(300) } });
+  assert.doesNotMatch(out, /quay thiếu/);
+  assert.match(out, SAN_SANG);
+});
+
+test('tổng các file headtalk vẫn quá ngắn thì báo quay thiếu', t => {
+  const out = kiemTra(t, { files: { 'Headtalk-01.mp4': video(120), 'Headtalk-02.mp4': video(120) } });
+  assert.equal(out.match(/quay thiếu/g)?.length, 1);
+  assert.match(out, CHUA);
+});
+
+test('thời lượng 599.7 giây ghi là 10:00, không phải 9:60', t =>
+  assert.match(kiemTra(t, { files: { 'Headtalk.mp4': video(599.7) } }), /\| 10:00 \|/));

@@ -30,6 +30,7 @@ Mục đích: script mở bằng đúng nỗi đau người xem đang gặp, và
    - Tốn khoảng 100 đơn vị mỗi từ khóa + 1 đơn vị mỗi 100 comment (hạn mức miễn phí 10.000 đơn vị/ngày). Một lượt bình thường ~210–220 đơn vị.
    - Muốn chỉnh cách lọc rồi phân tích lại thì dùng `--replay "<...>/comments.raw.json"`, không tốn hạn mức.
    - Lỗi key, hết hạn mức, chưa bật API: script in hướng dẫn sửa bằng tiếng Việt. Báo lại cho Creator đúng câu đó.
+   - Một vài video lỗi hoặc hết hạn mức giữa chừng: script vẫn lưu phần đã tải và ghi "⚠️ Chưa đọc hết comment". Dùng phần đã có, và ghi số video chưa đọc được trong `pain-points.md`.
 
 4. **Đọc `research/comments.md`** (bản đọc nhanh: comment có tín hiệu vấn đề xếp theo like, trả lời của chủ kênh, comment bị loại kèm lý do). Mở `comments.json` khi cần xem thêm.
 
@@ -82,7 +83,7 @@ Ngày: <DD/MM/YYYY>
 Seeding là comment do kênh, đối tác hoặc bot đăng để làm đẹp video hoặc quảng cáo. Loại khỏi phân tích, vì nó không phản ánh vấn đề thật.
 
 **Dấu hiệu mạnh** (script tự gắn cờ, thường đúng):
-- Có link, số điện thoại, kêu gọi nhắn Telegram/WhatsApp, "contact him", "check out my channel".
+- Có link, số điện thoại, kêu gọi nhắn Telegram/WhatsApp, "contact him", "check out my channel". Comment nói về lỗi mà chỉ nhắc tên miền ("n8n.io", "make.com") thì được giữ, kèm dấu "⚠️ nhắc tên miền": đọc lại xem là tên tool hay quảng cáo.
 - Nội dung trùng hoặc gần trùng với comment khác (nhiều tài khoản cùng một câu).
 - Chủ kênh tự comment (comment ghim quảng cáo, link khóa học). Trả lời của chủ kênh dưới câu hỏi thì vẫn giữ: đó thường là giải pháp.
 - Cùng một người comment trên nhiều video trong tập.

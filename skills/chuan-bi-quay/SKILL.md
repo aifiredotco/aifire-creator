@@ -88,7 +88,9 @@ Chụp ở độ phân giải cao nhất, giữ file gốc, chụp cả tổng q
    ```
    node "<thư mục skill này>/scripts/kiem-tra-du-an.mjs" "<thư mục dự án>"
    ```
-   Script ghi `edit/kiem-tra-dau-vao.md`: file thiếu, script chưa duyệt, chỗ `[CHƯA TEST]`, đoạn edit plan chưa có asset, thông số từng video (thời lượng, khung hình, fps, âm thanh), headtalk ngắn bất thường so với lời thoại.
+   Script ghi `edit/kiem-tra-dau-vao.md`: file thiếu, script chưa duyệt, chỗ `[CHƯA TEST]`, đoạn edit plan chưa có asset, thông số từng video (thời lượng, khung hình, fps, âm thanh), headtalk ngắn bất thường so với lời thoại (nhiều file thì tính tổng).
+   - CHƯA SẴN SÀNG khi còn file thiếu, script chưa duyệt, còn `[CHƯA TEST]`, video hỏng, headtalk quay dọc cho script 16:9, máy chưa có FFmpeg, hoặc còn đoạn edit plan chưa `Có sẵn`. Riêng `MOTION`, `TYPO`, `UI-REBUILD` ở trạng thái `Cần làm` không chặn vì agent dựng khi edit.
+   - Đã có asset thì cập nhật cột Trạng thái trong `Editing_Notes.md` rồi chạy lại.
 2. **Xem nhanh file thật**: lấy vài frame của headtalk và demo (`ffmpeg -ss <giây> -i <file> -frames:v 1 <ảnh>.png`) để kiểm tra khung hình, ánh sáng, thông tin riêng tư bị lộ.
 3. Chỉ hỏi Creator khi **thiếu input thiết yếu** (headtalk, demo không có nguồn thay thế) hoặc **thiếu quyền sử dụng** asset. Còn lại tự xử lý.
 4. Nếu thiếu asset: ghi rõ scene, lý do, hướng dẫn capture và phương án thay thế vào `edit/Asset_Requests.md`, rồi tiếp tục phần việc không bị ảnh hưởng.

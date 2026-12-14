@@ -1,6 +1,6 @@
 # AI Fire — Đội Agent cho Creator
 
-**Phiên bản 0.8.1** (09/12/2026) · Repo nội bộ, giữ private.
+**Phiên bản 0.8.2** (14/12/2026) · Repo nội bộ, giữ private.
 
 Plugin giúp Creator đi từ **chọn chủ đề → script → quay → video đã edit**. Agent làm phần nghiên cứu, chuẩn bị và **edit video**; bạn quyết định ở các bước in đậm.
 
@@ -21,7 +21,7 @@ Ghi chú: ...
 ```
 
 Agent sẽ:
-- Đọc link hoặc brief, lưu nguyên văn vào `_research<ngày><slug>rief.md` (mỗi chủ đề một thư mục riêng).
+- Đọc link hoặc brief, lưu nguyên văn vào `_research\<ngày>\<slug>\brief.md` (mỗi chủ đề một thư mục riêng).
 - Kiểm nhanh nhu cầu: 8 kênh research đã làm chủ đề này chưa, tìm ~10 video YouTube cùng chủ đề kèm lượt xem và lượt xem/người đăng ký (dùng luôn cho bước đọc comment), và kiểm kênh AI Fire có làm chủ đề này trong 30 ngày chưa.
 - Ghi `de-xuat-chu-de.md` với đúng 1 chủ đề, cùng định dạng như khi agent tự tìm, nên các bước sau (pain point, học nhanh, script, quay, edit) chạy y hệt.
 - **Chủ đề Leader giao không bị loại.** Phần đã ghi "bắt buộc" được giữ nguyên tới script. Điểm thấp thì agent chỉ ghi rủi ro và gợi ý cách làm tốt hơn.
@@ -79,7 +79,7 @@ Lưu ý:
 
 Node.js 18+, FFmpeg, Internet.
 
-Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERPROFILE%.claudeskillsideo-use`) và Production Kit ở `DocumentsAIFireVideo Projects_referenceproduction-kit`. Chưa có thì agent báo; lần đầu cài môi trường (Python, model nhận giọng) agent sẽ hỏi bạn trước.
+Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERPROFILE%\.claude\skills\video-use`) và Production Kit ở `Documents\AIFire\Video Projects\_reference\production-kit`. Chưa có thì agent báo; lần đầu cài môi trường (Python, model nhận giọng) agent sẽ hỏi bạn trước.
 
 ## Còn thiếu (cần người bổ sung)
 
@@ -105,6 +105,7 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 | `edit-video` | Agent edit video qua Prompt 1 (cắt headtalk), Prompt 2 (edit), Prompt 3 (sửa lỗi); style dựng theo 3 kênh ref style |
 
 **Lịch sử thay đổi**
+- **0.8.2:** sửa lỗi 3 script, thêm test. Kiểm footage không còn báo SẴN SÀNG khi edit plan còn asset thiếu (trừ MOTION/TYPO/UI-REBUILD "Cần làm" do agent dựng), khi thiếu FFmpeg, file video hỏng, hoặc headtalk quay dọc cho script 16:9; nhiều file headtalk thì so tổng thời lượng. Quét kênh báo rõ kênh lỗi thay vì tính là "0 video"; sửa cờ quảng cáo. Đọc comment: một video lỗi hoặc hết hạn mức giữa chừng vẫn giữ phần đã tải; key sai hiện hướng dẫn tiếng Việt; không loại câu hỏi lỗi chỉ vì nhắc tên miền như "n8n.io". Sửa các đường dẫn bị hỏng trong README.
 - **0.8.1:** trường "Deadline" đổi thành "Cần đăng trước ngày" và được dùng thật: mục "Chủ đề có hạn" trong `nghien-cuu-chu-de` (agent tự phát hiện hạn từ nguồn chính thức, dòng `Cần đăng trước` trong đề xuất, cảnh báo khi còn ít ngày); `lam-video` chép hạn vào `Editing_Notes.md` và nhắc ở mỗi cổng duyệt; `viet-script` dùng ngày cụ thể thay vì "in two days".
 - **0.8.0:** chế độ "Chủ đề có sẵn" trong `nghien-cuu-chu-de` cho chủ đề/link/brief do Creator hoặc Leader đưa: lưu brief gốc, kiểm nhu cầu, ra `de-xuat-chu-de.md` 1 chủ đề cùng định dạng, thêm dòng `Nguồn chủ đề` và `Bắt buộc giữ`; Leader giao thì không loại. Bỏ mâu thuẫn cũ (lam-video bảo đo nhu cầu, nghien-cuu-chu-de bảo bỏ qua). `youtube-outliers.mjs` thêm `--match` (video kênh research khớp từ khóa); `youtube-comments.mjs` thêm `--chi-tim` (chỉ tìm video cùng chủ đề theo thứ tự liên quan, mọi độ dài, kèm lượt xem, lượt xem/người đăng ký; không lấy comment) và `--duration`. Tiêu chí chấm điểm thêm cách tính nhu cầu từ video cùng chủ đề. Chạy thử với brief Leader giao "Claude Code skills": ra đúng 1 đề xuất 53/100, giữ nguyên góc bắt buộc, không bị loại; đã sửa 16 chỗ hướng dẫn chưa rõ mà lần chạy thử phát hiện. `tim-pain-point` lấy video từ `video-cung-chu-de.json`; `viet-script` giữ đúng phần "Bắt buộc giữ".
 - **0.7.0:** thêm skill `edit-video` theo "AI Fire Creator – Video Editing Prompt Guide" v3.0 (bản lưu và 3 prompt template trong `skills/edit-video/references/`, nguồn: https://claude.ai/artifact/RoeGX9idvz8UqwUGjJQQrq). `lam-video` thêm bước 7 edit với 3 cổng duyệt mới. 3 kênh ref style chỉ còn dùng cho phần edit: `kenh-mau-viral.md` chuyển thành `edit-video/references/kenh-ref-style.md`, bỏ phần hook, cấu trúc nội dung, tiêu đề, thumbnail; `viet-script` không lấy hook/tiêu đề từ các kênh này nữa.
@@ -117,6 +118,8 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 **Tài liệu tham chiếu:** Prompt Guide edit và kênh ref style ở `skills/edit-video/references/` (doc gốc đổi thì lưu lại file ở đây); script mẫu và giáo án ở `skills/viet-script/references/`; chuẩn sản xuất ở `skills/lam-video/references/chuan-san-xuat.md`; video mẫu và Production Kit ở `Documents\AIFire\Video Projects\_reference\`; brand kit ở `Documents\AIFire\Brand\`.
 
 **Cài đặt:** gói Team: claude.ai → Organization settings → Plugins & skills → Add → Sync from GitHub, chọn repo này, bật "Sync automatically". Claude Code: `claude plugin marketplace add aifiredotco/aifire-creator` rồi `claude plugin install aifire-creator@aifire-creator-agents`.
+
+**Sửa script:** chạy `node --test` ở thư mục gốc repo (không cần cài gì thêm, không cần API key hay FFmpeg).
 
 **Phát hành bản mới:** tăng `version` trong `.claude-plugin/plugin.json`, ghi vào "Lịch sử thay đổi", commit và push. Không tăng version thì máy nhân viên giữ bản cũ.
 

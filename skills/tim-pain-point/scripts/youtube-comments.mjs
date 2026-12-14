@@ -52,7 +52,10 @@ async function api(key, endpoint, params, cost) {
   quota += cost;
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const reason = j?.error?.errors?.[0]?.reason || j?.error?.status || r.status;
+    // Google hay trả lý do chung chung ở errors[0] (key sai → "badRequest"), lý do thật nằm ở details.
+    const first = j?.error?.errors?.[0]?.reason;
+    const detail = j?.error?.details?.find(d => d.reason)?.reason;
+    const reason = (['badRequest', 'forbidden'].includes(first) ? detail : first) || first || detail || j?.error?.status || r.status;
     const e = new Error(String(reason));
     e.reason = reason;
     throw e;
@@ -67,6 +70,7 @@ function explain(reason) {
     accessNotConfigured: 'Project Google Cloud chưa bật "YouTube Data API v3". Vào APIs & Services → Library để bật.',
     SERVICE_DISABLED: 'Project Google Cloud chưa bật "YouTube Data API v3". Vào APIs & Services → Library để bật.',
     quotaExceeded: 'Đã hết hạn mức miễn phí hôm nay (10.000 đơn vị). Hạn mức đặt lại lúc 0h giờ Thái Bình Dương (~14–15h Việt Nam).',
+    API_KEY_SERVICE_BLOCKED: 'Key bị giới hạn không cho dùng YouTube Data API v3. Sửa phần API restrictions của key.',
     PERMISSION_DENIED: 'Key bị giới hạn không cho dùng YouTube Data API v3. Sửa phần API restrictions của key.',
   };
   return m[reason] || `Lỗi API: ${reason}`;
@@ -118,7 +122,11 @@ async function fetchAll(key) {
     return raw;
   }
 
+  // Một video lỗi không được làm mất comment đã tải của các video khác (đã tốn hạn mức).
+  raw.errors = [];
+  let outOfQuota = null;
   for (const v of picked) {
+    if (outOfQuota) { raw.errors.push({ video: v.id, reason: outOfQuota }); continue; }
     const items = [];
     let pageToken;
     try {
@@ -132,11 +140,15 @@ async function fetchAll(key) {
       } while (pageToken && items.length < PER_VIDEO);
     } catch (e) {
       if (e.reason === 'commentsDisabled') { raw.threads[v.id] = { disabled: true }; continue; }
-      throw e;
+      const reason = String(e.reason || e.message);
+      raw.errors.push({ video: v.id, reason });
+      if (/^(quotaExceeded|dailyLimitExceeded)$/.test(reason)) outOfQuota = reason;
+      if (!items.length) continue;
     }
     raw.threads[v.id] = items;
     console.log(`  ${items.length} comment — ${v.snippet.title}`);
   }
+  if (raw.errors.length && !Object.values(raw.threads).some(Array.isArray)) fail(explain(raw.errors[0].reason));
   raw.quota_used = quota;
   return raw;
 }
@@ -144,7 +156,9 @@ async function fetchAll(key) {
 // ---------- Phân tích ----------
 
 const GENERIC = /\b(great|amazing|awesome|nice|excellent|fantastic|brilliant|wonderful|informative|helpful|useful|best|good|cool|perfect|incredible|insane|thanks?|thank you|love (this|it|your|you)|well (done|explained)|keep it up|first)\b/i;
-const CONTACT = /(https?:\/\/|www\.|\.com\b|\.io\b|t\.me|telegram|whats ?app|wa\.me|signal app|dm me|contact (me|him|her)|reach (me|out to)|\+\d{6,}|check out my|subscribe to my)/i;
+const CONTACT = /(https?:\/\/(?!localhost|127\.)|www\.|t\.me|telegram|whats ?app|wa\.me|signal app|dm me|contact (me|him|her)|reach (me|out to)|\+\d{6,}|check out my|subscribe to my)/i;
+// Tên miền trần ("n8n.io", "make.com") thường chính là tên tool: chỉ coi là quảng cáo khi comment không nói về vấn đề nào.
+const DOMAIN = /\b[\w-]+\.(com|io)\b/i;
 const PROBLEM = /(\?|error|doesn'?t work|does not work|not working|won'?t|can'?t|cannot|couldn'?t|stuck|fail|issue|problem|bug|crash|confus|struggl|help|how (do|can|to)|what if|limit|expensive|cost|price|paid|subscription|token|slow|wrong|broke|missing|skipped|didn'?t (show|explain|work)|tried|but when|keeps? (failing|crashing|getting|giving|saying|showing|asking)|hallucinat)/i;
 const EMOJI_ONLY = s => !/\p{L}{2,}/u.test(s);
 const norm = s => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 80);
@@ -190,6 +204,7 @@ function analyze(raw) {
     const strong = [];
     if (c.author_channel && c.author_channel === v?.channel_id) strong.push('chủ kênh tự comment');
     if (CONTACT.test(c.text)) strong.push('có link / kêu gọi liên hệ');
+    else if (DOMAIN.test(c.text)) (PROBLEM.test(c.text) ? flags : strong).push('nhắc tên miền');
     if (seen[norm(c.text)] > 1) strong.push('nội dung trùng với comment khác');
     if ((authorVideos[c.author_channel]?.size || 0) >= 3) strong.push('cùng người comment trên 3+ video trong tập');
     if (EMOJI_ONLY(c.text)) flags.push('chỉ có emoji/ký tự');
@@ -209,7 +224,7 @@ function analyze(raw) {
   return {
     fetched_at: raw.fetched_at, queries: raw.queries, quota_used: raw.quota_used,
     totals: { videos: videos.length, comments: comments.length, huu_ich: count('huu-ich'), co_van_de: comments.filter(c => c.problem).length, khong_thong_tin: count('khong-thong-tin'), nghi_seeding: count('nghi-seeding') },
-    videos, comments,
+    errors: raw.errors || [], videos, comments,
   };
 }
 
@@ -228,17 +243,20 @@ function digest(r) {
     const cs = r.comments.filter(c => c.video === v.id);
     L.push(`## ${v.title}`, `${v.channel} · ${v.views.toLocaleString('en-US')} lượt xem · ${v.comment_count} comment · ${v.published.slice(0, 10)} · ${v.link}`);
     if (v.comments_disabled) { L.push('Video tắt comment.', ''); continue; }
+    const err = r.errors.find(e => e.video === v.id);
+    if (err) L.push(`⚠️ Chưa đọc ${cs.length ? 'hết' : 'được'} comment video này. ${explain(err.reason)}`);
     const prob = cs.filter(c => c.problem).sort((a, b) => b.likes - a.likes);
     const other = cs.filter(c => c.group === 'huu-ich' && !c.problem).sort((a, b) => b.likes - a.likes).slice(0, 10);
     const seed = cs.filter(c => c.group === 'nghi-seeding');
     L.push('', `### Có tín hiệu vấn đề (${prob.length})`);
+    const domain = c => (c.flags.includes('nhắc tên miền') ? ' — ⚠️ nhắc tên miền, kiểm xem có phải quảng cáo' : '');
     for (const c of prob) {
-      L.push(`- [${c.likes}👍 ${c.replies}💬] ${clip(c.text, 500)} — ${c.link}`);
+      L.push(`- [${c.likes}👍 ${c.replies}💬] ${clip(c.text, 500)} — ${c.link}${domain(c)}`);
       for (const rp of c.top_replies.filter(x => x.likes >= 2 || x.by_video_owner).slice(0, 2))
         L.push(`  - ↳ ${rp.by_video_owner ? '(chủ kênh) ' : ''}[${rp.likes}👍] ${clip(rp.text, 300)}`);
     }
     L.push('', `### Hữu ích khác, nhiều like nhất (${other.length})`);
-    for (const c of other) L.push(`- [${c.likes}👍 ${c.replies}💬] ${clip(c.text, 300)} — ${c.link}`);
+    for (const c of other) L.push(`- [${c.likes}👍 ${c.replies}💬] ${clip(c.text, 300)} — ${c.link}${domain(c)}`);
     L.push('', `### Bị loại vì nghi seeding (${seed.length})`);
     for (const c of seed.slice(0, 15)) L.push(`- ${clip(c.text, 160)} — lý do: ${c.flags.join('; ')}`);
     if (seed.length > 15) L.push(`- … và ${seed.length - 15} comment khác (xem comments.json)`);
@@ -297,5 +315,6 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
 fs.writeFileSync(BASE + '.md', digest(result));
 const t = result.totals;
+for (const e of result.errors) console.log(`  ⚠️ Chưa đọc hết comment: ${result.videos.find(v => v.id === e.video)?.title || e.video}. ${explain(e.reason)}`);
 console.log(`Xong: ${t.videos} video, ${t.comments} comment (hữu ích ${t.huu_ich}, có vấn đề ${t.co_van_de}, nghi seeding ${t.nghi_seeding}). Hạn mức ≈ ${result.quota_used ?? 0} đơn vị.`);
 console.log(`Đọc nhanh: ${BASE}.md`);

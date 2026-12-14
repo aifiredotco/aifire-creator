@@ -31,13 +31,16 @@ const IMAGE = /\.(png|jpe?g|webp|gif|svg)$/i;
 const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
 
 const ok = [], warn = [], miss = [];
+// block = cảnh báo khiến dự án CHƯA SẴN SÀNG; warn.push = chỉ nhắc.
+let blocked = false;
+const block = m => { warn.push(m); blocked = true; };
 
 // 1. Script
 let format = null, estSec = null, words = 0;
 if (fs.existsSync(P('Script.txt'))) {
   const s = fs.readFileSync(P('Script.txt'), 'utf8');
   if (/TRẠNG THÁI:\s*ĐÃ DUYỆT/i.test(s)) ok.push('Script.txt đã duyệt');
-  else warn.push('Script.txt chưa ở trạng thái "ĐÃ DUYỆT". Creator cần chốt script trước khi edit.');
+  else block('Script.txt chưa ở trạng thái "ĐÃ DUYỆT". Creator cần chốt script trước khi edit.');
   if (/9:16|short/i.test((s.match(/Định dạng:.*$/m) || [''])[0])) format = '9:16';
   else if (/16:9/.test(s)) format = '16:9';
   const m = s.match(/Thời lượng ước tính:\s*(\d+):(\d{2})/);
@@ -45,21 +48,26 @@ if (fs.existsSync(P('Script.txt'))) {
   const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Định dạng|Thời lượng|Ghi chú)/.test(l) && !/^\[\d+\]/.test(l));
   words = spoken.join(' ').split(/\s+/).filter(Boolean).length;
   const untested = (s.match(/\[CHƯA TEST\]/g) || []).length;
-  if (untested) warn.push(`Script còn ${untested} chỗ [CHƯA TEST]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);
+  if (untested) block(`Script còn ${untested} chỗ [CHƯA TEST]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);
 } else miss.push('Script.txt');
 
 // 2. Edit plan
 const pending = [];
+// Agent tự dựng các loại này khi edit, nên "Cần làm" không phải đầu vào còn thiếu.
+const AGENT_MADE = /^(MOTION|TYPO|UI-REBUILD)$/i;
 if (fs.existsSync(P('Editing_Notes.md'))) {
   // Chỉ lấy bảng edit plan (8 cột); bỏ qua bảng time budget cũng bắt đầu bằng [01].
   const rows = fs.readFileSync(P('Editing_Notes.md'), 'utf8').split(/\r?\n/).filter(l => /^\|\s*\[\d+\]/.test(l) && l.split('|').length >= 10);
   for (const r of rows) {
     const c = r.split('|').map(x => x.trim());
     const status = c[8] || '';
-    if (!/^Có sẵn$/i.test(status)) pending.push(`${c[1]} ${c[4]} — ${c[6]} — trạng thái: ${status || '(trống)'}`);
+    if (/^Có sẵn$/i.test(status)) continue;
+    const agentMakes = AGENT_MADE.test(c[4]) && /^Cần làm$/i.test(status);
+    pending.push(`${c[1]} ${c[4]} — ${c[6]} — trạng thái: ${status || '(trống)'}${agentMakes ? ' (agent dựng khi edit, không chặn)' : ''}`);
+    if (!agentMakes) blocked = true;
   }
   if (rows.length) ok.push(`Editing_Notes.md có ${rows.length} đoạn`);
-  else warn.push('Editing_Notes.md không có dòng edit plan nào theo đúng format "| [01] | ...".');
+  else block('Editing_Notes.md không có dòng edit plan nào theo đúng format "| [01] | ...".');
 } else miss.push('Editing_Notes.md');
 
 // 3. Headtalk
@@ -70,44 +78,55 @@ if (!headtalks.length) miss.push('Headtalk (đặt file tên bắt đầu bằng
 // 4. Thông số video bằng ffprobe
 const hasProbe = spawnSync('ffprobe', ['-version'], { encoding: 'utf8' }).status === 0;
 const probe = f => {
-  const r = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height,avg_frame_rate', '-of', 'json', f], { encoding: 'utf8' });
+  const r = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height,avg_frame_rate:stream_tags=rotate:stream_side_data=rotation', '-of', 'json', f], { encoding: 'utf8' });
+  if (r.status !== 0) return null; // file hỏng: ffprobe vẫn in "{}" nên phải xem mã thoát
   try { return JSON.parse(r.stdout); } catch { return null; }
 };
-const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-const media = [...headtalks.map(f => P(f)), ...walk(P('Demo')), ...walk(P('Assets'))].filter(f => VIDEO.test(f));
+// Điện thoại quay dọc thường lưu khung ngang kèm metadata xoay 90°: trả về khung hình người xem thấy.
+const frameSize = v => {
+  const rot = Number(v.side_data_list?.find(d => d.rotation !== undefined)?.rotation ?? v.tags?.rotate ?? 0);
+  return Math.abs(rot) % 180 === 90 ? [v.height, v.width] : [v.width, v.height];
+};
+const mmss = sec => { const s = Math.round(sec); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const headPaths = new Set(headtalks.map(f => P(f)));
+const media = [...headPaths, ...walk(P('Demo')), ...walk(P('Assets'))].filter(f => VIDEO.test(f));
 const table = [];
-if (!hasProbe) warn.push('Không tìm thấy ffprobe: bỏ qua phần kiểm tra thông số video. Cài FFmpeg để kiểm đầy đủ.');
+let headSec = 0, headUnread = false;
+if (!hasProbe) block('Không tìm thấy ffprobe: chưa kiểm được thông số video. Cài FFmpeg rồi chạy lại.');
 else for (const f of media) {
   const j = probe(f);
-  if (!j) { warn.push(`Không đọc được: ${path.relative(dir, f)}`); continue; }
+  const isHead = headPaths.has(f);
+  if (!j) { block(`Không đọc được: ${path.relative(dir, f)}. File có thể bị hỏng hoặc chép chưa xong.`); headUnread ||= isHead; continue; }
   const v = (j.streams || []).find(s => s.codec_type === 'video');
   const a = (j.streams || []).find(s => s.codec_type === 'audio');
   const dur = +(j.format?.duration || 0);
   const [n, d] = (v?.avg_frame_rate || '0/1').split('/').map(Number);
   const fps = d ? n / d : 0;
   const rel = path.relative(dir, f);
-  table.push(`| ${rel} | ${mmss(dur)} | ${v ? `${v.width}x${v.height}` : '—'} | ${fps ? fps.toFixed(2) : '—'} | ${a ? 'có' : 'KHÔNG'} |`);
-  const isHead = /^headtalk/i.test(path.basename(f));
-  if (isHead && !a) warn.push(`${rel}: không có âm thanh.`);
-  if (v && Math.min(v.width, v.height) < 1080) warn.push(`${rel}: độ phân giải ${v.width}x${v.height}, thấp hơn 1080p.`);
+  const [w, h] = v ? frameSize(v) : [];
+  table.push(`| ${rel} | ${mmss(dur)} | ${v ? `${w}x${h}` : '—'} | ${fps ? fps.toFixed(2) : '—'} | ${a ? 'có' : 'KHÔNG'} |`);
+  if (isHead) headSec += dur;
+  if (isHead && !a) block(`${rel}: không có âm thanh.`);
+  if (v && Math.min(w, h) < 1080) warn.push(`${rel}: độ phân giải ${w}x${h}, thấp hơn 1080p.`);
   if (isHead && v && format) {
-    const vertical = v.height > v.width;
-    if (format === '16:9' && vertical) warn.push(`${rel}: quay dọc nhưng script ghi định dạng 16:9.`);
+    const vertical = h > w;
+    if (format === '16:9' && vertical) block(`${rel}: quay dọc nhưng script ghi định dạng 16:9.`);
     if (format === '9:16' && !vertical) ok.push(`${rel}: quay ngang, sẽ cắt khung sang 9:16 khi edit (kiểm tra mặt nằm giữa khung).`);
   }
-  // Quy trình: 169 từ/phút sau khi headtalk tăng 1.2× → nói thật khi quay ≈ 141 từ/phút.
-  const RAW_WPM = 169 / 1.2;
-  if (isHead && words && dur && dur < (words / RAW_WPM) * 60 * 0.8) warn.push(`${rel}: dài ${mmss(dur)}, ngắn hơn nhiều so với lời thoại (~${mmss(words / RAW_WPM * 60)} khi quay ở tốc độ thường). Có thể quay thiếu đoạn.`);
   // Bộ công cụ edit giả định nguồn 30 fps cố định.
   if (isHead && fps && Math.abs(fps - 30) > 0.5) warn.push(`${rel}: ${fps.toFixed(2)} fps, quy trình edit cần 30 fps cố định. Quay lại ở 30 fps hoặc báo người edit chuyển đổi trước.`);
 }
+// Quy trình: 169 từ/phút sau khi headtalk tăng 1.2× → nói thật khi quay ≈ 141 từ/phút.
+// So tổng các file (Headtalk-01, Headtalk-02…) với cả lời thoại; có file chưa đọc được thì chưa so.
+const needSec = words / (169 / 1.2) * 60;
+if (headSec && !headUnread && headSec < needSec * 0.8) block(`Headtalk dài tổng cộng ${mmss(headSec)}, ngắn hơn nhiều so với lời thoại (~${mmss(needSec)} khi quay ở tốc độ thường). Có thể quay thiếu đoạn.`);
 
 // 5. Tổng hợp asset
 const assets = walk(P('Assets')), demos = walk(P('Demo')), refs = walk(P('Reference'));
 const count = (list, re) => list.filter(f => re.test(f)).length;
 ok.push(`Demo: ${count(demos, VIDEO)} video, ${count(demos, IMAGE)} ảnh · Assets: ${count(assets, VIDEO)} video, ${count(assets, IMAGE)} ảnh, ${count(assets, AUDIO)} audio · Reference: ${refs.length} file`);
 
-const ready = !miss.length && !warn.some(w => /chưa ở trạng thái|\[CHƯA TEST\]|không có âm thanh|quay thiếu/.test(w)) && !pending.some(p => /Cần quay|Thiếu quyền/i.test(p));
+const ready = !miss.length && !blocked;
 const report = [
   `# Kiểm tra đầu vào — ${path.basename(path.resolve(dir))}`,
   `Thời điểm: ${new Date().toLocaleString('vi-VN')}`,

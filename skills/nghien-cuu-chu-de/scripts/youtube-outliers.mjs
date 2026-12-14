@@ -37,7 +37,11 @@ async function channelId(h) {
 }
 
 async function feed(id) {
-  const t = await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { headers: UA })).text();
+  const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { headers: UA });
+  const t = await r.text();
+  // Không kiểm thì kênh lỗi trông giống kênh không có video mới, dễ hiểu nhầm là chủ đề không có nhu cầu.
+  if (!r.ok) throw new Error(`RSS trả lỗi HTTP ${r.status}`);
+  if (!/<feed[\s>]/.test(t)) throw new Error('RSS không trả về danh sách video');
   const name = decode((t.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
   const vids = [...t.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => {
     const e = m[1];
@@ -80,7 +84,7 @@ for (const h of handles) {
         channel: name, handle: '@' + h, title: v.title, link: `https://www.youtube.com/watch?v=${v.id}`,
         published: v.published.slice(0, 10), age_days: +age.toFixed(1), views: v.views,
         channel_median: Math.round(med), ratio: med ? +(v.views / med).toFixed(2) : null, short: v.isShort,
-        maybe_paid: /#ad|partner|sponsored|#paid/i.test(v.title),
+        maybe_paid: /#(ad|ads|partner|paid)\b|\bsponsored\b|\bpaid partner(ship)?\b/i.test(v.title),
       });
     }
   } catch (e) { failed.push(`@${h}: ${e.message}`); }
@@ -125,4 +129,8 @@ if (matches) {
   if (!matches.length) console.log('  (không có: các kênh trong danh sách chưa làm chủ đề này trong khoảng thời gian quét)');
 }
 if (failed.length) console.log('\nKênh lỗi:\n  ' + failed.join('\n  '));
+if (handles.length && failed.length === handles.length) {
+  console.error('\nKhông quét được kênh nào: không được kết luận gì về nhu cầu từ lần chạy này. Chờ vài phút rồi chạy lại.');
+  process.exitCode = 1;
+}
 console.log(`\nĐã ghi: ${path.resolve(OUT)}`);
