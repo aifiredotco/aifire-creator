@@ -30,6 +30,8 @@ const AUDIO = /\.(wav|mp3|m4a|aac|flac)$/i;
 const IMAGE = /\.(png|jpe?g|webp|gif|svg)$/i;
 const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
 
+// Mã đoạn: [01], hoặc có chữ khi một đoạn chia nhiều cảnh: [01c].
+const CODE = /^\[\d+[a-z]*\]/i;
 const ok = [], warn = [], miss = [];
 // block = cảnh báo khiến dự án CHƯA SẴN SÀNG; warn.push = chỉ nhắc.
 let blocked = false;
@@ -45,10 +47,10 @@ if (fs.existsSync(P('Script.txt'))) {
   else if (/16:9/.test(s)) format = '16:9';
   const m = s.match(/Thời lượng ước tính:\s*(\d+):(\d{2})/);
   if (m) estSec = +m[1] * 60 + +m[2];
-  const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Định dạng|Thời lượng|Ghi chú)/.test(l) && !/^\[\d+\]/.test(l));
+  const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Định dạng|Thời lượng|Ghi chú)/.test(l) && !CODE.test(l));
   words = spoken.join(' ').split(/\s+/).filter(Boolean).length;
-  const untested = (s.match(/\[CHƯA TEST\]/g) || []).length;
-  if (untested) block(`Script còn ${untested} chỗ [CHƯA TEST]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);
+  const untested = (s.match(/\[(CHƯA TEST|PENDING)[^\]]*\]/gi) || []).length;
+  if (untested) block(`Script còn ${untested} chỗ [CHƯA TEST] hoặc [PENDING…]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);
 } else miss.push('Script.txt');
 
 // 2. Edit plan
@@ -57,7 +59,7 @@ const pending = [];
 const AGENT_MADE = /^(MOTION|TYPO|UI-REBUILD)$/i;
 if (fs.existsSync(P('Editing_Notes.md'))) {
   // Chỉ lấy bảng edit plan (8 cột); bỏ qua bảng time budget cũng bắt đầu bằng [01].
-  const rows = fs.readFileSync(P('Editing_Notes.md'), 'utf8').split(/\r?\n/).filter(l => /^\|\s*\[\d+\]/.test(l) && l.split('|').length >= 10);
+  const rows = fs.readFileSync(P('Editing_Notes.md'), 'utf8').split(/\r?\n/).filter(l => /^\|\s*\[\d+[a-z]*\]/i.test(l) && l.split('|').length >= 10);
   for (const r of rows) {
     const c = r.split('|').map(x => x.trim());
     const status = c[8] || '';

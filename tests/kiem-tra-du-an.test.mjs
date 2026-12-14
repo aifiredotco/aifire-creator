@@ -22,13 +22,13 @@ const video = (giay, them = {}) => ({
   streams: [{ codec_type: 'video', width: 1920, height: 1080, avg_frame_rate: '30/1', ...them }, { codec_type: 'audio' }],
   format: { duration: String(giay) },
 });
-const dong = (visual, trangThai) => `| [01] | 0:00 | "x" | ${visual} | mô tả | asset | tự quay | ${trangThai} |`;
+const dong = (visual, trangThai, ma = '[01]') => `| ${ma} | 0:00 | "x" | ${visual} | mô tả | asset | tự quay | ${trangThai} |`;
 
 // 1410 từ ≈ 10 phút khi quay (169/1.2 từ/phút).
-function kiemTra(t, { files = { 'Headtalk.mp4': video(600) }, plan = dong('SCREEN', 'Có sẵn'), dinhDang = 'video dài 16:9', coFfprobe = true } = {}) {
+function kiemTra(t, { files = { 'Headtalk.mp4': video(600) }, plan = dong('SCREEN', 'Có sẵn'), dinhDang = 'video dài 16:9', coFfprobe = true, loi = '' } = {}) {
   const cwd = tmp(t), d = path.join(cwd, 'du-an');
   fs.mkdirSync(d);
-  fs.writeFileSync(path.join(d, 'Script.txt'), `TRẠNG THÁI: ĐÃ DUYỆT 08/12\nĐịnh dạng: ${dinhDang}\n[01] HOOK\n${'word '.repeat(1410)}`);
+  fs.writeFileSync(path.join(d, 'Script.txt'), `TRẠNG THÁI: ĐÃ DUYỆT 08/12\nĐịnh dạng: ${dinhDang}\n[01] HOOK\n${'word '.repeat(1410)}${loi}`);
   fs.writeFileSync(path.join(d, 'Editing_Notes.md'), plan + '\n');
   for (const f of Object.keys(files)) fs.writeFileSync(path.join(d, f), '');
   const r = chay('chuan-bi-quay/scripts/kiem-tra-du-an.mjs', [d], { cwd, giaLap: ffprobe(coFfprobe ? files : null) });
@@ -84,3 +84,19 @@ test('tổng các file headtalk vẫn quá ngắn thì báo quay thiếu', t => 
 
 test('thời lượng 599.7 giây ghi là 10:00, không phải 9:60', t =>
   assert.match(kiemTra(t, { files: { 'Headtalk.mp4': video(599.7) } }), /\| 10:00 \|/));
+
+test('đoạn có mã chữ như [01c] cũng được kiểm', t => {
+  const out = kiemTra(t, { plan: dong('SCREEN', 'Có sẵn') + '\n' + dong('SCREEN', 'Cần quay', '[01c]') });
+  assert.match(out, /\[01c\] SCREEN/);
+  assert.match(out, /có 2 đoạn/);
+  assert.match(out, CHUA);
+});
+
+test('script đã duyệt mà còn [PENDING DEMO] thì chưa sẵn sàng', t =>
+  assert.match(kiemTra(t, { loi: '\nIt exports cleanly [PENDING DEMO].' }), CHUA));
+
+test('dự án v0.8 không có ket-qua-demo.md vẫn sẵn sàng', t => {
+  const out = kiemTra(t);
+  assert.match(out, SAN_SANG);
+  assert.doesNotMatch(out, /ket-qua-demo/);
+});
