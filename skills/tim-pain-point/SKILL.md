@@ -25,8 +25,9 @@ Mục đích: script mở bằng đúng nỗi đau người xem đang gặp, và
 
 3. **Chạy script:**
    ```
-   node "<thư mục skill này>/scripts/youtube-comments.mjs" --query "<từ khóa 1>" --query "<từ khóa 2>" --video "<link video mẫu>" --max-videos 8 --per-video 100 --out "<thư mục dự án>/research/comments.json"
+   node "<thư mục skill này>/scripts/youtube-comments.mjs" --query "<từ khóa 1>" --query "<từ khóa 2>" --video "<link video mẫu>" --chu-de "<tên tool/chủ đề>" --max-videos 8 --per-video 100 --out "<thư mục dự án>/research/comments.json"
    ```
+   - `--chu-de`: cụm phải có trong tiêu đề video, ngắn và đúng tên (ví dụ "nano banana 3"). Video không khớp vẫn được đọc nhưng nằm ở nhóm "Lân cận" cuối file và không cộng vào số chính. Chủ đề có nhiều cách gọi thì lặp lại `--chu-de`. Script báo không có video nào khớp thì đổi cụm, đừng kết luận là không có pain point.
    - Tốn khoảng 100 đơn vị mỗi từ khóa + 1 đơn vị mỗi 100 comment (hạn mức miễn phí 10.000 đơn vị/ngày). Một lượt bình thường ~210–220 đơn vị.
    - Muốn chỉnh cách lọc rồi phân tích lại thì dùng `--replay "<...>/comments.raw.json"`, không tốn hạn mức.
    - Lỗi key, hết hạn mức, chưa bật API: script in hướng dẫn sửa bằng tiếng Việt. Báo lại cho Creator đúng câu đó.
@@ -42,13 +43,14 @@ Mục đích: script mở bằng đúng nỗi đau người xem đang gặp, và
    - Reddit: chỉ đọc qua kết quả web search. Reddit và X thường chặn truy cập tự động: không cố vượt.
 
 7. **Gom thành pain point.** Mỗi pain point là một vấn đề cụ thể mà video có thể giải quyết (không phải "AI khó dùng"):
-   - Đếm số comment nhắc tới và tổng like. Chỉ ghi con số đã đếm thật.
+   - Đếm số comment nhắc tới và tổng like. Chỉ ghi con số đã đếm thật, và **chỉ đếm từ video đúng chủ đề**. Ý lấy từ nhóm "Lân cận" thì ghi rõ "lân cận" và không xếp trên pain point đúng chủ đề.
+   - Mục "Câu hỏi" là người xem hỏi thông tin, không phải bị kẹt: dùng cho "Câu hỏi hay gặp", không đếm là vấn đề. Đọc lại mục "Có tín hiệu vấn đề" trước khi đếm, vì script bắt theo từ khóa nên vẫn lẫn lời khen và câu đùa.
    - Chép 2–3 câu trích nguyên văn, kèm link comment.
    - Phân loại: lỗi kỹ thuật/cài đặt · không hiểu khái niệm · chi phí/giới hạn · kết quả kém · tutorial khác bỏ sót bước · nghi ngờ tool có đáng dùng không.
    - Tìm giải pháp: trả lời của chủ kênh, comment trả lời nhiều like, docs chính thức. Ghi nguồn. Giải pháp chưa tự chạy thử thì ghi `CHƯA TEST`.
    - Xếp hạng theo: số người gặp × mức độ chặn việc × video có giải quyết được bằng demo thật không.
 
-8. **Ghi `pain-points.md`** theo mẫu, rồi chuyển sang skill `viet-script`. Không cần cổng duyệt riêng: Creator xem pain point cùng script ở cổng duyệt 2.
+8. **Ghi `pain-points.md`** theo mẫu, rồi chuyển sang skill `hoc-nhanh`. Không cần cổng duyệt riêng: Creator xem pain point cùng hướng nội dung ở cổng duyệt 2 (skill `thu-demo`).
 
 ## Mẫu `pain-points.md`
 

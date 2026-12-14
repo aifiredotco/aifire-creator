@@ -10,9 +10,9 @@ const thread = (id, text) => ({ id, snippet: { totalReplyCount: 0, topLevelComme
 const trang = (texts, next) => ({ status: 200, body: { items: texts.map((x, i) => thread(x.slice(0, 8) + i, x)), ...(next ? { nextPageToken: next } : {}) } });
 
 // threads: video -> danh sách phản hồi theo thứ tự trang. videos: phản hồi của endpoint videos (mặc định thành công).
-function chayComment(t, { threads = {}, videos, args = [] }) {
+function chayComment(t, { threads = {}, videos, titles = [], args = [] }) {
   const cwd = tmp(t);
-  const info = { status: 200, body: { items: V.map((id, i) => ({ id, snippet: { title: 'Video ' + id, channelTitle: 'K', channelId: 'kenh' + i, publishedAt: '2026-11-01T00:00:00Z' }, statistics: { viewCount: '10', commentCount: String(9 - i) } })) } };
+  const info = { status: 200, body: { items: V.map((id, i) => ({ id, snippet: { title: titles[i] || 'Video ' + id, channelTitle: 'K', channelId: 'kenh' + i, publishedAt: '2026-11-01T00:00:00Z' }, statistics: { viewCount: '10', commentCount: String(9 - i) } })) } };
   const r = chay('tim-pain-point/scripts/youtube-comments.mjs', [...V.flatMap(v => ['--video', v]), '--out', 'r/comments.json', ...args], {
     cwd, env: { YOUTUBE_API_KEY: 'key-gia' }, giaLap: `const T=${JSON.stringify(threads)},I=${JSON.stringify(videos || info)};
 const R = x => new Response(JSON.stringify(x.body), { status: x.status });
@@ -85,4 +85,41 @@ test('lọc seeding: câu hỏi lỗi có nhắc tên miền được giữ, qu�
   const r = chayComment(t, { threads: { [V[0]]: [trang(Object.keys(mong))], [V[1]]: [trang([])], [V[2]]: [trang([])] } });
   assert.deepEqual(Object.fromEntries(r.json().comments.map(c => [c.text, c.group])), mong);
   assert.match(r.md(), /n8n\.io.*nhắc tên miền/);
+});
+
+test('--chu-de: video khác chủ đề không cộng vào số chính và nằm ở cuối', t => {
+  const r = chayComment(t, { titles: ['Seedream review', 'Nano-Banana 3 test', 'NANO BANANA 3 guide'], args: ['--chu-de', 'nano banana 3'],
+    threads: Object.fromEntries(V.map(v => [v, [trang([`${v} the export step keeps failing for me`])]])) });
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(r.json().videos.map(v => v.on_topic), [false, true, true]);
+  assert.equal(r.json().totals.videos, 2);
+  assert.equal(r.json().totals.co_van_de, 2);
+  assert.deepEqual(r.json().totals.lan_can, { videos: 1, comments: 1, co_van_de: 1 });
+  assert.ok(r.md().indexOf('# Lân cận') > 0);
+  assert.ok(r.md().indexOf('Seedream review') > r.md().indexOf('# Lân cận'));
+  assert.ok(r.md().indexOf('NANO BANANA 3 guide') < r.md().indexOf('# Lân cận'));
+});
+
+test('--chu-de không khớp video nào: cảnh báo, không im lặng báo 0', t => {
+  const r = chayComment(t, { args: ['--chu-de', 'remotion'], threads: Object.fromEntries(V.map(v => [v, [trang([HOI])]])) });
+  assert.match(r.all, /không có video nào khớp/i);
+  assert.match(r.md(), /không có video nào khớp/i);
+});
+
+test('không truyền --chu-de: mọi video đều đúng chủ đề, không có nhóm lân cận', t => {
+  const r = chayComment(t, { threads: { [V[0]]: [trang([HOI])], [V[1]]: [trang([])], [V[2]]: [trang([])] } });
+  assert.deepEqual(r.json().videos.map(v => v.on_topic), [true, true, true]);
+  assert.doesNotMatch(r.md(), /Lân cận/);
+});
+
+test('comment chỉ có dấu hỏi là câu hỏi, không phải vấn đề', t => {
+  const r = chayComment(t, { threads: { [V[0]]: [trang(['Which model did you use in this video?', HOI])], [V[1]]: [trang([])], [V[2]]: [trang([])] } });
+  assert.deepEqual(r.json().comments.map(c => [c.question, c.problem]), [[true, false], [false, true]]);
+  assert.equal(r.json().totals.cau_hoi, 1);
+  assert.match(r.md(), /### Câu hỏi \(1\)/);
+});
+
+test('câu hỏi có nhắc tên miền vẫn được giữ', t => {
+  const r = chayComment(t, { threads: { [V[0]]: [trang(['Is this one better than n8n.io for beginners?'])], [V[1]]: [trang([])], [V[2]]: [trang([])] } });
+  assert.equal(r.json().comments[0].group, 'huu-ich');
 });
