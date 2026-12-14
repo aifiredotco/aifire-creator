@@ -50,6 +50,7 @@ Theo mẫu bên dưới. Creator phải làm được mà không cần hỏi th�
 - **Đạo cụ, file đầu vào:** chọn thứ Creator dễ có sẵn, ghi ở Đầu vào, và hỏi ở cổng duyệt 2. Ảnh quảng cáo thử dùng thương hiệu tự đặt; không ghép giá hay lời quảng cáo giả vào thương hiệu thật.
 - **Đạt khi** nói về việc demo trả lời được mục tiêu hay chưa. Demo so sánh là đạt khi làm đủ các cách và so được cạnh nhau, dù kết quả xấu.
 - **Nếu không đạt** có sẵn prompt hoặc thao tác cho lần 2, sửa đúng lỗi hay gặp nhất.
+- **Nơi lưu:** tạo sẵn thư mục `Demo/` và ghi đường dẫn đầy đủ của nó ở đầu `the-demo.md`, để Creator lưu thẳng vào đúng chỗ.
 - **Cần quay:** Creator quay ngay từ lần thử đầu, nên cài đặt quay và danh sách thông tin phải che đọc ở `../chuan-bi-quay/references/quay-man-hinh.md`, nhắc lại ở đầu `the-demo.md`.
 
 ### A5. CỔNG DUYỆT 2: dừng chờ Creator
@@ -106,6 +107,7 @@ Không đưa vào: <tính năng> — <lý do>
 # Thẻ demo — <working title>
 Trạng thái: CHỜ DUYỆT
 Ước tính lần thử đầu: <n> phút (tối đa 60) · Tài khoản dùng: <loại gói, không ghi email>
+Lưu mọi file vào: <đường dẫn đầy đủ tới thư mục Demo đã tạo sẵn>
 Trước khi quay: <cài đặt quay và thông tin phải che, theo quay-man-hinh.md>
 
 ## Kiểm khả năng (bấm thử bằng file nháp trước demo 1)

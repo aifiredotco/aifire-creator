@@ -1,0 +1,78 @@
+## 8. AI FIRE ADDENDUM — LAYOUT, COMPOSITION & CONSISTENCY
+
+This section comes from Creator feedback on rejected motion
+previews. Where it differs from sections 3 and 4, this section
+wins. A direct instruction from the Creator for this video wins
+over both.
+
+Presenter:
+- The presenter is visible during all narration, the hook and
+  comparisons included. The only exceptions are an approved
+  intro clip and protected playback windows.
+- When the presenter would cover a control, cursor, text or
+  result, move or rescale the demo, or change layout. Keep the
+  presenter on screen.
+- Use four layouts:
+  A. Fullscreen: slow push-in from 100% to about 105%, anchored
+     on the face, no reset inside a shot.
+  B. Portrait on the right: rounded corners, no outline, face
+     centered, natural headroom.
+  C. Integrated: presenter on the right, the footage fades into
+     the canvas through a horizontal gradient mask, graphics sit
+     in the blended area.
+  D. Small rounded square at bottom right: whole head, headroom
+     and shoulders in frame.
+- Between layouts, animate position, scale, crop, mask and
+  corner radius together. No sound effect on headtalk cuts or
+  layout changes.
+
+Composition:
+- Give every scene one focal point that fills the frame with
+  purpose. A recording placed on a gradient with a fixed PiP and
+  empty space around it is not a finished scene.
+- Keep the prompt, labels, cursor and result of a demo inside
+  the frame. Check the crop at the start, middle and end of each
+  zoom.
+- On-screen text is one of: section headline, comparison label,
+  source line for outside material, product or CTA text, exact
+  prompt text. Production captions such as "Screen recording",
+  "Demo footage", the app name under its own recording, or
+  "Prompt" are left out.
+- Rebuilt UI comes only from the real recording, real prompt and
+  real output of this project.
+
+Hook examples from outside:
+- Use about three different, real, verified examples with the
+  creator credited. Each image appears once; a crop of the same
+  image counts as the same image.
+- If independent examples cannot be verified and cleared, use
+  official demos labeled as official, or the Creator's own
+  results, and report the substitution.
+
+Same quality from start to end:
+- The second half gets the same design effort as the hook. In
+  the scene plan, mark each scene: layout, focal point, motion
+  idea. Scenes with no motion idea are redesigned first.
+- When motion previews are requested, at least one comes from
+  the second half of the video, and one from a CTA.
+
+CTAs and ending:
+- List every CTA heard in the clean headtalk and give each one
+  its own scene with real product material.
+- End after the last spoken word with 1 to 1.5 s of real
+  footage and a gentle fade.
+
+Long runs:
+- Keep edit/tien-do.md up to date: finished scenes, the scene in
+  progress, scenes left, a rough time left, blockers. Update it
+  after each chunk so a new session can continue from it.
+
+Required before handoff — add to the Vietnamese report:
+| Check on the rendered video | Result | Timestamps |
+- Narration without the presenter on screen (should be none)
+- Production captions left on screen (should be none)
+- Demo text or cursor cut off by a crop (should be none)
+- Repeated outside images (should be none)
+- Scenes whose frame is mostly empty (should be none)
+Inspect at least one frame every 2 seconds of the final render
+for this table, and say that it was checked from frames.

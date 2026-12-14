@@ -73,6 +73,15 @@ for (let i = 1; i < all.length; i++) {
   run = all[i].first && all[i].first === all[i - 1].first ? run + 1 : 1;
   if (run === 3) add(should, all[i].code, `3 câu liền nhau mở bằng "${all[i].first}"`, all[i].c);
 }
+// Dán trùng một đoạn (hay gặp nhất là CTA) làm người cắt headtalk tưởng là nói lặp và bỏ mất cả phần.
+const firstAt = {}, dup = {};
+for (const x of all) {
+  const key = x.c.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  if (key.split(' ').length < 8) continue;
+  if (key in firstAt) (dup[`${x.code} ${firstAt[key]}`] ??= []).push(x);
+  else firstAt[key] = x.code;
+}
+for (const [k, list] of Object.entries(dup)) add(must, list[0].code, `${list.length} câu trùng nguyên văn với đoạn ${k.split(' ')[1]}: có phải dán nhầm không? Giữ một chỗ, viết đúng nội dung cho chỗ kia`, list[0].c);
 const questions = all.filter(x => /\?["”']?$/.test(x.c));
 if (questions.length > MAX_QUESTIONS) add(should, 'Cả script', `${questions.length} câu hỏi (nên tối đa ${MAX_QUESTIONS}): ${[...new Set(questions.map(x => x.code))].join(', ')}`);
 

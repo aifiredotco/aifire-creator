@@ -11,7 +11,7 @@ const script = (loi, { muc = '[04] DEMO', dau = [] } = {}) =>
   ['TRẠNG THÁI: NHÁP', 'Chủ đề: X', 'Định dạng: video dài 16:9', ...dau, '', muc, loi, ''].join('\n');
 const ketQua = (kq = 'ĐẠT', dung = 'đoạn [04]') => `# Kết quả demo\n\n## Demo 1 — Đổi màu\nKết quả: ${kq}\nSố lần thử: 1\nDùng vào video: ${dung}\n`;
 // n từ, câu 10 từ, câu kề nhau không mở cùng một từ.
-const tu = n => Array.from({ length: n / 10 }, (_, i) => `${['We', 'They', 'Now'][i % 3]} open the file and check the colors with care.`).join(' ');
+const tu = n => Array.from({ length: n / 10 }, (_, i) => `${['We', 'They', 'Now'][i % 3]} open file ${i} and check the new colors with care.`).join(' ');
 
 function kiem(t, { s = script(tu(1690)), plan = dong('[04]', 'SCREEN', 'Demo 1'), kq = ketQua(), huong = null, giaoAn = null } = {}) {
   const cwd = tmp(t), d = path.join(cwd, 'du-an');
@@ -120,3 +120,12 @@ test('cum-tu-tranh.txt: nhận gạch đầu dòng và ghi chú, báo dòng khô
   assert.match(out, /"shiny"/);
   assert.match(out, /NÊN SỬA \| cum-tu-tranh\.txt \| dòng 3 không hiểu/);
 });
+
+const CTA = 'In our latest course, we walk you through two real marketing campaigns. You will find the link in the description below this video.';
+const haiDoan = (a, b) => script(`${tu(1690)}\n${a}\n\n[05] MID-CTA\n${b}`);
+test('dán trùng một đoạn lời thoại ở hai chỗ', t => {
+  const r = kiem(t, { s: haiDoan(CTA, CTA) });
+  phaiSua(r, /\[05\].*2 câu trùng.*\[04\]/);
+  assert.equal(r.phai.length, 1, r.all);
+});
+test('nhắc lại một câu ngắn thì không tính là dán trùng', t => khongLoi(kiem(t, { s: haiDoan('Look at the result.', 'Look at the result.') })));
