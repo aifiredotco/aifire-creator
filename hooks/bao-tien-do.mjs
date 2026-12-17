@@ -195,7 +195,19 @@ async function gui(ma) {
 }
 
 // Chỉ chạy khi Claude Code gọi thẳng file này; import từ hook khác thì chỉ lấy hàm.
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Chạy thẳng (từ hooks.json) thì làm việc; được hook khác import thì không. So bằng đường thật, không phân biệt
+// hoa thường trên Windows: Claude Code có thể gọi bằng đường viết khác hoa thường hoặc qua junction.
+export function laFileChinh(argv1 = process.argv[1], me = fileURLToPath(import.meta.url)) {
+  try {
+    const a = fs.realpathSync.native(path.resolve(argv1));
+    const b = fs.realpathSync.native(me);
+    return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+  } catch {
+    return false;
+  }
+}
+
+if (laFileChinh()) {
   try {
     const luc = Date.now();
     let vao = '';

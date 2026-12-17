@@ -129,3 +129,14 @@ test('web trả notes thì ghi lại, giữ đúng 4 trường, tối đa 20 tin
   // và hook đọc thấy tin đó
   assert.match((await m.hoi()).out, /Tin từ team/);
 });
+
+test('báo tiến độ vẫn chạy khi được gọi bằng đường viết khác hoa thường', async () => {
+  const { laFileChinh } = await import('../hooks/bao-tien-do.mjs');
+  const { fileURLToPath } = await import('node:url');
+  const me = fileURLToPath(new URL('../hooks/bao-tien-do.mjs', import.meta.url));
+  assert.equal(laFileChinh(me, me), true);
+  assert.equal(laFileChinh(me.replace(/\\/g, '/'), me), true);
+  if (process.platform === 'win32') assert.equal(laFileChinh(me.toUpperCase(), me), true);
+  assert.equal(laFileChinh(fileURLToPath(new URL('../hooks/doc-loi-nhan.mjs', import.meta.url)), me), false);
+  assert.equal(laFileChinh(undefined, me), false);
+});
