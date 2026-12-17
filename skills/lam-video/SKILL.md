@@ -13,7 +13,7 @@ Mỗi bước bàn giao bằng file. Nếu phiên làm việc dài, có thể d�
 
 **Làm tiếp dự án dở:** xem file đã có để biết đang ở đâu. Dự án từ bản 0.8 có `Script.txt` đã `ĐÃ DUYỆT` thì đi tiếp từ Bước 5, không cần `huong-noi-dung.md` hay `ket-qua-demo.md`. Khi sửa lời thoại của dự án này, vẫn chạy `kiem-tra-script.mjs` nhưng bỏ qua riêng dòng báo thiếu `ket-qua-demo.md`. Script còn nháp thì làm phần thử demo (Bước 3 việc 3) trước khi viết tiếp. Dòng `Trạng thái` trong `the-demo.md` cho biết cổng 2 đã duyệt chưa (video không cần demo: trong `huong-noi-dung.md`).
 
-**Ghi thời gian:** mỗi lần Creator trả lời một cổng duyệt, hỏi một câu: "Bước vừa rồi bạn mất khoảng bao lâu?". Ghi một dòng vào `Video Projects/thoi-gian.csv` (chưa có thì tạo với dòng đầu `ngay,du_an,buoc,phut_creator,ghi_chu`). `buoc` dùng: `chon-chu-de`, `duyet-huong`, `thu-demo`, `chot-script`, `quay`, `cat-headtalk`, `edit`, `sua-loi`. Creator không nhớ hoặc không trả lời thì để trống `phut_creator`, không tự đoán, không hỏi lại. `ghi_chu` ghi lý do nếu lâu bất thường (ví dụ "demo 2 thử 5 lần").
+**Tiến độ được báo tự động** về trang Video của team.aifire.co, dựa vào file trong thư mục dự án (xem `hooks/` của plugin). Không hỏi Creator mất bao lâu, không ghi `thoi-gian.csv`. Việc của bạn là giữ đúng tên file và các dòng đánh dấu, và **đổi trạng thái ngay khi Creator duyệt**: `Trạng thái: ĐÃ DUYỆT` (hướng, thẻ demo, giáo án), `TRẠNG THÁI: ĐÃ DUYỆT` (`Script.txt`), `BẢN REVIEW:` và `FINAL: ĐÃ DUYỆT` (`edit/tien-do.md`). Quên đổi thì trên web video vẫn kẹt ở bước cũ.
 
 Chuẩn sản xuất (thông số video, brand kit, layout headtalk, âm thanh, QC, bộ công cụ edit): `references/chuan-san-xuat.md`. Đọc trước khi bắt đầu.
 
