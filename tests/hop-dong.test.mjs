@@ -46,10 +46,10 @@ test('hooks.json gọi đúng file có thật', () => {
   for (const h of Object.values(hooks).flat().flatMap(x => x.hooks)) {
     // Hook đọc lời nhắn phải chạy đồng bộ (kết quả được đưa vào lượt kế tiếp), ngắn và không dùng mạng; còn lại chạy nền.
     if (h.args[0].endsWith('nhan-de.mjs')) {
-      // Báo đề lúc mở phiên: phải đồng bộ để agent thấy ngay; hỏi web tối đa 4 giây, cả hook không quá 8.
+      // Báo đề lúc mở phiên: phải đồng bộ để agent thấy ngay; hỏi web tối đa 6 giây, cả hook không quá 8.
       assert.equal(h.async, false);
       assert.ok(h.timeout <= 8);
-      assert.match(fs.readFileSync(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}', path.join(SKILLS, '..')), 'utf8'), /AbortSignal\.timeout\(4000\)/);
+      assert.match(fs.readFileSync(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}', path.join(SKILLS, '..')), 'utf8'), /AbortSignal\.timeout\(6000\)/);
       assert.deepEqual(Object.keys(hooks).filter(k => hooks[k].some(x => x.hooks.includes(h))), ['SessionStart']);
     } else if (h.args[0].endsWith('doc-loi-nhan.mjs')) {
       assert.equal(h.async, false);
