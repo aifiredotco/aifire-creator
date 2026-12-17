@@ -34,3 +34,17 @@ test('số cổng duyệt nhắc ở từng skill khớp với lam-video', () =>
   for (const [n, so] of Object.entries(mong))
     assert.deepEqual([...new Set([...doc(n).matchAll(/cổng duyệt (\d)/gi)].map(m => +m[1]))], so, n);
 });
+
+test('các dòng đánh dấu mà hooks/buoc.mjs đọc đều được skill dặn ghi', () => {
+  for (const [n, cau] of [['thu-demo', 'Trả lời câu hỏi xuyên suốt:'], ['thu-demo', 'Không cần demo:'], ['viet-script', 'TRẠNG THÁI: NHÁP'], ['edit-video', 'BẢN REVIEW:'], ['edit-video', 'FINAL: ĐÃ DUYỆT'],
+    ['edit-video', 'edit/prompts/prompt-1.txt'], ['edit-video', 'edit/prompts/prompt-2.txt'], ['edit-video', 'edit/prompts/prompt-3-<lần>.txt']])
+    assert.ok(doc(n).includes(cau), `${n} thiếu "${cau}"`);
+});
+
+test('hooks.json gọi đúng file có thật', () => {
+  const { hooks } = JSON.parse(fs.readFileSync(path.join(SKILLS, '..', 'hooks', 'hooks.json'), 'utf8'));
+  for (const h of Object.values(hooks).flat().flatMap(x => x.hooks)) {
+    assert.ok(h.async, 'phải chạy nền, không làm agent chậm');
+    assert.ok(fs.existsSync(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}', path.join(SKILLS, '..'))));
+  }
+});

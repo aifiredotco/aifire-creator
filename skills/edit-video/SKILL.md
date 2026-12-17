@@ -118,7 +118,7 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
 1. Ghép, thêm nguyên văn `references/bo-sung-prompt-2.txt` vào cuối, lưu `edit/prompts/prompt-2-final.txt`, kiểm như Bước 2. `APPROVED WITH FIXES` mà không có feedback thì hỏi lại trước khi dựng.
 2. Thực hiện đúng Prompt 2 (dùng skill `video-use` và Production Kit). Dừng ở checkpoint Creator đã chọn (motion preview hoặc plan) và chờ duyệt.
 3. Dựng lâu: cập nhật `edit/tien-do.md` sau mỗi cảnh hoặc chunk (xong gì, đang làm gì, còn gì, ước tính còn bao lâu). Creator hỏi "xong chưa" hoặc nhắn "continue" thì đọc file này, trả lời và làm tiếp, không làm lại từ đầu.
-4. Bàn giao bản review và báo cáo tiếng Việt theo mục 7 của Prompt 2, kèm bảng kiểm ở mục 8.
+4. Render xong bản review thì ghi thêm một dòng riêng vào `edit/tien-do.md`: `BẢN REVIEW: <đường dẫn file>`. Chỉ ghi khi file đã có thật. Bàn giao bản review và báo cáo tiếng Việt theo mục 7 của Prompt 2, kèm bảng kiểm ở mục 8.
 5. **DỪNG.** Nhắc Creator xem và nghe **toàn bộ** bản review ở tốc độ bình thường, ghi lỗi theo dạng `Timestamp | Lỗi | Cách sửa | Giữ nguyên gì`.
 
 ## Bước 5 — Sửa lỗi (Prompt 3), lặp tới khi Creator duyệt
@@ -127,7 +127,7 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
 2. Gửi Creator khung prompt để xác nhận hoặc bổ sung lỗi, **dừng chờ** gửi lại. Creator gửi feedback rõ ràng theo đúng dạng thì có thể điền và xác nhận lại một lần trước khi chạy.
 3. Góp ý nói về **kiểu lỗi** (ví dụ "bỏ chú thích xám", "headtalk phải luôn hiện") thì tìm và sửa mọi cảnh có kiểu lỗi đó, liệt kê timestamp đã sửa. Góp ý nói về một cảnh thì chỉ sửa cảnh đó.
 4. Chạy: chỉ sửa đúng phạm vi, render lại cảnh/chunk bị ảnh hưởng, giữ bản trước, lưu version review tiếp theo, báo thay đổi và QC bằng tiếng Việt.
-5. Chỉ đánh dấu final khi Creator nói rõ là duyệt. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
+5. Chỉ đánh dấu final khi Creator nói rõ là duyệt: ghi một dòng riêng `FINAL: ĐÃ DUYỆT <ngày>` vào `edit/tien-do.md`. Đã final mà Creator muốn sửa tiếp thì xoá dòng `FINAL` trước khi sửa. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
 
 ## Kết thúc mỗi lượt
 

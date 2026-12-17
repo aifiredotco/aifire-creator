@@ -28,7 +28,6 @@ Plugin giúp Creator đi từ **chọn chủ đề → thử demo → script →
 - **Hai lớp kiểm script trước khi bạn đọc:** máy bắt cụm từ sáo, câu hỏi dồn dập, sai thời lượng, đoạn dựa vào demo chưa có kết quả; rồi một agent khác soát bằng chứng, hook, đoạn thừa, kết luận. Danh sách cụm từ ở `skills/viet-script/references/cum-tu-tranh.txt`, bạn tự thêm bớt được.
 - **Bài học nhanh ngắn hơn:** tối đa 700 từ, đọc ~10 phút. Thực hành nằm luôn ở thẻ demo.
 - **Pain point đúng chủ đề hơn:** comment từ video không nhắc tới tool được tách riêng, không cộng vào số chính.
-- **Ghi thời gian từng bước** vào `Video Projects\thoi-gian.csv` để biết chỗ nào chậm. Không nhớ thì bỏ qua.
 
 Dự án đang làm dở ở bản 0.8: script đã duyệt thì đi tiếp như cũ; script còn nháp thì agent cho thử demo trước rồi mới viết tiếp.
 
@@ -104,6 +103,18 @@ Lưu ý:
 - Mỗi video dùng khoảng 210 trên 10.000 đơn vị miễn phí mỗi ngày, cả team dùng thoải mái.
 - Chưa có key thì agent vẫn làm tiếp bằng nguồn khác và ghi rõ là chưa đọc comment YouTube.
 
+## Trước khi dùng: nối máy với team.aifire.co (làm một lần)
+
+Nối xong thì agent tự báo video đang ở bước nào, đang chờ ai. Bạn không phải điền hay báo cáo gì.
+
+1. Đăng nhập https://team.aifire.co/me, mở mục **Video**, bấm **Nối máy này**, rồi **Copy lệnh**.
+2. Mở PowerShell, dán vào, Enter. Hiện "Đã nối xong" là được.
+3. Mở lại Claude Code.
+
+- **Có gửi:** tên thư mục và tên video, đang ở bước nào, vòng mấy, đang chờ ai, lúc mấy giờ, số lần bạn nhắn agent, hạn đăng, phiên bản plugin.
+- **Không gửi:** footage, lời thoại, script, prompt, nội dung chat, kết quả lệnh, tên file khác, và mọi việc ngoài thư mục `Video Projects`.
+- Mất mạng thì tự xếp hàng, có mạng gửi bù. Chưa nối máy thì agent vẫn làm việc bình thường.
+
 ## Cần cài
 
 Node.js 18+, FFmpeg, Internet.
@@ -126,7 +137,7 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 
 | Skill | Việc |
 |---|---|
-| `lam-video` | Chạy cả dây chuyền, có 6 cổng duyệt; ghi thời gian từng bước vào `Video Projects\thoi-gian.csv` |
+| `lam-video` | Chạy cả dây chuyền, có 6 cổng duyệt |
 | `nghien-cuu-chu-de` | Đề xuất chủ đề bằng số liệu video vượt trội của 8 kênh research (`references/kenh-youtube.md`); hoặc kiểm và chuẩn hóa chủ đề Creator/Leader đưa (mục "Chủ đề có sẵn") |
 | `tim-pain-point` | Đọc comment YouTube (YouTube Data API), lọc seeding, ra `pain-points.md` |
 | `hoc-nhanh` | Bài học nhanh cho Creator về tool/chủ đề mới (`hoc-nhanh.md`), lưu vào thư viện `Video Projects\kien-thuc\` |
@@ -136,6 +147,7 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 | `edit-video` | Agent edit video qua Prompt 1 (cắt headtalk), Prompt 2 (edit), Prompt 3 (sửa lỗi), kèm quy tắc bổ sung `bo-sung-prompt-1.txt`, `bo-sung-prompt-2.txt`; `kiem-tra-headtalk.mjs` kiểm bản cắt; style dựng theo 3 kênh ref style |
 
 **Lịch sử thay đổi**
+- **0.11.0:** tự báo tiến độ về team.aifire.co. Thêm `hooks/`: `hooks.json` (Claude Code tự chạy), `bao-tien-do.mjs` (gửi, xếp hàng khi mất mạng), `buoc.mjs` (suy ra bước từ file). Đổi tên file hay dòng trạng thái ở các skill thì phải sửa `buoc.mjs` và test. `edit/tien-do.md` có thêm hai dòng `BẢN REVIEW:` và `FINAL: ĐÃ DUYỆT`. Bỏ câu hỏi "mất bao lâu" và `thoi-gian.csv`.
 - **0.10.0:** phần edit, theo hồ sơ cắt headtalk V1/V2 và góp ý preview của video Nano Banana 3. Ba prompt gốc giữ nguyên văn; thêm `bo-sung-prompt-1.txt` (chọn take cuối, đủ phần, điểm cắt, định dạng cutlist) và `bo-sung-prompt-2.txt` (người nói luôn hiện, 4 bố cục, không chú thích sản xuất, chất lượng đều, bảng kiểm) ghép vào cuối prompt khi chạy. Thêm `kiem-tra-headtalk.mjs`. `kiem-tra-script.mjs` bắt câu dài dán trùng ở hai chỗ. `chuan-san-xuat.md` bỏ "chọn take trước nếu tốt hơn" và "ẩn PiP". `edit-video` thêm `edit/tien-do.md`, xác nhận đúng bản script đã đọc khi quay, sửa theo kiểu lỗi chứ không chỉ một timestamp. `thu-demo` tạo sẵn thư mục `Demo/`.
 - **0.9.0:** đổi thứ tự thành demo trước, script sau, theo góp ý của Creator khi dùng bản 0.8 cho video Nano Banana 3. Thêm skill `thu-demo` và cổng duyệt 2 (các cổng sau tăng một số, tổng 6). `viet-script` chỉ viết kết quả có trong `ket-qua-demo.md`; thêm `kiem-tra-script.mjs`, `cum-tu-tranh.txt`, `tieu-chi-soat-script.md`. `youtube-comments.mjs` thêm `--chu-de` để tách comment lân cận, câu hỏi không còn tự động tính là vấn đề. `kiem-tra-du-an.mjs` nhận mã đoạn như `[01c]` và dấu `[PENDING…]`, chặn khi footage demo ghi trong `ket-qua-demo.md` không có thật. `hoc-nhanh` tối đa 700 từ; `chuan-bi-quay` dùng lại footage lúc thử demo. Thêm `thoi-gian.csv` và test nối các skill. Phần edit (Prompt 1–3) chưa đổi.
 - **0.8.2:** sửa lỗi 3 script, thêm test. Kiểm footage không còn báo SẴN SÀNG khi edit plan còn asset thiếu (trừ MOTION/TYPO/UI-REBUILD "Cần làm" do agent dựng), khi thiếu FFmpeg, file video hỏng, hoặc headtalk quay dọc cho script 16:9; nhiều file headtalk thì so tổng thời lượng. Quét kênh báo rõ kênh lỗi thay vì tính là "0 video"; sửa cờ quảng cáo. Đọc comment: một video lỗi hoặc hết hạn mức giữa chừng vẫn giữ phần đã tải; key sai hiện hướng dẫn tiếng Việt; không loại câu hỏi lỗi chỉ vì nhắc tên miền như "n8n.io". Sửa các đường dẫn bị hỏng trong README.
