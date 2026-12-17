@@ -22,6 +22,8 @@ const GHI = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const bam = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 12);
 const docJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const tuoi = f => { try { return Date.now() - fs.statSync(f).mtimeMs; } catch { return Infinity; } };
+// Mã sự kiện tính từ chính nội dung: nhiều hook chạy song song cùng gửi một sự kiện thì web chỉ giữ một.
+const maSuKien = s => { const h = crypto.createHash('sha256').update(s).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`; };
 const laThuMuc = d => { try { return fs.statSync(d).isDirectory(); } catch { return false; } };
 // Ghi ra file tạm rồi đổi tên, để không ai đọc phải file mới ghi được một nửa.
 function ghi(f, data) {
@@ -31,11 +33,20 @@ function ghi(f, data) {
   fs.renameSync(tam, f);
 }
 
+// Windows không phân biệt hoa thường: lấy đúng tên trên ổ đĩa, để một thư mục không thành hai video.
+function tenThat(d) {
+  if (d.dir) try {
+    const that = fs.realpathSync.native(d.dir);
+    return { ...d, dir: that, file: d.file && path.join(that, path.relative(d.dir, d.file)) };
+  } catch {}
+  return d;
+}
+
 // Thư mục dự án (hoặc thư mục research) mà thao tác này đụng tới.
 function timDuAn(e, cwd) {
   const t = e.tool_input ?? {};
   const file = t.file_path ?? t.notebook_path ?? t.path;
-  const tach = s => /^(.*?Video Projects)[\\/]+([^\\/]+)/.exec(s);
+  const tach = s => /^(.*?Video Projects)[\\/]+([^\\/]+)/i.exec(s);
   if (typeof file === 'string') {
     const m = tach(path.resolve(cwd, file));
     if (m) return m[2] === '_research' ? { research: GHI.has(e.tool_name) } : { dir: path.join(m[1], m[2]), file: path.resolve(cwd, file), ghi: GHI.has(e.tool_name) };
@@ -43,11 +54,11 @@ function timDuAn(e, cwd) {
   const trong = tach(cwd);
   if (typeof t.command === 'string') {
     // Lệnh có nhiều cách viết đường dẫn (C:\, C:/, /c/): chỉ lấy tên thư mục rồi tìm nó ở những chỗ đã biết.
-    const ten = /Video Projects[\\/]+(\d{4}-\d{2}-\d{2}-[^\\/:*?"'<>|\s]+)/.exec(t.command)?.[1];
+    const ten = /Video Projects[\\/]+(\d{4}-\d{2}-\d{2}-[^\\/:*?"'<>|\s]+)/i.exec(t.command)?.[1];
     const goc = [trong?.[1], path.join(cwd, 'Video Projects'), path.join(os.homedir(), 'Documents', 'AIFire', 'Video Projects')];
     const dir = ten && goc.filter(Boolean).map(g => path.join(g, ten)).find(laThuMuc);
     if (dir) return { dir, ghi: false };
-    if (/Video Projects[\\/]+_research/.test(t.command) && /\.mjs\b/.test(t.command)) return { research: true };
+    if (/Video Projects[\\/]+_research/i.test(t.command) && /\.mjs\b/.test(t.command)) return { research: true };
   }
   return trong && trong[2] !== '_research' ? { dir: path.join(trong[1], trong[2]), ghi: false } : {};
 }
@@ -64,6 +75,7 @@ function dangLam(dir) {
 const KIND = {
   UserPromptSubmit: () => 'agent',
   PostToolUse: () => 'agent',
+  PostToolUseFailure: e => (e.is_interrupt ? 'creator' : 'agent'),
   Stop: e => (e.background_tasks ?? []).some(b => b.status === 'running' && b.type !== 'monitor') ? 'agent' : 'creator',
 };
 
@@ -75,12 +87,27 @@ function xuLy(e, luc) {
   // Báo cáo của việc chạy nền cũng đi qua UserPromptSubmit, không phải Creator nhắn. Chỉ xem chữ đầu, không lưu, không gửi.
   const nhan = e.hook_event_name === 'UserPromptSubmit' && !/^\s*<(task-notification|agent-message|system-reminder)/.test(e.prompt ?? '');
 
+  const suKien = (s, o) => {
+    const project = p.dir && path.basename(p.dir).normalize('NFC');
+    const id = maSuKien([p.phien, project, s.at, s.kind, s.turn].join('|'));
+    ghi(path.join(HANG_DOI, `${s.at}-${id}.json`), { id, at: new Date(s.at).toISOString(), session: p.phien, kind: s.kind, turn: s.turn, step: p.step, round: p.round, project, title: null, due: null, ...o });
+  };
+  // Rời video đang làm: báo agent đã dừng ở đó, nếu không video cũ cứ hiện "agent đang làm".
+  const roi = () => { if ((p.dir || p.research) && p.kind === 'agent') suKien({ at: luc - 1, kind: 'creator', turn: false }); };
+
+  if (p.dir && !laThuMuc(p.dir)) { // thư mục đã bị đổi tên, dời hoặc xoá: không đoán bước nữa
+    roi();
+    Object.assign(p, { dir: null, kind: null });
+    ghi(f, p);
+  }
   const cu = { dir: p.dir, research: p.research };
-  const d = timDuAn(e, cwd);
-  if (d.dir && d.dir !== p.dir && TEN_DU_AN.test(path.basename(d.dir).normalize('NFC')) && path.basename(d.dir).length <= 150 && laThuMuc(d.dir) && (d.ghi || (!p.dir && dangLam(d.dir)))) {
+  const d = tenThat(timDuAn(e, cwd));
+  if (d.dir && d.dir !== p.dir && TEN_DU_AN.test(path.basename(d.dir).normalize('NFC')) && path.basename(d.dir).length <= 150 && laThuMuc(d.dir) && (d.ghi || (!p.dir && !p.research && dangLam(d.dir)))) {
+    roi();
     p.dir = d.dir;
     p.research = false;
   } else if (d.research && (!p.dir || xemBuoc(p.dir).step >= 5)) {
+    if (p.dir) roi();
     // Xong việc của video trước rồi tìm chủ đề mới trong cùng phiên: coi như một phiên khác, để không cộng vào video trước.
     if (p.dir) p.phien = bam(e.session_id + p.dir);
     p.dir = null;
@@ -98,17 +125,13 @@ function xuLy(e, luc) {
 
   const xem = boQua => (p.dir ? xemBuoc(p.dir, boQua) : { step: 1, round: 1, title: null, due: null });
   const { step, round, title, due } = xem();
-  const suKien = (s, o) => ghi(path.join(HANG_DOI, `${s.at}-${crypto.randomUUID()}.json`), {
-    id: crypto.randomUUID(), at: new Date(s.at).toISOString(), session: p.phien, kind: s.kind, turn: s.turn, step, round, ...o,
-    project: p.dir && path.basename(p.dir).normalize('NFC'), title, due,
-  });
   // Những gì xảy ra trước lần ghi này thuộc về bước lúc file đó chưa có.
-  if (moiBiet) for (const s of p.cho) suKien(s, { step: Math.min(step, xem(d.file).step) });
+  if (moiBiet) for (const s of p.cho) suKien(s, { step: Math.min(step, xem(d.file).step), round, title, due });
   p.cho = [];
 
   const nhuCu = p.dir === cu.dir && p.research === cu.research && p.kind === kind && p.step === step && p.round === round;
   if (!nhan && nhuCu && luc - p.luc < PHUT) return;
-  suKien({ at: luc, kind, turn: nhan }, {});
+  suKien({ at: luc, kind, turn: nhan }, { step, round, title, due });
   ghi(f, { ...p, kind, step, round, luc });
 }
 

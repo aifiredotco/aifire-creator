@@ -141,8 +141,8 @@ test('tìm chủ đề khi chưa có thư mục dự án', async t => {
   assert.deepEqual(m.nhan().map(x => [x.project, x.step]), [[null, 1]]);
   const d = m.duAn('2026-12-17-x', { 'de-xuat-chu-de.md': 'x' });
   await m.chay('PostToolUse', ghi(path.join(d, 'de-xuat-chu-de.md')));
-  assert.equal(m.nhan()[1].project, '2026-12-17-x');
-  assert.equal(m.nhan()[1].session, m.nhan()[0].session, 'web dựa vào phiên để gộp hai phần');
+  assert.deepEqual(m.nhan().map(x => [x.project, x.kind]), [[null, 'agent'], [null, 'creator'], ['2026-12-17-x', 'agent']]);
+  assert.equal(m.nhan()[2].session, m.nhan()[0].session, 'web dựa vào phiên để gộp hai phần');
 });
 
 test('tìm chủ đề mới sau khi video trước đã quay: không cộng vào video trước', async t => {
@@ -150,7 +150,8 @@ test('tìm chủ đề mới sau khi video trước đã quay: không cộng và
   const d = m.duAn('2026-12-17-x', { 'Script.txt': 'TRẠNG THÁI: ĐÃ DUYỆT' });
   await m.chay('PostToolUse', ghi(path.join(d, 'Script.txt')));
   await m.chay('PostToolUse', ghi(path.join(m.goc, '_research', '2026-12-18', 'a.md')));
-  const [a, b] = m.nhan();
+  const [a, het, b] = m.nhan();
+  assert.deepEqual([het.project, het.kind, het.session], [a.project, 'creator', a.session]);
   assert.equal(b.project, null);
   assert.notEqual(a.session, b.session);
 });
@@ -215,4 +216,65 @@ test('đầu vào hỏng cũng thoát êm', async t => {
   const m = await may(t);
   await m.chay('PostToolUse', { tool_input: null, cwd: 'Z:/khong/co' });
   await m.chay('Stop', { session_id: undefined });
+});
+
+test('chuyển sang video khác trong cùng phiên: video cũ được báo là agent đã dừng', async t => {
+  const m = await may(t);
+  const a = m.duAn('2026-12-16-a', { ...SCRIPT_NHAP, 'Script.txt': 'TRẠNG THÁI: ĐÃ DUYỆT' }), b = m.duAn('2026-12-17-b', SCRIPT_NHAP);
+  await m.chay('PostToolUse', ghi(path.join(a, 'Script.txt')));
+  await m.chay('Stop');
+  await m.chay('UserPromptSubmit', { prompt: 'giờ làm video B' });
+  await m.chay('PostToolUse', ghi(path.join(b, 'Script.txt')));
+  const cuaA = m.nhan().filter(x => x.project === '2026-12-16-a');
+  assert.deepEqual([cuaA.at(-1).kind, cuaA.at(-1).step], ['creator', 5]);
+  assert.equal(m.nhan().at(-1).project, '2026-12-17-b');
+  // Tìm chủ đề mới từ một video đang dở cũng vậy.
+  await m.chay('PostToolUse', ghi(path.join(a, 'Script.txt')));
+  await m.chay('PostToolUse', ghi(path.join(m.goc, '_research', 'x', 'a.md')));
+  assert.equal(m.nhan().filter(x => x.project === '2026-12-16-a').at(-1).kind, 'creator');
+});
+
+test('đang tìm chủ đề mà đọc video khác để tham khảo: không nhận nhầm sang video đó', async t => {
+  const m = await may(t);
+  const cu = m.duAn('2026-12-16-dang-lam', SCRIPT_NHAP);
+  await m.chay('PostToolUse', ghi(path.join(m.goc, '_research', 'x', 'a.md')));
+  await m.chay('PostToolUse', doc(path.join(cu, 'Script.txt')));
+  await m.chay('Stop');
+  assert.ok(m.nhan().every(x => x.project === null));
+});
+
+test('đọc nhiều file song song khi vừa vào: lời nhắn chỉ được đếm một lần', async t => {
+  const m = await may(t);
+  const d = m.duAn('2026-12-17-x', SCRIPT_NHAP);
+  await m.chay('UserPromptSubmit', { prompt: 'làm tiếp' });
+  await Promise.all(['Script.txt', 'huong-noi-dung.md', 'de-xuat-chu-de.md', 'Script.txt'].map(f => m.chay('PostToolUse', doc(path.join(d, f)))));
+  await m.chay('Stop');
+  assert.equal(new Set(m.nhan().filter(x => x.turn).map(x => x.id)).size, 1);
+});
+
+test('thư mục bị dời đi: không báo video lùi về bước 1', async t => {
+  const m = await may(t);
+  const d = m.duAn('2026-12-17-x', SCRIPT_NHAP);
+  await m.chay('PostToolUse', ghi(path.join(d, 'Script.txt')));
+  fs.renameSync(d, path.join(m.nha, 'luu-tru'));
+  await m.chay('Stop');
+  await m.chay('SessionEnd');
+  assert.deepEqual(m.nhan().map(x => [x.kind, x.step]), [['agent', 4], ['creator', 4]]);
+});
+
+test('lệnh lỗi thì agent vẫn đang làm, bấm Esc giữa chừng thì chờ Creator', async t => {
+  const m = await may(t);
+  const d = m.duAn('2026-12-17-x', SCRIPT_NHAP);
+  await m.chay('PostToolUse', ghi(path.join(d, 'Script.txt')));
+  await m.chay('PermissionRequest', { tool_name: 'Bash' });
+  await m.chay('PostToolUseFailure', { tool_name: 'Bash', error: 'x' });
+  await m.chay('PostToolUseFailure', { tool_name: 'Bash', error: 'x', is_interrupt: true });
+  assert.deepEqual(m.nhan().map(x => x.kind), ['agent', 'creator', 'agent', 'creator']);
+});
+
+test('gõ sai hoa thường vẫn là một video', { skip: process.platform !== 'win32' }, async t => {
+  const m = await may(t);
+  m.duAn('2026-12-17-Nano', SCRIPT_NHAP);
+  await m.chay('PostToolUse', ghi(path.join(m.goc.replace('Video Projects', 'video projects'), '2026-12-17-nano', 'Script.txt')));
+  assert.deepEqual(m.nhan().map(x => x.project), ['2026-12-17-Nano']);
 });

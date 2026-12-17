@@ -42,7 +42,7 @@ export function xemBuoc(dir, boQua = null) {
   return {
     step,
     round: step >= 8 ? Math.max(1, Math.min(99, prompt3)) : 1,
-    title: title?.slice(0, 200) ?? null,
+    title: title ? [...title.replace(/\p{Cc}/gu, '')].slice(0, 100).join('') : null,
     due: han ? `${han[3]}-${han[2].padStart(2, '0')}-${han[1].padStart(2, '0')}` : null,
   };
 }

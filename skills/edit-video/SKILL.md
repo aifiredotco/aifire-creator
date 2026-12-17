@@ -127,7 +127,7 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
 2. Gửi Creator khung prompt để xác nhận hoặc bổ sung lỗi, **dừng chờ** gửi lại. Creator gửi feedback rõ ràng theo đúng dạng thì có thể điền và xác nhận lại một lần trước khi chạy.
 3. Góp ý nói về **kiểu lỗi** (ví dụ "bỏ chú thích xám", "headtalk phải luôn hiện") thì tìm và sửa mọi cảnh có kiểu lỗi đó, liệt kê timestamp đã sửa. Góp ý nói về một cảnh thì chỉ sửa cảnh đó.
 4. Chạy: chỉ sửa đúng phạm vi, render lại cảnh/chunk bị ảnh hưởng, giữ bản trước, lưu version review tiếp theo, báo thay đổi và QC bằng tiếng Việt.
-5. Chỉ đánh dấu final khi Creator nói rõ là duyệt: ghi một dòng riêng `FINAL: ĐÃ DUYỆT <ngày>` vào `edit/tien-do.md`. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
+5. Chỉ đánh dấu final khi Creator nói rõ là duyệt: ghi một dòng riêng `FINAL: ĐÃ DUYỆT <ngày>` vào `edit/tien-do.md`. Đã final mà Creator muốn sửa tiếp thì xoá dòng `FINAL` trước khi sửa. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
 
 ## Kết thúc mỗi lượt
 
