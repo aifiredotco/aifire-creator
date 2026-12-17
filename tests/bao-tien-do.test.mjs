@@ -208,8 +208,17 @@ test('gói gửi đi chỉ có đúng các trường đã hứa', async t => {
   for (const g of m.web.goi) {
     assert.doesNotMatch(g.raw, /BÍ MẬT|Script|Evie|Documents/);
     assert.deepEqual(Object.keys(JSON.parse(g.raw)).sort(), ['events', 'sentAt', 'version']);
-    for (const e of g.events) assert.deepEqual(Object.keys(e).sort(), ['at', 'due', 'id', 'kind', 'project', 'round', 'session', 'step', 'title', 'turn']);
+    for (const e of g.events) assert.deepEqual(Object.keys(e).sort(), ['assignment', 'at', 'due', 'id', 'kind', 'project', 'round', 'session', 'step', 'title', 'turn']);
   }
+});
+
+test('video từ đề Leader giao qua bot: gửi kèm mã đề để web nối video với đề', async t => {
+  const m = await may(t);
+  const d = m.duAn('2026-12-17-de-giao', { ...SCRIPT_NHAP, 'de-xuat-chu-de.md': '## 1. Video X — 70/100\n- Nguồn chủ đề: Leader giao (Mia)\n- Mã đề: gabc12345\n' });
+  await m.chay('PostToolUse', ghi(path.join(d, 'Script.txt')));
+  const events = m.web.goi.flatMap(g => g.events);
+  assert.ok(events.length);
+  for (const e of events) assert.equal(e.assignment, 'gabc12345');
 });
 
 test('đầu vào hỏng cũng thoát êm', async t => {

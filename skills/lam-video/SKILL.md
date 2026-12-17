@@ -20,6 +20,7 @@ Chuẩn sản xuất (thông số video, brand kit, layout headtalk, âm thanh, 
 ## Bước 1 — Research chủ đề
 
 - Creator chưa có chủ đề: làm theo skill `nghien-cuu-chu-de`, ra `_research/<ngày>/de-xuat-chu-de.md`.
+- Leader giao đề qua bot Telegram và Creator đã bấm Nhận đề: lúc mở phiên agent được báo đề kèm mã đề. Làm như chủ đề có sẵn dưới đây, Người giao là người đã giao, và giữ dòng `Mã đề` trong `de-xuat-chu-de.md` (xem skill `nghien-cuu-chu-de`).
 - Creator hoặc Leader đã có chủ đề (gõ "làm video về …", dán link hoặc brief): làm mục "Chủ đề có sẵn" của skill `nghien-cuu-chu-de`. Ra `_research/<ngày>/<slug>/de-xuat-chu-de.md` với đúng một chủ đề, cùng định dạng như khi agent tự tìm, nên mọi bước sau chạy y hệt. Chủ đề Leader giao không bị loại; phần Leader đã chốt (góc, hook, tiêu đề, định dạng) được giữ nguyên tới script.
 - Video là **một bài trong khóa học** (đã có outline khóa): bỏ phần tìm chủ đề. Đọc outline và script các bài trước, rồi viết giáo án bài này theo mẫu `../viet-script/references/prep-mau/L0-giao-an-prep.md` (mục tiêu bài, phương án hook, outline nội dung ↔ demo cần quay, chi tiết phân đoạn, danh sách demo, tài nguyên). Tạo thư mục dự án và lưu giáo án thành `giao-an.md` trong đó; đầu file có dòng `Câu hỏi xuyên suốt: <…>` và `Trạng thái: CHỜ DUYỆT`. Cổng duyệt 1 là Creator duyệt giáo án (đổi thành `ĐÃ DUYỆT <ngày>`). Sau đó vẫn thử demo trước khi viết lời thoại.
 

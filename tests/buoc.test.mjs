@@ -56,10 +56,17 @@ test('vòng sửa lỗi đếm theo số Prompt 3', t => {
   assert.equal(xemBuoc(duAn(t, { ...REVIEW, 'edit/prompts/prompt-3-1.txt': 'x', 'edit/prompts/prompt-3-2.txt': 'x' })).round, 2);
 });
 test('tên và hạn đăng', t => {
-  assert.deepEqual(xemBuoc(duAn(t, DE_XUAT)), { step: 2, round: 1, title: 'Đổi chữ trong ảnh AI', due: '2026-12-20' });
+  assert.deepEqual(xemBuoc(duAn(t, DE_XUAT)), { step: 2, round: 1, title: 'Đổi chữ trong ảnh AI', due: '2026-12-20', assignment: null });
   assert.equal(xemBuoc(duAn(t, SCRIPT)).title, 'Change One Thing');
   assert.equal(xemBuoc(duAn(t, { 'Script.txt': 'TRẠNG THÁI: NHÁP\nChủ đề: Tên tạm\nTiêu đề: <tiêu đề chọn sau demo>\n' })).title, 'Tên tạm');
   assert.equal(xemBuoc(duAn(t, { 'de-xuat-chu-de.md': '- Cần đăng trước: không có\n' })).due, null);
+});
+test('mã đề Leader giao qua bot', t => {
+  const de = s => xemBuoc(duAn(t, { 'de-xuat-chu-de.md': s })).assignment;
+  assert.equal(de('## 1. Video A\n- Nguồn chủ đề: Leader giao (Mia)\n- Mã đề: gabc12345\n'), 'gabc12345');
+  assert.equal(de('- **Mã đề:** `gabc12345`\n'), 'gabc12345');
+  assert.equal(de('- Mã đề: gabc123456\n'), null); // dài hơn 8 ký tự: không phải mã
+  assert.equal(de('- Mã đề: <mã>\n'), null);
 });
 test('bỏ qua một file: biết bước ngay trước khi file đó được ghi', t => {
   const d = duAn(t, DE_XUAT);
