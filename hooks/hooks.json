@@ -1,7 +1,7 @@
 {
   "description": "Tự báo video đang ở bước nào, đang chờ ai về team.aifire.co (xem hooks/bao-tien-do.mjs)",
   "hooks": {
-    "UserPromptSubmit": [{"hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],
+    "UserPromptSubmit": [{"hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/doc-loi-nhan.mjs"],"async":false,"timeout":5},{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],
     "PreToolUse": [{"matcher":"AskUserQuestion|ExitPlanMode","hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],
     "PostToolUse": [{"hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],
     "PostToolUseFailure": [{"hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],

@@ -129,6 +129,8 @@ Chỉ làm khi Creator đã xem bản clean. Nếu Creator chọn `STOP FOR REAP
 4. Chạy: chỉ sửa đúng phạm vi, render lại cảnh/chunk bị ảnh hưởng, giữ bản trước, lưu version review tiếp theo, báo thay đổi và QC bằng tiếng Việt.
 5. Chỉ đánh dấu final khi Creator nói rõ là duyệt: ghi một dòng riêng `FINAL: ĐÃ DUYỆT <ngày>` vào `edit/tien-do.md`. Đã final mà Creator muốn sửa tiếp thì xoá dòng `FINAL` trước khi sửa. Sau đó nhắc Creator điền kết quả 7 ngày sau khi đăng vào `Video Projects/ket-qua-video.csv` (chưa có thì tạo với dòng đầu `ngay_dang,tieu_de,chu_de,link,views,ctr,retention,ghi_chu`).
 
+Khi thấy "Tin từ team" trong ngữ cảnh, làm theo quyết định của Mia: Phương án B thì chuyển sang demo/tool dự phòng; Giảm yêu cầu thì bỏ các phần nên có nhưng không bắt buộc; Cử người hỗ trợ thì chờ người hỗ trợ ở phần đang vướng và vẫn làm tiếp các phần còn lại; Thêm giờ thì cứ làm tiếp như kế hoạch.
+
 ## Kết thúc mỗi lượt
 
 Báo ngắn: đang ở bước nào, file nào vừa tạo, Creator cần làm gì tiếp (điền prompt nào, xem file nào).

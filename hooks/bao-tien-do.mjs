@@ -7,12 +7,14 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { xemBuoc } from './buoc.mjs';
 
 const URL_NHAN = process.env.AIFIRE_TEAM_URL || 'https://team.aifire.co/api/video/events';
 const NHA = path.join(os.homedir(), '.aifire');
 const HANG_DOI = path.join(NHA, 'hang-doi'); // mỗi sự kiện một file: nhiều hook chạy cùng lúc không ghi đè nhau
 const PHIEN = path.join(NHA, 'phien');
+const LOI_NHAN = path.join(NHA, 'loi-nhan.json'); // lời nhắn từ team, hook doc-loi-nhan.mjs đọc
 const LOI = path.join(NHA, 'gui-loi'); // có file này và còn mới: vừa gửi hỏng, chưa thử lại vội
 const PHUT = 60_000, NGAY = 1440 * PHUT;
 const TOI_DA = 2000, MOI_LO = 40;
@@ -143,6 +145,33 @@ function don() {
 }
 const hangDoi = () => (fs.existsSync(HANG_DOI) ? fs.readdirSync(HANG_DOI).filter(n => n.endsWith('.json')).sort() : []);
 
+// Web trả {"ok":true,"notes":[...]}. Bản web cũ trả chữ "ok", hoặc trả gì khác: bỏ qua êm, không đụng file cũ.
+export function luuLoiNhan(body) {
+  try {
+    const notes = JSON.parse(body)?.notes;
+    if (!Array.isArray(notes)) return;
+    const sach = notes
+      .filter(n => n && typeof n.id === 'string' && typeof n.project === 'string' && Number.isInteger(n.step) && typeof n.text === 'string')
+      .slice(0, 20)
+      .map(n => ({ id: n.id, project: n.project, step: n.step, text: n.text.slice(0, 500) }));
+    // Gộp với tin cũ chưa đọc, không ghi đè: lô sau (vd. lúc agent dừng) có thể không còn tin đó nữa.
+    const doc = (f) => { const v = docJson(f); return Array.isArray(v) ? v : []; };
+    const daDoc = new Set(doc(path.join(NHA, 'da-doc.json')));
+    const moi = new Set(sach.map(n => n.id));
+    const cu = doc(LOI_NHAN).filter(n => n && typeof n.id === 'string' && !moi.has(n.id) && !daDoc.has(n.id));
+    ghi(LOI_NHAN, [...sach, ...cu].slice(0, 50));
+  } catch {}
+}
+
+// Video đang làm của phiên này: theo file phiên (hook báo tiến độ ghi), chưa có thì đoán từ thư mục đang đứng.
+export function duAnHienTai(e) {
+  try {
+    const p = docJson(path.join(PHIEN, `${bam(e.session_id)}.json`));
+    const dir = p?.dir ?? tenThat(timDuAn(e, e.cwd || process.cwd())).dir;
+    return dir ? path.basename(dir).normalize('NFC') : null;
+  } catch { return null; }
+}
+
 async function gui(ma) {
   if (tuoi(LOI) < PHUT) return;
   const version = docJson(new URL('../.claude-plugin/plugin.json', import.meta.url))?.version ?? null;
@@ -160,6 +189,7 @@ async function gui(ma) {
           signal: AbortSignal.timeout(8000),
         });
         status = r.status;
+        if (status === 200) luuLoiNhan(await r.text());
       } catch {}
     }
     // 400 và 413: gửi lại cũng không nhận, bỏ lô này. Còn lại (mất mạng, web lỗi, mã sai): giữ nguyên, lần sau gửi bù.
@@ -169,16 +199,31 @@ async function gui(ma) {
   fs.rmSync(LOI, { force: true });
 }
 
-try {
-  const luc = Date.now();
-  let vao = '';
-  for await (const c of process.stdin.setEncoding('utf8')) vao += c;
-  const ma = fs.existsSync(path.join(NHA, 'team-key.txt')) ? fs.readFileSync(path.join(NHA, 'team-key.txt'), 'utf8').replace(/^\ufeff/, '').trim() : '';
-  if (ma) {
-    const e = JSON.parse(vao);
-    if (e.session_id) xuLy(e, luc);
-    if (e.hook_event_name === 'SessionEnd' || e.hook_event_name === 'UserPromptSubmit') don();
-    await gui(ma);
+// Chỉ chạy khi Claude Code gọi thẳng file này; import từ hook khác thì chỉ lấy hàm.
+// Chạy thẳng (từ hooks.json) thì làm việc; được hook khác import thì không. So bằng đường thật, không phân biệt
+// hoa thường trên Windows: Claude Code có thể gọi bằng đường viết khác hoa thường hoặc qua junction.
+export function laFileChinh(argv1 = process.argv[1], me = fileURLToPath(import.meta.url)) {
+  try {
+    const a = fs.realpathSync.native(path.resolve(argv1));
+    const b = fs.realpathSync.native(me);
+    return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+  } catch {
+    return false;
   }
-} catch {}
-process.exitCode = 0;
+}
+
+if (laFileChinh()) {
+  try {
+    const luc = Date.now();
+    let vao = '';
+    for await (const c of process.stdin.setEncoding('utf8')) vao += c;
+    const ma = fs.existsSync(path.join(NHA, 'team-key.txt')) ? fs.readFileSync(path.join(NHA, 'team-key.txt'), 'utf8').replace(/^\ufeff/, '').trim() : '';
+    if (ma) {
+      const e = JSON.parse(vao);
+      if (e.session_id) xuLy(e, luc);
+      if (e.hook_event_name === 'SessionEnd' || e.hook_event_name === 'UserPromptSubmit') don();
+      await gui(ma);
+    }
+  } catch {}
+  process.exitCode = 0;
+}
