@@ -71,6 +71,8 @@ Làm theo skill `edit-video`, theo "AI Fire Creator – Video Editing Prompt Gui
 
 Mỗi lượt chỉ gửi một prompt. Cài môi trường, tải model, dùng API trả phí đều cần Creator đồng ý trước. Không tự đăng video.
 
+Khi thấy "Tin từ team" trong ngữ cảnh, làm theo quyết định của Mia: Phương án B thì chuyển sang demo/tool dự phòng; Giảm yêu cầu thì bỏ các phần nên có nhưng không bắt buộc; Cử người hỗ trợ thì chờ người hỗ trợ ở phần đang vướng và vẫn làm tiếp các phần còn lại; Thêm giờ thì cứ làm tiếp như kế hoạch.
+
 ## Kết thúc mỗi lượt
 
 Báo ngắn: đang ở bước nào, file nào vừa tạo, việc tiếp theo của Creator (điền prompt nào, xem file nào). Không tự đăng, không tải footage lên dịch vụ ngoài, không phát sinh chi phí khi chưa được cho phép.
