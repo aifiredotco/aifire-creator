@@ -154,7 +154,12 @@ export function luuLoiNhan(body) {
       .filter(n => n && typeof n.id === 'string' && typeof n.project === 'string' && Number.isInteger(n.step) && typeof n.text === 'string')
       .slice(0, 20)
       .map(n => ({ id: n.id, project: n.project, step: n.step, text: n.text.slice(0, 500) }));
-    ghi(LOI_NHAN, sach);
+    // Gộp với tin cũ chưa đọc, không ghi đè: lô sau (vd. lúc agent dừng) có thể không còn tin đó nữa.
+    const doc = (f) => { const v = docJson(f); return Array.isArray(v) ? v : []; };
+    const daDoc = new Set(doc(path.join(NHA, 'da-doc.json')));
+    const moi = new Set(sach.map(n => n.id));
+    const cu = doc(LOI_NHAN).filter(n => n && typeof n.id === 'string' && !moi.has(n.id) && !daDoc.has(n.id));
+    ghi(LOI_NHAN, [...sach, ...cu].slice(0, 50));
   } catch {}
 }
 

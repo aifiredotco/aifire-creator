@@ -140,3 +140,18 @@ test('báo tiến độ vẫn chạy khi được gọi bằng đường viết 
   assert.equal(laFileChinh(fileURLToPath(new URL('../hooks/doc-loi-nhan.mjs', import.meta.url)), me), false);
   assert.equal(laFileChinh(undefined, me), false);
 });
+
+test('tin chưa đọc không mất khi lô sau không còn tin đó', async (t) => {
+  const home = tmp(t);
+  process.env.HOME = home; process.env.USERPROFILE = home;
+  const { luuLoiNhan } = await import(new URL('../hooks/bao-tien-do.mjs?gop=' + Date.now(), import.meta.url));
+  const file = path.join(home, '.aifire', 'loi-nhan.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const note = (id) => ({ id, project: 'v', step: 4, text: 't ' + id });
+  luuLoiNhan(JSON.stringify({ ok: true, notes: [note('a:plan_b')] }));
+  luuLoiNhan(JSON.stringify({ ok: true, notes: [] }));
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).map(n => n.id), ['a:plan_b']);
+  fs.writeFileSync(path.join(home, '.aifire', 'da-doc.json'), JSON.stringify(['a:plan_b']));
+  luuLoiNhan(JSON.stringify({ ok: true, notes: [note('b:open')] }));
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).map(n => n.id), ['b:open']);
+});
