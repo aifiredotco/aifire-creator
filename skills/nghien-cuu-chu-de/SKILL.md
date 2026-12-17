@@ -57,6 +57,7 @@ Ghi chú: ...
 1. **Đọc đầu vào.** Lưu nguyên văn vào `<thư mục chủ đề>/brief.md`, bên dưới tách từng trường.
    - Link (video YouTube, bài báo, tweet, docs): mở và tóm tắt sự kiện/tính năng, ngày, nguồn chính thức. Không mở được (X, Reddit thường chặn) thì tìm nguồn khác cùng nội dung hoặc hỏi Creator dán nội dung. Link YouTube: dùng làm video tham chiếu ở bước 2.
    - Không có "Người giao" thì coi là Creator tự tìm.
+   - **Đề giao qua bot Telegram** (lúc mở phiên, agent được báo "Đề bài Leader giao qua bot…" kèm mã đề `g` + 8 ký tự): đầu vào là đề đó, Người giao là người đã giao, hạn đăng lấy theo đề. Ghi `- Mã đề: <mã>` ngay dưới dòng `Nguồn chủ đề` trong `de-xuat-chu-de.md` (và giữ dòng này khi chép sang thư mục dự án) để team.aifire.co nối video với đề. Không có mã thì không ghi dòng này.
    - Chủ đề quá rộng hoặc mơ hồ (ví dụ "làm video về AI agent"): đề xuất 2–3 góc cụ thể để Creator chọn, không tự chọn.
    - **Bắt buộc giữ** = chủ đề Creator/Leader đưa + mọi trường họ đã điền (góc, hook, tiêu đề, người xem, định dạng, ngày cần đăng). Không đổi ý, không "cải thiện". Video YouTube của AI Fire nói tiếng Anh: được dịch góc/hook sang tiếng Anh nhưng phải giữ đúng ý, và ghi nguyên văn gốc ở dòng `Bắt buộc giữ`.
 2. **Kiểm nhanh nhu cầu** (để có bằng chứng và video tham chiếu, không phải để loại chủ đề). Chọn 1–2 cụm từ khóa cụ thể (ví dụ "claude code skills", không dùng "skill" đơn lẻ); dùng cùng các cụm này cho cả hai lệnh.
@@ -99,6 +100,7 @@ Ghi chú: ...
 
 ## 1. <Tên chủ đề / working title học từ tiêu đề các video vượt trội của kênh research> — <điểm>/100
 - Nguồn chủ đề: Agent tìm | Creator tự tìm | Leader giao (<tên nếu có>) — brief gốc: `brief.md` (chỉ khi chủ đề có sẵn)
+- Mã đề: <mã đề giao qua bot, ví dụ gk3x9p2qa> (chỉ khi đề giao qua bot; không có thì bỏ dòng này)
 - Bắt buộc giữ: <góc / hook / tiêu đề / định dạng Creator hoặc Leader đã chốt> | không có
 - Cần đăng trước: <DD/MM/YYYY> — còn <n> ngày — <lý do> — nguồn: <Creator/Leader đưa | agent phát hiện: link chính thức> | không có
 - Video cùng chủ đề (để đọc comment): <video-cung-chu-de.md, hoặc các video vượt trội ở dòng dưới>

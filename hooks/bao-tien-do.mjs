@@ -1,6 +1,7 @@
 // Claude Code tự chạy file này (hooks/hooks.json) để báo video đang ở bước nào, đang chờ ai về team.aifire.co.
 //
-// CHỈ GỬI: tên thư mục và tên video, bước, vòng, đang chờ ai, giờ, có phải Creator vừa nhắn không, hạn đăng, phiên bản plugin.
+// CHỈ GỬI: tên thư mục và tên video, bước, vòng, đang chờ ai, giờ, có phải Creator vừa nhắn không, hạn đăng, mã đề (nếu đề
+// được giao qua bot), phiên bản plugin.
 // KHÔNG gửi: nội dung chat, prompt, script, footage, kết quả lệnh, tên file, và mọi phiên không làm video.
 // Chưa nối máy (không có ~/.aifire/team-key.txt) thì không làm gì. Lỗi gì cũng thoát êm: theo dõi hỏng không được làm dừng việc.
 import crypto from 'node:crypto';
@@ -92,7 +93,7 @@ function xuLy(e, luc) {
   const suKien = (s, o) => {
     const project = p.dir && path.basename(p.dir).normalize('NFC');
     const id = maSuKien([p.phien, project, s.at, s.kind, s.turn].join('|'));
-    ghi(path.join(HANG_DOI, `${s.at}-${id}.json`), { id, at: new Date(s.at).toISOString(), session: p.phien, kind: s.kind, turn: s.turn, step: p.step, round: p.round, project, title: null, due: null, ...o });
+    ghi(path.join(HANG_DOI, `${s.at}-${id}.json`), { id, at: new Date(s.at).toISOString(), session: p.phien, kind: s.kind, turn: s.turn, step: p.step, round: p.round, project, title: null, due: null, assignment: null, ...o });
   };
   // Rời video đang làm: báo agent đã dừng ở đó, nếu không video cũ cứ hiện "agent đang làm".
   const roi = () => { if ((p.dir || p.research) && p.kind === 'agent') suKien({ at: luc - 1, kind: 'creator', turn: false }); };
@@ -125,15 +126,15 @@ function xuLy(e, luc) {
     return;
   }
 
-  const xem = boQua => (p.dir ? xemBuoc(p.dir, boQua) : { step: 1, round: 1, title: null, due: null });
-  const { step, round, title, due } = xem();
+  const xem = boQua => (p.dir ? xemBuoc(p.dir, boQua) : { step: 1, round: 1, title: null, due: null, assignment: null });
+  const { step, round, title, due, assignment } = xem();
   // Những gì xảy ra trước lần ghi này thuộc về bước lúc file đó chưa có.
-  if (moiBiet) for (const s of p.cho) suKien(s, { step: Math.min(step, xem(d.file).step), round, title, due });
+  if (moiBiet) for (const s of p.cho) suKien(s, { step: Math.min(step, xem(d.file).step), round, title, due, assignment });
   p.cho = [];
 
   const nhuCu = p.dir === cu.dir && p.research === cu.research && p.kind === kind && p.step === step && p.round === round;
   if (!nhan && nhuCu && luc - p.luc < PHUT) return;
-  suKien({ at: luc, kind, turn: nhan }, { step, round, title, due });
+  suKien({ at: luc, kind, turn: nhan }, { step, round, title, due, assignment });
   ghi(f, { ...p, kind, step, round, luc });
 }
 

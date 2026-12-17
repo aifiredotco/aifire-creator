@@ -1,6 +1,6 @@
 # AI Fire — Đội Agent cho Creator
 
-**Phiên bản 0.12.0** (17/12/2026) · Repo nội bộ, giữ private.
+**Phiên bản 0.13.0** (17/12/2026) · Repo nội bộ, giữ private.
 
 Plugin Claude giúp Creator đi từ **chọn chủ đề → thử demo → script → quay → video đã edit**. Agent làm phần nghiên cứu, chuẩn bị và **edit video**; bạn quyết định ở các bước in đậm. Agent cũng tự báo tiến độ về https://team.aifire.co, nên bạn không phải viết báo cáo.
 
@@ -26,7 +26,7 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 ### 2. Cài hoặc cập nhật plugin
 
 - Plugin có sẵn trong gói Team của AI Fire. Quản lý đã bật **Sync automatically** thì khi repo có bản mới, máy bạn tự lấy về. **Mở lại Claude Code** sau khi được báo có bản mới.
-- Kiểm tra đang dùng bản nào: trong Claude Code gõ `/plugin`, xem dòng `aifire-creator`. Phải là **0.12.0** trở lên mới nhận được quyết định của Mia.
+- Kiểm tra đang dùng bản nào: trong Claude Code gõ `/plugin`, xem dòng `aifire-creator`. Phải là **0.13.0** trở lên mới nhận được đề Mia giao qua bot (0.12.0 trở lên mới nhận được quyết định của Mia).
 - Vẫn là bản cũ: nhờ quản lý cài lại theo mục **Cài đặt** ở cuối trang.
 
 ### 3. Lưu YouTube API key
@@ -88,6 +88,22 @@ Hướng dẫn kèm hình (làm theo bản cũ: chưa có bước 3–5 và 8–
 
 ---
 
+## Đề Mia giao qua bot Telegram
+
+**Mia giao đề trên Telegram, bạn bấm Nhận đề, agent tự báo đề khi bạn mở Claude.** Không phải gõ mẫu.
+
+1. **Mia** gõ `/giao <đề bài> hạn 20/12` cho bot, chọn người, đọc lại rồi bấm **Gửi**.
+2. **Bạn** nhận tin của bot "Mia giao đề bài…" và bấm **Nhận đề**. Mia được báo là bạn đã nhận.
+3. **Mở một phiên Claude mới** (hoặc gõ `/clear`). Ở câu trả lời đầu tiên, agent báo đề và hỏi có làm luôn không. Đồng ý thì agent làm như [Đã có sẵn chủ đề](#đã-có-sẵn-chủ-đề), tự điền "Người giao" và hạn đăng.
+4. Agent ghi dòng `Mã đề` trong `de-xuat-chu-de.md`. Nhờ dòng này, trên team.aifire.co video hiện nhãn "Mia giao" và tính giờ như mọi video khác.
+
+- Cần: agent **0.13.0** trở lên, đã [nối máy](#4-nối-máy-với-teamaifireco) và [nối Telegram](#5-nối-telegram).
+- Bạn đang làm việc khác thì cứ làm, agent chỉ nhắc một câu. Đề còn đó tới khi bạn bắt đầu (tối đa 14 ngày).
+- Gửi rồi mà sau một ngày làm việc chưa ai bấm Nhận đề, bot nhắc Mia một lần.
+- Mia vẫn có thể giao trực tiếp như trước: bạn dán đề theo mẫu ở mục dưới, ghi "Người giao: Leader (Mia)".
+
+---
+
 ## Đã có sẵn chủ đề
 
 **Bạn hoặc Leader đã có chủ đề? Dán vào, agent làm tiếp đủ các bước như bình thường.**
@@ -137,6 +153,10 @@ Mỗi bước có mức thời gian tối đa (chỉ tính giờ làm, Thứ Hai
 ---
 
 ## Có gì mới
+
+### Bản 0.13 (17/12/2026): nhận đề Mia giao qua bot
+
+Mia giao đề bằng `/giao` trên Telegram, bạn bấm Nhận đề, agent báo đề khi bạn mở Claude. Xem [Đề Mia giao qua bot Telegram](#đề-mia-giao-qua-bot-telegram).
 
 ### Bản 0.12 (17/12/2026): nhận quyết định của Mia
 
@@ -222,6 +242,7 @@ Muốn thêm/bớt kênh research: sửa danh sách `- @handle` trong `skills/ng
 | `edit-video` | Agent edit video qua Prompt 1 (cắt headtalk), Prompt 2 (edit), Prompt 3 (sửa lỗi), kèm quy tắc bổ sung `bo-sung-prompt-1.txt`, `bo-sung-prompt-2.txt`; `kiem-tra-headtalk.mjs` kiểm bản cắt; style dựng theo 3 kênh ref style |
 
 **Lịch sử thay đổi**
+- **0.13.0 (17/12/2026):** nhận đề Leader giao qua bot Telegram. Thêm `hooks/nhan-de.mjs` (SessionStart, đồng bộ, tối đa 8 giây): gửi một lô báo cáo rỗng để nhận danh sách đề đã bấm Nhận đề mà chưa bắt đầu, lưu ở `~/.aifire/de-duoc-giao.json` (mất mạng thì dùng bản lưu chưa quá 3 ngày); không chạy lại sau khi rút gọn hội thoại. `buoc.mjs` đọc dòng `Mã đề: g…` trong `de-xuat-chu-de.md`; `bao-tien-do.mjs` gửi kèm trường `assignment`. `nghien-cuu-chu-de` và `lam-video` thêm dòng Mã đề. 220 test.
 - **0.12.0 (17/12/2026):** nhận lời nhắn từ team: khi một bước quá giờ và khi Mia chọn cách xử lý, agent thấy ở lượt kế tiếp. Thêm `hooks/doc-loi-nhan.mjs` (chạy mỗi lần Creator nhắn, chỉ đọc file trên máy, không dùng mạng, tối đa 5 giây); `bao-tien-do.mjs` lưu lời nhắn web trả về vào `~/.aifire/loi-nhan.json`, **gộp** với tin chưa đọc chứ không ghi đè; tin đã hiện ghi ở `~/.aifire/da-doc.json` để mỗi tin chỉ hiện một lần. `lam-video` và `edit-video` có đoạn "Tin từ team": làm theo quyết định của Mia. Sửa: báo tiến độ vẫn chạy khi Windows gọi hook bằng đường viết khác hoa thường hoặc qua junction (`laFileChinh`). 213 test.
 - **0.11.0:** tự báo tiến độ về team.aifire.co. Thêm `hooks/`: `hooks.json` (Claude Code tự chạy), `bao-tien-do.mjs` (gửi, xếp hàng khi mất mạng), `buoc.mjs` (suy ra bước từ file). Đổi tên file hay dòng trạng thái ở các skill thì phải sửa `buoc.mjs` và test. `edit/tien-do.md` có thêm hai dòng `BẢN REVIEW:` và `FINAL: ĐÃ DUYỆT`. Bỏ câu hỏi "mất bao lâu" và `thoi-gian.csv`.
 - **0.10.0:** phần edit, theo hồ sơ cắt headtalk V1/V2 và góp ý preview của video Nano Banana 3. Ba prompt gốc giữ nguyên văn; thêm `bo-sung-prompt-1.txt` (chọn take cuối, đủ phần, điểm cắt, định dạng cutlist) và `bo-sung-prompt-2.txt` (người nói luôn hiện, 4 bố cục, không chú thích sản xuất, chất lượng đều, bảng kiểm) ghép vào cuối prompt khi chạy. Thêm `kiem-tra-headtalk.mjs`. `kiem-tra-script.mjs` bắt câu dài dán trùng ở hai chỗ. `chuan-san-xuat.md` bỏ "chọn take trước nếu tốt hơn" và "ẩn PiP". `edit-video` thêm `edit/tien-do.md`, xác nhận đúng bản script đã đọc khi quay, sửa theo kiểu lỗi chứ không chỉ một timestamp. `thu-demo` tạo sẵn thư mục `Demo/`.

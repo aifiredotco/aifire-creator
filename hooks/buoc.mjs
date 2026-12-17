@@ -8,6 +8,8 @@ import path from 'node:path';
 const DUYET = /^[\s>*_`#-]*Trạng thái[\s*_`]*:[\s*_`]*ĐÃ DUYỆT/imu;
 // Giống viet-script/scripts/kiem-tra-script.mjs: "Không cần demo dự phòng" không tính.
 const KHONG_DEMO = /^[\s>*_`#-]*(?:\d+[.)]\s*)?(?:Demo:\s*)?[*_`]*Không cần demo[*_`]*[ \t]*(?:[:,.;(–—-]|$)/imu;
+// Đề Leader giao qua bot Telegram (/giao): mã để web nối video với đề. Ghi trong de-xuat-chu-de.md (skill nghien-cuu-chu-de).
+const MA_DE = /^[\s>*_`#-]*Mã đề[\s*_`]*:[\s*_`]*(g[0-9a-z]{8})(?![0-9a-z])/imu;
 const KET_QUA = /^[\s>*_`#-]*Trả lời câu hỏi xuyên suốt[\s*_`]*:[ \t*_`]*[^\s*_`<]/imu;
 
 // boQua: đường dẫn một file coi như chưa có.
@@ -44,5 +46,6 @@ export function xemBuoc(dir, boQua = null) {
     round: step >= 8 ? Math.max(1, Math.min(99, prompt3)) : 1,
     title: title ? [...title.replace(/\p{Cc}/gu, '')].slice(0, 200).join('') : null,
     due: han ? `${han[3]}-${han[2].padStart(2, '0')}-${han[1].padStart(2, '0')}` : null,
+    assignment: deXuat.match(MA_DE)?.[1] ?? null,
   };
 }

@@ -1,6 +1,7 @@
 {
-  "description": "Tự báo video đang ở bước nào, đang chờ ai về team.aifire.co (xem hooks/bao-tien-do.mjs)",
+  "description": "Tự báo video đang ở bước nào, đang chờ ai về team.aifire.co (xem hooks/bao-tien-do.mjs), và báo đề Leader giao qua bot khi mở phiên mới (hooks/nhan-de.mjs)",
   "hooks": {
+    "SessionStart": [{"hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/nhan-de.mjs"],"async":false,"timeout":8}]}],
     "UserPromptSubmit": [{"hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/doc-loi-nhan.mjs"],"async":false,"timeout":5},{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],
     "PreToolUse": [{"matcher":"AskUserQuestion|ExitPlanMode","hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],
     "PostToolUse": [{"hooks":[{"type":"command","command":"node","args":["${CLAUDE_PLUGIN_ROOT}/hooks/bao-tien-do.mjs"],"async":true,"timeout":30}]}],
