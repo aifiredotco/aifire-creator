@@ -1,6 +1,6 @@
 # AI Fire — Đội Agent cho Creator
 
-**Phiên bản 0.14.0** (24/12/2026) · Repo nội bộ, giữ private.
+**Phiên bản 0.15.0** (24/12/2026) · Repo nội bộ, giữ private.
 
 Plugin Claude giúp Creator đi từ **chọn chủ đề → thử demo → script → quay → video đã edit**. Agent làm phần nghiên cứu, chuẩn bị và **edit video**; bạn quyết định ở các bước in đậm. Agent cũng tự báo tiến độ về https://team.aifire.co, nên bạn không phải viết báo cáo.
 
@@ -29,7 +29,7 @@ Bước edit cần thêm skill **`video-use`** trên máy (thường ở `%USERP
 ### 2. Cài hoặc cập nhật plugin
 
 - Plugin có sẵn trong gói Team của AI Fire. Quản lý đã bật **Sync automatically** thì khi repo có bản mới, máy bạn tự lấy về. **Mở lại Claude Code** sau khi được báo có bản mới.
-- Kiểm tra đang dùng bản nào: trong Claude Code gõ `/plugin`, xem dòng `aifire-creator`. Phải là **0.14.0** trở lên mới nhận lại được demo, script bạn làm ở ChatGPT (0.13.0: đề Mia giao qua bot; 0.12.0: quyết định của Mia).
+- Kiểm tra đang dùng bản nào: trong Claude Code gõ `/plugin`, xem dòng `aifire-creator`. Phải là **0.15.0** trở lên mới tìm được use case mới nhất trên X (0.14.0: nhận lại demo, script bạn làm ở ChatGPT; 0.13.0: đề Mia giao qua bot; 0.12.0: quyết định của Mia).
 - Vẫn là bản cũ: nhờ quản lý cài lại theo mục **Cài đặt** ở cuối trang.
 
 ### 3. Lưu YouTube API key
@@ -201,13 +201,21 @@ Mỗi bước có mức thời gian tối đa (chỉ tính giờ làm, Thứ Hai
 
 ## Có gì mới
 
+### Bản 0.15 (24/12/2026): tìm use case trên X đúng và mới hơn
+
+- **Tìm thẳng trên X** bằng trình duyệt bạn đã đăng nhập, thay vì qua web search. Có bài của hôm nay, có lượt xem, comment, thích.
+- **Chỉ lấy việc người dùng thật đã làm** và có kết quả trong bài. Bỏ bài chính thức của hãng, bài giới thiệu, mồi nhấp. Tích xanh không được ưu tiên.
+- **Agent mở từng bài ra đọc** trước khi ghi vào danh sách, để tên use case khớp với bài.
+- **Agent hỏi bạn trước khi mở X** và chỉ đọc khoảng 10 trang, không like, không follow, không đăng. X không thích công cụ tự động; bạn không muốn thì nói "không", agent sẽ đưa link để bạn tự mở.
+- **Đang làm dở một video:** nhắn "tìm lại use case trên X cho video này", agent cập nhật `x-use-case.md`, không làm lại từ đầu.
+
 ### Bản 0.14 (24/12/2026): theo góp ý của Creator sau 2 video
 
 - **Script Base trước khi quay demo:** hook, khung bài, số phút từng phần và những đoạn nói được ngay. Chỗ chờ kết quả demo để trống.
 - **Làm ở ChatGPT thì agent chờ, không dừng.** Xem [Làm demo, script ở ChatGPT](#làm-demo-script-ở-chatgpt).
 - **Demo cần hình đẹp:** tìm kết quả mẫu trước, phân tích, viết prompt gốc theo mẫu, rồi mới sửa chi tiết.
 - **Chặn video dài từ sớm:** một use case chính, chia số phút ngay lúc duyệt hướng; script dài hơn mục tiêu 10% thì agent chỉ đoạn nên cắt trước khi quay.
-- **Use case trên X:** agent tìm qua web, lọc theo ngày đăng, kiểm lại với docs. Thường không có số like, muốn xếp theo độ hot thì bạn mở link xem. Reddit vẫn chặn: thấy bài hay thì dán vào.
+- **Use case trên X:** agent tìm, lọc theo ngày đăng, kiểm lại với docs (bản 0.15 đã đổi cách tìm). Reddit vẫn chặn: thấy bài hay thì dán vào.
 - **Giờ sát thực tế hơn:** duyệt hướng và Script Base tối đa 2 giờ, thử và quay demo tối đa 3 giờ.
 - **Cài giữa chừng vẫn làm tiếp được.** Xem [Đang làm dở mà cài bản mới](#đang-làm-dở-mà-cài-bản-mới).
 
@@ -290,7 +298,7 @@ Muốn thêm/bớt kênh research: sửa danh sách `- @handle` trong `skills/ng
 | Skill | Việc |
 |---|---|
 | `lam-video` | Chạy cả dây chuyền, có 6 cổng duyệt; giao và nhận lại phần Creator làm ở ChatGPT (`references/lam-ngoai.md`) |
-| `nghien-cuu-chu-de` | Đề xuất chủ đề bằng số liệu video vượt trội của 8 kênh research (`references/kenh-youtube.md`), use case trên X (`references/use-case-tren-x.md`, `ngay-bai-x.mjs`); hoặc kiểm và chuẩn hóa chủ đề Creator/Leader đưa (mục "Chủ đề có sẵn") |
+| `nghien-cuu-chu-de` | Đề xuất chủ đề bằng số liệu video vượt trội của 8 kênh research (`references/kenh-youtube.md`), use case trên X (`references/use-case-tren-x.md`, `link-tim-x.mjs`, `doc-trang-x.js`, `ngay-bai-x.mjs`); hoặc kiểm và chuẩn hóa chủ đề Creator/Leader đưa (mục "Chủ đề có sẵn") |
 | `tim-pain-point` | Đọc comment YouTube (YouTube Data API), lọc seeding, ra `pain-points.md` |
 | `hoc-nhanh` | Bài học nhanh cho Creator về tool/chủ đề mới (`hoc-nhanh.md`), lưu vào thư viện `Video Projects\kien-thuc\` |
 | `thu-demo` | Hướng nội dung, Script Base, thẻ demo, bấm thử khả năng, ghi kết quả thật (`huong-noi-dung.md`, `script-base.md`, `the-demo.md`, `ket-qua-demo.md`) |
@@ -308,6 +316,7 @@ Muốn thêm/bớt kênh research: sửa danh sách `- @handle` trong `skills/ng
 | `viec-do.mjs` | Mở phiên mới hoặc `/clear` (đồng bộ, tối đa 5 giây, không dùng mạng) | Báo cho agent video nào đang dở, ở bước nào, có đang chờ dán kết quả từ ChatGPT không |
 
 **Lịch sử thay đổi**
+- **0.15.0 (24/12/2026):** theo góp ý của Creator: use case trên X bị cũ, nghiêng về tài khoản lớn, có mục không khớp bài. Viết lại `use-case-tren-x.md`: tìm thẳng trên X qua trình duyệt (hỏi trước, chỉ đọc, có giới hạn số trang), định nghĩa use case, bắt buộc mở bài trước khi ghi; web search chỉ còn là cách dự phòng. Thêm `link-tim-x.mjs` (dựng link tìm kiếm) và `doc-trang-x.js` (đọc bài đang hiện trên trang).
 - **0.14.0 (24/12/2026):** theo góp ý của Creator về bản 0.10–0.13. Thêm `script-base.md` ở cổng duyệt 2, `lam-ngoai.md` (giao và nhận lại demo, script làm ở ChatGPT, file `ban-giao.md`), bước tìm kết quả mẫu cho demo cần hình đẹp, `use-case-tren-x.md` và `ngay-bai-x.mjs`. `kiem-tra-script.mjs` nhắc khi dài hơn mục tiêu 10% và chỉ đoạn dài nhất. Thêm hook `viec-do.mjs`. `bao-tien-do.mjs`: phiên mới ghi tiếp vào thư mục tìm chủ đề của phiên trước thì dùng tiếp mã phiên cũ, để web không tách thành hai video. Cách suy ra bước trong `buoc.mjs` **không đổi**, nên dự án từ bản cũ giữ đúng bước. Web nới giờ bước 2 và 3 (`steps.ts`).
 - **0.13.0 (17/12/2026):** nhận đề Leader giao qua bot Telegram. Thêm `hooks/nhan-de.mjs` (SessionStart, đồng bộ, cả hook tối đa 8 giây, hỏi web tối đa 6 giây): gửi một lô báo cáo rỗng để nhận danh sách đề đã bấm Nhận đề mà chưa bắt đầu (web trả trong trường `assignments`), lưu ở `~/.aifire/de-duoc-giao.json`. Mất mạng hay quá giờ chờ thì dùng bản lưu chưa quá 3 ngày; web trả lỗi (ví dụ mã máy bị gỡ) thì không nhắc gì. Không chạy lại sau khi rút gọn hội thoại. Đề tối đa 700 ký tự, bỏ «» và <> để không phá khung dữ liệu, có câu dặn agent đây là dữ liệu chứ không phải lệnh. `buoc.mjs` đọc dòng `Mã đề: g…` trong `de-xuat-chu-de.md`; `bao-tien-do.mjs` gửi kèm trường `assignment`. `nghien-cuu-chu-de` và `lam-video` thêm dòng Mã đề. 222 test.
 - **0.12.0 (17/12/2026):** nhận lời nhắn từ team: khi một bước quá giờ và khi Mia chọn cách xử lý, agent thấy ở lượt kế tiếp. Thêm `hooks/doc-loi-nhan.mjs` (chạy mỗi lần Creator nhắn, chỉ đọc file trên máy, không dùng mạng, tối đa 5 giây); `bao-tien-do.mjs` lưu lời nhắn web trả về vào `~/.aifire/loi-nhan.json`, **gộp** với tin chưa đọc chứ không ghi đè; tin đã hiện ghi ở `~/.aifire/da-doc.json` để mỗi tin chỉ hiện một lần. `lam-video` và `edit-video` có đoạn "Tin từ team": làm theo quyết định của Mia. Sửa: báo tiến độ vẫn chạy khi Windows gọi hook bằng đường viết khác hoa thường hoặc qua junction (`laFileChinh`). 213 test.

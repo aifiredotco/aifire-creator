@@ -26,7 +26,7 @@ Hai chế độ:
    - Bỏ qua video gắn cờ "có thể là quảng cáo": lượt xem đến từ tiền quảng cáo, không phải nhu cầu.
    - Script in "Kênh lỗi" thì chạy lại một lần; vẫn lỗi thì ghi rõ trong đề xuất đã quét được bao nhiêu kênh. Kênh lỗi là chưa có dữ liệu, không phải chủ đề không có nhu cầu.
 3. **Tìm thêm tín hiệu** bằng web search: Hacker News (`https://hn.algolia.com/api/v1/search?tags=story&query=<từ khóa>&numericFilters=created_at_i><unix 7 ngày trước>`), changelog và blog chính thức của các tool AI lớn, Google Trends nếu mở được. Nếu có `Documents/AIFire/AIFire-Posts/<hôm nay>/tin-hom-nay.md` (của agent Social), đọc để lấy tin nóng. Reddit chặn truy cập tự động: không cố vượt; Creator thấy bài hay thì dán nội dung vào.
-   - **Use case trên X:** khi đã có danh sách rút gọn, tìm mỗi chủ đề 1 lượt theo `references/use-case-tren-x.md`, để biết người ta đang dùng tool vào việc gì. Creator chọn chủ đề xong mới tìm kỹ.
+   - **Use case trên X:** khi đã có danh sách rút gọn, tìm mỗi chủ đề 1 trang HOT theo `references/use-case-tren-x.md`, để biết người ta đang dùng tool vào việc gì. Creator chọn chủ đề xong mới tìm kỹ.
    - Tin mới: kiểm tra ngày xảy ra sự kiện, ngày đăng, và có nguồn chính thức. Chủ đề gắn với một ngày (ngừng hoạt động, hạn chuyển đổi, sự kiện…): ghi hạn theo mục "Chủ đề có hạn".
    - Viral không đồng nghĩa với tool tốt hay có nhu cầu mua. Đánh giá thêm: audience, pain point, tính mới, ứng dụng thực tế, content gap, khả năng minh họa.
 4. **Research tool/flow cho mỗi chủ đề tiềm năng:**
@@ -114,7 +114,7 @@ Ghi chú: ...
 - Giá trị nhận được: <xem xong làm được gì>
 - Demo dự kiến (tối đa 3): <mỗi demo một dòng, là một bước của việc thật người xem cần làm> — <ĐÃ TEST: link evidence | CHƯA TEST> — bước cuối (tải, xuất, mở ở tool khác): <đã thử | chưa thử>
 - Bằng chứng nhu cầu: <video vượt trội: kênh, tiêu đề, lượt xem, x lần trung vị, link> · <số kênh cùng làm> · <HN, trend…>
-- Use case trên X: <2–3 use case đáng làm nhất, mỗi cái kèm link và ngày đăng> · chi tiết: `x-use-case.md` | chưa thấy bài đáng chú ý | chưa tìm
+- Use case trên X: <2–3 use case đáng làm nhất, mỗi cái kèm link, ngày đăng, lượt xem và comment> · chi tiết: `x-use-case.md` | chưa thấy bài đáng chú ý | chưa tìm
 - Góc khác biệt: <khác gì các video đang có>
 - Nguồn: <docs chính thức, bài gốc>
 - ⚠️ <rủi ro: tool trả phí, tin chưa xác nhận, khó quay…>
