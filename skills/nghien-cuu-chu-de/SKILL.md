@@ -25,7 +25,8 @@ Hai chế độ:
    - Không dùng lượt xem kênh AI Fire hiện tại để chọn góc hay style (kênh chưa viral); chỉ dùng để tránh trùng chủ đề.
    - Bỏ qua video gắn cờ "có thể là quảng cáo": lượt xem đến từ tiền quảng cáo, không phải nhu cầu.
    - Script in "Kênh lỗi" thì chạy lại một lần; vẫn lỗi thì ghi rõ trong đề xuất đã quét được bao nhiêu kênh. Kênh lỗi là chưa có dữ liệu, không phải chủ đề không có nhu cầu.
-3. **Tìm thêm tín hiệu** bằng web search: Hacker News (`https://hn.algolia.com/api/v1/search?tags=story&query=<từ khóa>&numericFilters=created_at_i><unix 7 ngày trước>`), changelog và blog chính thức của các tool AI lớn, Google Trends nếu mở được. Nếu có `Documents/AIFire/AIFire-Posts/<hôm nay>/tin-hom-nay.md` (của agent Social), đọc để lấy tin nóng. Reddit và X thường chặn truy cập tự động: không cố vượt.
+3. **Tìm thêm tín hiệu** bằng web search: Hacker News (`https://hn.algolia.com/api/v1/search?tags=story&query=<từ khóa>&numericFilters=created_at_i><unix 7 ngày trước>`), changelog và blog chính thức của các tool AI lớn, Google Trends nếu mở được. Nếu có `Documents/AIFire/AIFire-Posts/<hôm nay>/tin-hom-nay.md` (của agent Social), đọc để lấy tin nóng. Reddit chặn truy cập tự động: không cố vượt; Creator thấy bài hay thì dán nội dung vào.
+   - **Use case trên X:** khi đã có danh sách rút gọn, tìm mỗi chủ đề 1 lượt theo `references/use-case-tren-x.md`, để biết người ta đang dùng tool vào việc gì. Creator chọn chủ đề xong mới tìm kỹ.
    - Tin mới: kiểm tra ngày xảy ra sự kiện, ngày đăng, và có nguồn chính thức. Chủ đề gắn với một ngày (ngừng hoạt động, hạn chuyển đổi, sự kiện…): ghi hạn theo mục "Chủ đề có hạn".
    - Viral không đồng nghĩa với tool tốt hay có nhu cầu mua. Đánh giá thêm: audience, pain point, tính mới, ứng dụng thực tế, content gap, khả năng minh họa.
 4. **Research tool/flow cho mỗi chủ đề tiềm năng:**
@@ -55,7 +56,7 @@ Ghi chú: ...
 **Thư mục làm việc** của chế độ này: `<HOME>/Documents/AIFire/Video Projects/_research/<YYYY-MM-DD>/<slug>/` (gọi là `<thư mục chủ đề>`; `<HOME>` là thư mục người dùng, ví dụ `C:/Users/<tên>`). `<slug>`: 3–6 từ tiếng Anh hoặc tiếng Việt bỏ dấu, chữ thường, nối bằng gạch ngang (ví dụ `claude-code-skills-quy-trinh`). Mọi file của chủ đề này nằm trong thư mục đó, không đụng file của chế độ tìm chủ đề cùng ngày. Luôn dùng đường dẫn đầy đủ trong lệnh.
 
 1. **Đọc đầu vào.** Lưu nguyên văn vào `<thư mục chủ đề>/brief.md`, bên dưới tách từng trường.
-   - Link (video YouTube, bài báo, tweet, docs): mở và tóm tắt sự kiện/tính năng, ngày, nguồn chính thức. Không mở được (X, Reddit thường chặn) thì tìm nguồn khác cùng nội dung hoặc hỏi Creator dán nội dung. Link YouTube: dùng làm video tham chiếu ở bước 2.
+   - Link (video YouTube, bài báo, tweet, docs): mở và tóm tắt sự kiện/tính năng, ngày, nguồn chính thức. Không mở được (link X, Reddit thường không mở thẳng được) thì tìm nguồn khác cùng nội dung hoặc hỏi Creator dán nội dung. Link YouTube: dùng làm video tham chiếu ở bước 2.
    - Không có "Người giao" thì coi là Creator tự tìm.
    - **Đề giao qua bot Telegram** (lúc mở phiên, agent được báo "Đề bài Leader giao qua bot…" kèm mã đề `g` + 8 ký tự): đầu vào là đề đó, Người giao là người đã giao, hạn đăng lấy theo đề. Ghi `- Mã đề: <mã>` ngay dưới dòng `Nguồn chủ đề` trong `de-xuat-chu-de.md` (và giữ dòng này khi chép sang thư mục dự án) để team.aifire.co nối video với đề. Không có mã thì không ghi dòng này.
    - Chủ đề quá rộng hoặc mơ hồ (ví dụ "làm video về AI agent"): đề xuất 2–3 góc cụ thể để Creator chọn, không tự chọn.
@@ -71,6 +72,7 @@ Ghi chú: ...
      node "<thư mục skill tim-pain-point>/scripts/youtube-comments.mjs" --chi-tim --query "<cụm 1>" [--query "<cụm 2>"] [--video "<link YouTube trong brief>"] --max-videos 10 --months 6 --out "<thư mục chủ đề>/video-cung-chu-de.json"
      ```
      Chỉ thêm `--video` khi brief có link YouTube. Kết quả giữ thứ tự liên quan của YouTube, gồm cả video dài trên 20 phút. Ra `video-cung-chu-de.md`: lượt xem, lượt xem/ngày, lượt xem/người đăng ký (≥ 1x là chủ đề kéo được người ngoài kênh), số comment. Đánh dấu video lạc đề; bước tìm pain point dùng các video đúng chủ đề. Mặc định chỉ lấy video tiếng Anh; muốn xem cả đối thủ tiếng Việt thì chạy thêm với `--lang any` và ghi riêng. Chưa có key thì bỏ qua và ghi rõ.
+   - Use case đang được chia sẻ trên X: làm theo `references/use-case-tren-x.md`, ghi `<thư mục chủ đề>/x-use-case.md`.
    - Hacker News 30 ngày (`numericFilters=created_at_i><unix 30 ngày trước>`, URL như bước 3 của chế độ tìm chủ đề), changelog/blog chính thức, tin của agent Social.
    - **Trùng chủ đề AI Fire:** đọc `Video Projects/ket-qua-video.csv` nếu có; rồi tạo file tạm chỉ có dòng `- @aifire_academy.official` và chạy `youtube-outliers.mjs` với file đó, `--days 30 --match` cùng cụm từ khóa (miễn phí). Không kiểm được thì ghi "chưa kiểm được trùng chủ đề".
    - **Hạn thời gian:** xem mục "Chủ đề có hạn" bên dưới.
@@ -112,6 +114,7 @@ Ghi chú: ...
 - Giá trị nhận được: <xem xong làm được gì>
 - Demo dự kiến (tối đa 3): <mỗi demo một dòng, là một bước của việc thật người xem cần làm> — <ĐÃ TEST: link evidence | CHƯA TEST> — bước cuối (tải, xuất, mở ở tool khác): <đã thử | chưa thử>
 - Bằng chứng nhu cầu: <video vượt trội: kênh, tiêu đề, lượt xem, x lần trung vị, link> · <số kênh cùng làm> · <HN, trend…>
+- Use case trên X: <2–3 use case đáng làm nhất, mỗi cái kèm link và ngày đăng> · chi tiết: `x-use-case.md` | chưa thấy bài đáng chú ý | chưa tìm
 - Góc khác biệt: <khác gì các video đang có>
 - Nguồn: <docs chính thức, bài gốc>
 - ⚠️ <rủi ro: tool trả phí, tin chưa xác nhận, khó quay…>
@@ -125,6 +128,7 @@ Ghi chú: ...
 ## Quy tắc
 
 - Không bịa số liệu. Mọi con số lượt xem phải có trong `youtube.json` hoặc nguồn có link.
+- Bài trên X chỉ cho biết người ta đang quan tâm gì. Không ghi "hot", "viral" khi chưa thấy số like thật, không lấy lời khoe trong bài làm kết quả của tool.
 - Lượt xem cao chứng minh **nhu cầu** của chủ đề, không chứng minh tool đó tốt. Đánh giá tool bằng docs và chạy thử.
 - Ưu tiên góc nhìn mới hơn chủ đề chung chung. Ví dụ: thay vì "How to Use Claude Code", chọn "Why Your AI Videos Still Look Amateur" và minh họa bằng before/after thật.
 - Không làm 2 chủ đề quá giống video AI Fire đã đăng trong 30 ngày (xem `ket-qua-video.csv`).

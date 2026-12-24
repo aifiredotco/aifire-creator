@@ -17,7 +17,8 @@ Làm việc trong thư mục dự án `Documents/AIFire/Video Projects/<YYYY-MM-
   Demo-Asset-Checklist.md
   Shot-List.md          # hướng dẫn quay (skill này viết)
   research.md
-  huong-noi-dung.md, the-demo.md, ket-qua-demo.md   # từ skill thu-demo
+  huong-noi-dung.md, script-base.md, the-demo.md, ket-qua-demo.md   # từ skill thu-demo
+  ban-giao.md, ban-giao-nguyen-van.md   # chỉ có khi Creator làm demo/script ở ChatGPT
   soat-script.md        # kết quả soát độc lập
   Demo/                 # quay màn hình, screenshot, prompt/response nguyên văn
   Assets/               # logo, hình ảnh, B-roll, SFX… kèm Assets/nguon-asset.md

@@ -19,7 +19,7 @@ const LOI_NHAN = path.join(NHA, 'loi-nhan.json'); // lời nhắn từ team, hoo
 const LOI = path.join(NHA, 'gui-loi'); // có file này và còn mới: vừa gửi hỏng, chưa thử lại vội
 const PHUT = 60_000, NGAY = 1440 * PHUT;
 const TOI_DA = 2000, MOI_LO = 40;
-const TEN_DU_AN = /^\d{4}-\d{2}-\d{2}-[^\\/:*?"<>|\p{Cc}]+$/u;
+export const TEN_DU_AN = /^\d{4}-\d{2}-\d{2}-[^\\/:*?"<>|\p{Cc}]+$/u;
 const GHI = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 
 const bam = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 12);
@@ -52,7 +52,7 @@ function timDuAn(e, cwd) {
   const tach = s => /^(.*?Video Projects)[\\/]+([^\\/]+)/i.exec(s);
   if (typeof file === 'string') {
     const m = tach(path.resolve(cwd, file));
-    if (m) return m[2] === '_research' ? { research: GHI.has(e.tool_name) } : { dir: path.join(m[1], m[2]), file: path.resolve(cwd, file), ghi: GHI.has(e.tool_name) };
+    if (m) return m[2] === '_research' ? { research: GHI.has(e.tool_name), thuMuc: path.dirname(path.resolve(cwd, file)) } : { dir: path.join(m[1], m[2]), file: path.resolve(cwd, file), ghi: GHI.has(e.tool_name) };
   }
   const trong = tach(cwd);
   if (typeof t.command === 'string') {
@@ -64,6 +64,19 @@ function timDuAn(e, cwd) {
     if (/Video Projects[\\/]+_research/i.test(t.command) && /\.mjs\b/.test(t.command)) return { research: true };
   }
   return trong && trong[2] !== '_research' ? { dir: path.join(trong[1], trong[2]), ghi: false } : {};
+}
+
+// Mở phiên mới (vd. sau khi cài bản mới) rồi ghi tiếp vào thư mục tìm chủ đề của phiên trước: vẫn là một lần tìm, nên
+// dùng tiếp mã phiên đó. Không thì web coi là hai lần tìm, và thời gian đã làm bị tách khỏi video.
+function phienTimTruoc(thuMuc, phien, luc) {
+  let cu = Infinity;
+  for (const n of fs.readdirSync(thuMuc)) {
+    const s = fs.statSync(path.join(thuMuc, n));
+    if (s.isFile()) cu = Math.min(cu, s.birthtimeMs || Infinity, s.mtimeMs);
+  }
+  return (fs.existsSync(PHIEN) ? fs.readdirSync(PHIEN) : []).map(n => docJson(path.join(PHIEN, n)))
+    .filter(q => q?.research && !q.dir && q.phien !== phien && luc - q.luc < 3 * NGAY && cu <= q.luc + PHUT)
+    .sort((a, b) => b.luc - a.luc)[0]?.phien ?? null;
 }
 
 // Mới đọc thì chưa chắc đang làm video đó: chỉ nhận khi video chưa xong và có file mới sửa trong 7 ngày.
@@ -113,6 +126,7 @@ function xuLy(e, luc) {
     if (p.dir) roi();
     // Xong việc của video trước rồi tìm chủ đề mới trong cùng phiên: coi như một phiên khác, để không cộng vào video trước.
     if (p.dir) p.phien = bam(e.session_id + p.dir);
+    else if (!p.research && d.thuMuc) try { p.phien = phienTimTruoc(d.thuMuc, p.phien, luc) ?? p.phien; } catch {}
     p.dir = null;
     p.research = true;
   }

@@ -53,8 +53,8 @@ if (fs.existsSync(P('Script.txt'))) {
   if (m) estSec = +m[1] * 60 + +m[2];
   const spoken = s.split(/\r?\n/).filter(l => l.trim() && !/^(TRẠNG THÁI|Chủ đề|Tiêu đề|Định dạng|Thời lượng|Ghi chú)/.test(l) && !CODE.test(l));
   words = spoken.join(' ').split(/\s+/).filter(Boolean).length;
-  const untested = (s.match(/\[(CHƯA TEST|PENDING)[^\]]*\]/gi) || []).length;
-  if (untested) block(`Script còn ${untested} chỗ [CHƯA TEST] hoặc [PENDING…]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);
+  const untested = (s.match(/\[(CHƯA TEST|PENDING|CHỜ DEMO)[^\]]*\]/gi) || []).length;
+  if (untested) block(`Script còn ${untested} chỗ [CHƯA TEST], [CHỜ DEMO…] hoặc [PENDING…]. Phải bổ sung kết quả thật hoặc bỏ câu đó.`);
 } else miss.push('Script.txt');
 
 // 2. Edit plan

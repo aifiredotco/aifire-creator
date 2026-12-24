@@ -10,8 +10,8 @@ const dong = (ma, visual, asset) => `| ${ma} | 0:00–0:10 | "x" | ${visual} | m
 const script = (loi, { muc = '[04] DEMO', dau = [] } = {}) =>
   ['TRẠNG THÁI: NHÁP', 'Chủ đề: X', 'Định dạng: video dài 16:9', ...dau, '', muc, loi, ''].join('\n');
 const ketQua = (kq = 'ĐẠT', dung = 'đoạn [04]') => `# Kết quả demo\n\n## Demo 1 — Đổi màu\nKết quả: ${kq}\nSố lần thử: 1\nDùng vào video: ${dung}\n`;
-// n từ, câu 10 từ, câu kề nhau không mở cùng một từ.
-const tu = n => Array.from({ length: n / 10 }, (_, i) => `${['We', 'They', 'Now'][i % 3]} open file ${i} and check the new colors with care.`).join(' ');
+// khoảng n từ, câu 11 từ, câu kề nhau không mở cùng một từ.
+const tu = n => Array.from({ length: Math.round(n / 11) }, (_, i) => `${['We', 'They', 'Now'][i % 3]} open file ${i} and check the new colors with care.`).join(' ');
 
 function kiem(t, { s = script(tu(1690)), plan = dong('[04]', 'SCREEN', 'Demo 1'), kq = ketQua(), huong = null, giaoAn = null } = {}) {
   const cwd = tmp(t), d = path.join(cwd, 'du-an');
@@ -67,6 +67,12 @@ test('3 câu hỏi: không nhắc', t => khongLoi(kiem(t, { s: them('Is it red? 
 test('em dash: nhắc', t => nenSua(kiem(t, { s: them('The color — our main one — stays.') }), /em dash/));
 
 test('quá ngắn so với mục tiêu: nhắc', t => nenSua(kiem(t, { s: script(tu(1000)) }), /thời lượng/i));
+test('dài quá mục tiêu 10%: nhắc cắt, chỉ ra đoạn dài nhất', t => {
+  const s = script(`${tu(1200)}\n\n[05] DEMO 2\n${tu(800).replaceAll('file', 'page')}`);
+  nenSua(kiem(t, { s }), /dài hơn mục tiêu 1:5\d.*\[04\] 7:0\d, \[05\] 4:4\d/);
+});
+test('dài hơn mục tiêu dưới 10%: không nhắc', t => khongLoi(kiem(t, { s: script(tu(1840)) })));
+test('còn dấu [CHỜ DEMO 1: ...] từ Script Base: chặn', t => phaiSua(kiem(t, { s: them('The result was [CHỜ DEMO 1: nhanh hơn bao nhiêu].') }), /\[04\].*CHỜ DEMO 1/));
 test('thời gian demo được cộng vào', t =>
   khongLoi(kiem(t, { s: script(tu(1000), { dau: ['Thời lượng mục tiêu: 10:00', 'Thời lượng ước tính: 9:55 (lời thoại 1000 từ ≈ 5:55 + demo 4:00)'] }) })));
 test('mục tiêu riêng thay cho 10 phút', t => khongLoi(kiem(t, { s: script(tu(1000), { dau: ['Thời lượng mục tiêu: 6:00'] }) })));

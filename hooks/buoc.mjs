@@ -1,7 +1,8 @@
 // Video đang ở bước nào: nhìn file trong thư mục dự án. Bước hiện tại là bước đầu tiên chưa có dấu hiệu xong.
 // Danh sách bước trên web: subscription-manager, src/modules/video/domain/steps.ts. Đổi một bên thì đổi cả hai.
-//   1 chọn chủ đề · 2 duyệt hướng và thẻ demo · 3 thử demo · 4 chốt script · 5 quay headtalk
+//   1 chọn chủ đề · 2 duyệt hướng, Script Base và thẻ demo · 3 thử demo · 4 chốt script · 5 quay headtalk
 //   6 cắt headtalk · 7 dựng video · 8 sửa lỗi · 9 final đã duyệt
+// script-base.md và ban-giao.md KHÔNG quyết định bước: dự án làm từ bản cũ không có hai file này vẫn đi tiếp bình thường.
 import fs from 'node:fs';
 import path from 'node:path';
 
