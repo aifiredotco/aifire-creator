@@ -43,6 +43,10 @@ const bang = [
   ['dự án bản 0.8: chỉ có script đã chốt', { 'Script.txt': 'TRẠNG THÁI: ĐÃ DUYỆT\n' }, 5],
   ['bài khóa học chờ duyệt giáo án', { 'giao-an.md': 'Trạng thái: CHỜ DUYỆT\n' }, 2],
   ['bài khóa học đã duyệt giáo án', { 'giao-an.md': 'Trạng thái: ĐÃ DUYỆT 14/12\n' }, 3],
+  ['Script Base chưa làm đổi bước', { ...DE_XUAT, 'script-base.md': 'x' }, 2],
+  ['đang làm ở ChatGPT: vẫn chờ ở bước demo', { ...DUYET, 'script-base.md': 'x', 'ban-giao.md': 'x' }, 3],
+  ['dán lại kết quả demo, chưa có script', { ...DEMO, 'ban-giao.md': 'x' }, 4],
+  ['dán lại cả script đã chốt', { ...SCRIPT, 'ban-giao.md': 'x', 'ban-giao-nguyen-van.md': 'x' }, 5],
   ['script mở lại sau khi đã gửi Prompt 1', { ...P1, 'Script.txt': 'TRẠNG THÁI: NHÁP\n' }, 4],
 ];
 for (const [ten, files, step] of bang) test(`bước: ${ten}`, t => assert.equal(xemBuoc(duAn(t, files)).step, step));

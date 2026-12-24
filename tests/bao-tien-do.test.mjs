@@ -145,6 +145,34 @@ test('tìm chủ đề khi chưa có thư mục dự án', async t => {
   assert.equal(m.nhan()[2].session, m.nhan()[0].session, 'web dựa vào phiên để gộp hai phần');
 });
 
+const TIM = m => path.join(m.goc, '_research', '2026-12-24', 'de-xuat-chu-de.md');
+test('cài bản mới giữa lúc tìm chủ đề: phiên mới ghi tiếp vào cùng thư mục thì vẫn là một lần tìm', async t => {
+  const m = await may(t);
+  const f = TIM(m);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, 'x');
+  await m.chay('PostToolUse', ghi(f));
+  await m.chay('SessionEnd');
+  await m.chay('UserPromptSubmit', { session_id: 'phien-2', prompt: 'làm tiếp' });
+  await m.chay('PostToolUse', { session_id: 'phien-2', ...ghi(f) });
+  const d = m.duAn('2026-12-24-x', { 'de-xuat-chu-de.md': 'x' });
+  await m.chay('PostToolUse', { session_id: 'phien-2', ...ghi(path.join(d, 'de-xuat-chu-de.md')) });
+  assert.equal(new Set(m.nhan().map(x => x.session)).size, 1);
+  assert.equal(m.nhan().at(-1).project, '2026-12-24-x');
+});
+test('tìm chủ đề khác ở thư mục khác: là lần tìm mới', async t => {
+  const m = await may(t);
+  const f = TIM(m), g = path.join(m.goc, '_research', '2026-12-24', 'chu-de-b', 'brief.md');
+  for (const x of [f, g]) fs.mkdirSync(path.dirname(x), { recursive: true });
+  fs.writeFileSync(f, 'x');
+  await m.chay('PostToolUse', ghi(f));
+  const file = fs.readdirSync(path.join(m.nha, '.aifire', 'phien')).map(n => path.join(m.nha, '.aifire', 'phien', n))[0];
+  fs.writeFileSync(file, JSON.stringify({ ...docJson(file), luc: Date.now() - 3_600_000 })); // phiên cũ dừng một giờ trước
+  fs.writeFileSync(g, 'x');
+  await m.chay('PostToolUse', { session_id: 'phien-2', ...ghi(g) });
+  assert.equal(new Set(m.nhan().map(x => x.session)).size, 2);
+});
+
 test('tìm chủ đề mới sau khi video trước đã quay: không cộng vào video trước', async t => {
   const m = await may(t);
   const d = m.duAn('2026-12-17-x', { 'Script.txt': 'TRẠNG THÁI: ĐÃ DUYỆT' });

@@ -40,7 +40,7 @@ Mục đích: script mở bằng đúng nỗi đau người xem đang gặp, và
 6. **Bổ sung nguồn ngoài YouTube** (để không lệch theo khán giả vài kênh):
    - Hacker News: `https://hn.algolia.com/api/v1/search?tags=comment&query=<từ khóa>`.
    - Diễn đàn, GitHub issues, Discord công khai, trang community chính thức của tool (lỗi hay gặp và cách sửa chính thức).
-   - Reddit: chỉ đọc qua kết quả web search. Reddit và X thường chặn truy cập tự động: không cố vượt.
+   - Reddit chặn truy cập tự động: không cố vượt, Creator có bài hay thì dán vào. X: tìm qua web search giới hạn `x.com` (cách tìm ở `../nghien-cuu-chu-de/references/use-case-tren-x.md`), dùng để biết người ta vướng gì, không cộng vào số comment đã đếm.
 
 7. **Gom thành pain point.** Mỗi pain point là một vấn đề cụ thể mà video có thể giải quyết (không phải "AI khó dùng"):
    - Đếm số comment nhắc tới và tổng like. Chỉ ghi con số đã đếm thật, và **chỉ đếm từ video đúng chủ đề**. Ý lấy từ nhóm "Lân cận" thì ghi rõ "lân cận" và không xếp trên pain point đúng chủ đề.

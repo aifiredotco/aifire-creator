@@ -41,6 +41,13 @@ test('các dòng đánh dấu mà hooks/buoc.mjs đọc đều được skill d�
     assert.ok(doc(n).includes(cau), `${n} thiếu "${cau}"`);
 });
 
+test('Creator làm ở ChatGPT: các skill cùng trỏ về một hướng dẫn, và hướng dẫn dặn đủ dòng để web chuyển bước', () => {
+  for (const n of ['lam-video', 'thu-demo', 'viet-script']) assert.ok(doc(n).includes('references/lam-ngoai.md'), n);
+  const s = fs.readFileSync(path.join(SKILLS, 'lam-video', 'references', 'lam-ngoai.md'), 'utf8');
+  for (const cau of ['ban-giao.md', 'ket-qua-demo.md', 'Trả lời câu hỏi xuyên suốt:', 'TRẠNG THÁI: ĐÃ DUYỆT', 'Editing_Notes.md', 'kiem-tra-script.mjs']) assert.ok(s.includes(cau), cau);
+  assert.ok(doc('thu-demo').includes('script-base.md'));
+});
+
 test('hooks.json gọi đúng file có thật', () => {
   const { hooks } = JSON.parse(fs.readFileSync(path.join(SKILLS, '..', 'hooks', 'hooks.json'), 'utf8'));
   for (const h of Object.values(hooks).flat().flatMap(x => x.hooks)) {
@@ -51,7 +58,7 @@ test('hooks.json gọi đúng file có thật', () => {
       assert.ok(h.timeout <= 8);
       assert.match(fs.readFileSync(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}', path.join(SKILLS, '..')), 'utf8'), /AbortSignal\.timeout\(6000\)/);
       assert.deepEqual(Object.keys(hooks).filter(k => hooks[k].some(x => x.hooks.includes(h))), ['SessionStart']);
-    } else if (h.args[0].endsWith('doc-loi-nhan.mjs')) {
+    } else if (/(doc-loi-nhan|viec-do)\.mjs$/.test(h.args[0])) {
       assert.equal(h.async, false);
       assert.ok(h.timeout <= 5);
       assert.ok(!/fetch|https?:|node:(net|http|https|dgram|tls)/.test(fs.readFileSync(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}', path.join(SKILLS, '..')), 'utf8').replace(/\/\/.*$/gm, '')), 'không được dùng mạng');

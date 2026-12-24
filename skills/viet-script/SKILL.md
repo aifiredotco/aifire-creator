@@ -1,12 +1,15 @@
 ---
 name: viet-script
-description: Viết script video cho Creator của AI Fire từ kết quả demo thật (ket-qua-demo.md) và hướng nội dung đã duyệt (mạch Hook → vấn đề → nội dung/demo → kết quả → takeaway/CTA, giọng casual, chỉ dùng kết quả thật, lồng giải pháp cho các pain point thật của người xem), ước lượng thời lượng, và lên edit plan cho từng đoạn (headtalk, B-roll, quay màn hình, typography, motion, before/after) cùng checklist demo/asset; kiểm bằng script và nhờ một agent khác soát trước khi đưa Creator. Dùng khi Creator cần "viết script", "lên kịch bản", "edit direction", "edit plan", hoặc khi skill lam-video gọi tới.
+description: Viết script video cho Creator của AI Fire từ kết quả demo thật (ket-qua-demo.md) và hướng nội dung đã duyệt (mạch Hook → vấn đề → nội dung/demo → kết quả → takeaway/CTA, giọng casual, chỉ dùng kết quả thật, lồng giải pháp cho các pain point thật của người xem), ước lượng thời lượng, và lên edit plan cho từng đoạn (headtalk, B-roll, quay màn hình, typography, motion, before/after) cùng checklist demo/asset; kiểm bằng script và nhờ một agent khác soát trước khi đưa Creator. Cũng nhận script Creator đã viết ở ChatGPT để kiểm và lên edit plan, không viết lại. Dùng khi Creator cần "viết script", "lên kịch bản", "edit direction", "edit plan", hoặc khi skill lam-video gọi tới.
 ---
 
 # Viết script và edit plan
 
+**Creator dán script đã viết ở ngoài (ChatGPT)?** Không viết script mới. Làm theo `../lam-video/references/lam-ngoai.md`, phần B; chỉ dùng skill này cho format file, edit plan và bước kiểm.
+
 Đầu vào trong thư mục dự án:
 - `huong-noi-dung.md` và `ket-qua-demo.md` (từ skill `thu-demo`). **Chưa có thì dừng, chạy `thu-demo` trước**, kể cả dự án cũ còn script nháp. Ngoại lệ: `huong-noi-dung.md` ghi `Không cần demo` thì không cần `ket-qua-demo.md`; bài khóa học dùng giáo án đã duyệt (`giao-an.md`) thay `huong-noi-dung.md`.
+- `script-base.md` (từ `thu-demo`; dự án cũ không có thì bỏ qua): hook, khung bài và số phút Creator đã duyệt. Viết tiếp từ đây, thay mọi `[CHỜ DEMO …]` bằng kết quả thật. Kết quả khác dự kiến thì được đổi khung, nói rõ đã đổi gì ở cổng duyệt 3.
 - `pain-points.md` (từ `tim-pain-point`; chưa có thì chạy trước, trừ khi Creator bảo bỏ qua hoặc `giao-an.md` đã ghi lý do bỏ qua), `de-xuat-chu-de.md` và research notes.
 
 Đầu ra trong thư mục dự án `Documents/AIFire/Video Projects/<YYYY-MM-DD>-<slug>/`:
@@ -39,8 +42,8 @@ description: Viết script video cho Creator của AI Fire từ kết quả demo
    - Mỗi demo đi theo mạch: vấn đề → thao tác → thấy gì → nghĩa là gì → vì sao phải sang phần sau. Nói cả điểm chưa tốt. Demo `KHÔNG ĐẠT` được dùng như một hạn chế thật.
    - Phần kết: mỗi điều rút ra có đủ bốn ý, nói tự nhiên chứ không đọc như danh sách: thấy gì, nghĩa là gì, nên làm gì, khi nào không đúng. Lấy từ "Nhận xét của Creator", không nhắc lại tính năng.
    - Video ghi `Không cần demo`: bằng chứng là `research.md` thay cho `ket-qua-demo.md`, lời thoại nói rõ nguồn; pain point được giải quyết bằng giải thích có nguồn; phần kết lấy từ mục "Nhận xét của Creator" trong `research.md`. Chưa có nhận xét thì hỏi, đừng tự nghĩ ra.
-   - Cần một kết quả chưa thử thì quay lại `thu-demo` thử thêm. Trong lúc viết được đánh dấu tạm bằng `[CHƯA TEST]` (chỉ dùng đúng dấu này), nhưng bản đưa Creator ở cổng duyệt 3 **không còn dấu nào**.
-6. **Ước lượng thời lượng:** 169 từ/phút cho lời thoại (đã tính headtalk tăng 1.2×); cộng riêng thời gian demo, playback video/audio. Lập bảng **time budget theo section** (như `prep-mau/L5-demo-click-by-click-va-thoi-luong.md`) và ghi tổng ở đầu `Script.txt`. Video YouTube nhắm **khoảng 10 phút** (CEO chốt). Nếu vượt xa, cắt bớt tính năng hoặc tách thành 2 video, chuyển phần phụ (số liệu, checklist, search phrase) sang text overlay hoặc tài nguyên đi kèm thay vì đọc hết.
+   - Cần một kết quả chưa thử thì quay lại `thu-demo` thử thêm. Trong lúc viết được đánh dấu tạm bằng `[CHƯA TEST]` (hoặc `[CHỜ DEMO …]` còn lại từ Script Base), nhưng bản đưa Creator ở cổng duyệt 3 **không còn dấu nào**.
+6. **Ước lượng thời lượng:** 169 từ/phút cho lời thoại (đã tính headtalk tăng 1.2×); cộng riêng thời gian demo, playback video/audio. Lập bảng **time budget theo section** (như `prep-mau/L5-demo-click-by-click-va-thoi-luong.md`) và ghi tổng ở đầu `Script.txt`. Video YouTube nhắm **khoảng 10 phút** (CEO chốt). Dài hơn mục tiêu 10% là máy nhắc: cắt trước khi đưa Creator, theo thứ tự thao tác không cần để làm theo, ý nhắc lại, use case phụ. Vẫn vượt xa thì tách thành 2 video, chuyển phần phụ (số liệu, checklist, search phrase) sang text overlay hoặc tài nguyên đi kèm thay vì đọc hết.
 7. Lên edit plan cho từng đoạn (format bên dưới). Ưu tiên asset thật: giao diện thật, logo thật, kết quả thật.
    - Video YouTube độc lập: dựng theo mục "Kỹ thuật dựng" trong `../edit-video/references/kenh-ref-style.md` (mặt người nói gần như suốt video, thu nhỏ khi có UI; nền sáng, UI thật zoom đúng chỗ đang nói; sơ đồ đơn giản; thẻ chương có thanh tiến độ; chèn trích tài liệu chính thức). Cột "Mô tả visual" ghi rõ đoạn nào theo kỹ thuật nào. Học cách dựng, không chép đồ họa hay concept của các kênh đó.
 8. **Hướng dẫn demo:** thao tác và prompt đã có trong `the-demo.md`, không viết lại. Trong `Editing_Notes.md` chỉ ghi đoạn nào dùng Demo số mấy, lấy phần nào của footage. Cảnh còn thiếu phải quay thêm thì viết click-by-click tiếng Việt theo mẫu `prep-mau/L2-demo-click-by-click-va-edit-direction.md`.

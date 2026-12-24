@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WORDS_PER_MIN = 169; // headtalk đã tăng 1.2×
-const MAX_DRIFT = 0.2, MAX_QUESTIONS = 3;
+const MAX_DRIFT = 0.2, MAX_OVER = 0.1, MAX_QUESTIONS = 3;
 const CODE = /^\[\d+[a-z]*\]/i;
 // "Demo 1", "Demo 1 và 2", "Demo 1, 2" → các số demo. "Demo 1, 0:20–0:45" hay "Demo 1, 10 giây" chỉ là demo 1.
 const demoNums = s => [...s.matchAll(/\bDemo\s+(\d+(?:\s*(?:,|và|&|\+)\s*\d+(?=\s*(?:$|[,;(&+]|và\s|—)))*)/gi)].flatMap(m => m[1].match(/\d+/g).map(Number));
@@ -93,9 +93,13 @@ const mmss = s => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60
 const isShort = /^Định dạng:.*(short|9:16)/im.test(head);
 const target = secs(head.match(/^Thời lượng mục tiêu:\s*(\d+):(\d{2})/im)) ?? (isShort ? 60 : 600);
 const demoSec = secs(head.match(/^Thời lượng ước tính:.*demo\D*?(\d+):(\d{2})/im)) ?? 0;
-const words = sections.reduce((n, s) => n + s.text.split(' ').filter(w => /[\p{L}\p{N}]/u.test(w)).length, 0);
+for (const s of sections) s.words = s.text.split(' ').filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+const words = sections.reduce((n, s) => n + s.words, 0);
 const est = words / WORDS_PER_MIN * 60 + demoSec;
-if (words && Math.abs(est - target) / target > MAX_DRIFT)
+// Dài thì phải cắt trước khi quay: mỗi phút thừa còn tốn thêm giờ quay và giờ dựng.
+if (words && est > target * (1 + MAX_OVER))
+  add(should, 'Cả script', `dài hơn mục tiêu ${mmss(est - target)} (thời lượng ước tính ${mmss(est)}: ${words} từ + demo ${mmss(demoSec)}; mục tiêu ${mmss(target)}). Cắt trước khi quay. Đoạn nhiều lời nhất: ${[...sections].sort((a, b) => b.words - a.words).slice(0, 3).map(s => `${s.code} ${mmss(s.words / WORDS_PER_MIN * 60)}`).join(', ')}`);
+else if (words && (target - est) / target > MAX_DRIFT)
   add(should, 'Cả script', `thời lượng ước tính ${mmss(est)} (${words} từ + demo ${mmss(demoSec)}), lệch quá ${MAX_DRIFT * 100}% so với mục tiêu ${mmss(target)}`);
 
 // ---------- Demo ----------
